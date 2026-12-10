@@ -1,0 +1,28 @@
+/* Окно «Предупреждения» по снимку Keynote (точки): 584×311, заголовок окна 20,
+   серая полоса с жирной строкой по центру, ниже белый список на всю высоту. */
+.export-warnings { position: fixed; z-index: 1000; width: 584px; height: 311px; display: flex; flex-direction: column; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.25), 0 10px 30px rgba(0, 0, 0, 0.25); font: 13px -apple-system, BlinkMacSystemFont, sans-serif; color: #000; }
+.export-warnings__head { position: relative; flex: none; height: 20px; background: #ececec; cursor: default; user-select: none; }
+.export-warnings__lights { position: absolute; left: 8px; top: 4px; display: flex; gap: 8px; }
+.export-warnings__light { width: 12px; height: 12px; padding: 0; border: none; border-radius: 50%; background: #dcdcdc; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.15); }
+.export-warnings__light--close:hover { background: #ff5f57; }
+.export-warnings__title { display: block; text-align: center; line-height: 20px; font-size: 11px; color: #8a8a8a; }
+/* Шапка по настоящему окну Keynote: полоса 62.5, жирная строка 14,5 с центром в 19 от верха полосы,
+   серая 13 (#767676) — в 39 (кегль сверен по ширине тех же слов у Keynote); без предупреждений — одна жирная строка 13. */
+.export-warnings__band { flex: none; height: 62.5px; box-sizing: border-box; padding-top: 9.5px; background: #ececec; text-align: center; }
+.export-warnings__band p { margin: 0; line-height: 19px; font-size: 13px; }
+.export-warnings__lead { font-weight: 600; font-size: 14.5px; }
+.export-warnings__sub { margin-top: 1px !important; color: #767676; }
+.export-warnings__band--single { height: auto; padding: 23px 16px; }
+.export-warnings__band--single p { line-height: 17px; font-size: 13px; }
+/* Список по настоящему окну Keynote (Retina, в точках): кегль 12, текст в 29 от краёв, строка 16.5,
+   над и под пунктом по 5, пункты разделены тонкой серой чертой. */
+.export-warnings__list { flex: 1; margin: 0; padding: 0 29px; overflow: auto; list-style: none; }
+.export-warnings__list li { padding: 5px 0; font-size: 12px; line-height: 16.5px; border-bottom: 1px solid #e6e6e6; }
+.export-warnings__where { color: #808080; }
+@media (prefers-color-scheme: dark) {
+  .export-warnings { background: #1e1e1e; color: #e8e8e8; }
+  .export-warnings__head, .export-warnings__band { background: #2c2c2c; }
+  .export-warnings__sub, .export-warnings__where { color: #9a9a9a; }
+  .export-warnings__light { background: #4a4a4a; }
+  .export-warnings__list li { border-bottom-color: #3a3a3a; }
+}

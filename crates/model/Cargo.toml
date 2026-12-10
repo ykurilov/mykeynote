@@ -1,0 +1,29 @@
+[package]
+name = "mk-model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+ts-rs.workspace = true
+thiserror.workspace = true
+nanoid.workspace = true
+sha2.workspace = true
+icu_collator.workspace = true
+icu_locale_core.workspace = true
+icu_decimal.workspace = true
+icu_datetime.workspace = true
+regex.workspace = true
+# Направление абзаца по первой букве (TextDirection::of_text).
+unicode-bidi.workspace = true
+# Размер картинки и раскодирование с учётом EXIF-поворота (picture_size.rs).
+image.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+# Сдвиг местного времени для СЕГОДНЯ и ТДАТА
+libc = "0.2"
+
+[dev-dependencies]
+serde_json.workspace = true

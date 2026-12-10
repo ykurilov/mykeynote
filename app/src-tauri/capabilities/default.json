@@ -1,0 +1,15 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Права окон MyKeynote",
+  "windows": ["editor-*", "show-*", "presenter-*", "new-theme", "shortcuts"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-set-fullscreen",
+    "core:window:allow-close",
+    "core:window:allow-start-dragging",
+    "core:window:allow-internal-toggle-maximize",
+    "core:webview:allow-create-webview-window",
+    "dialog:default"
+  ]
+}

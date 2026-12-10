@@ -1,0 +1,248 @@
+/* Лист «Экспорт презентации». Размеры — замер Keynote 14 (точки): лист 636 × 611 и выше,
+   по центру окна; текст 13, заголовок 18 (ширина надписей сверена по кадрам fz23), пояснения 11. Цвета и кнопки — из листа
+   пароля (password.css). */
+:root {
+  --ex-tabs-bg: #f2f2f2;
+  --ex-tab-on: #ffffff;
+  --ex-faint: #8c8c8c;
+  --ex-line: #e6e6e6;
+  --ex-field-edge: rgba(0, 0, 0, 0.08);
+  --ex-field-bottom: rgba(0, 0, 0, 0.24);
+  --ex-field-under: rgba(0, 0, 0, 0.12);
+  --ex-red: #eb4c46;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ex-tabs-bg: rgba(255, 255, 255, 0.07);
+    --ex-tab-on: rgba(255, 255, 255, 0.2);
+    --ex-faint: rgba(255, 255, 255, 0.5);
+    --ex-line: rgba(255, 255, 255, 0.12);
+    --ex-field-edge: rgba(255, 255, 255, 0.1);
+    --ex-field-bottom: rgba(255, 255, 255, 0.25);
+    --ex-field-under: rgba(255, 255, 255, 0.06);
+    --ex-red: var(--pw-red);
+  }
+}
+
+.ex-sheet {
+  position: relative; box-sizing: border-box; width: 636px; min-height: 611px; padding: 18px 0 68px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-size: 13px; color: var(--pw-text); text-align: left;
+  background: var(--pw-sheet-bg); border-radius: 16px;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.18), 0 18px 50px rgba(0, 0, 0, 0.28);
+  user-select: none; -webkit-user-select: none; cursor: default;
+}
+/* Кольцо фокуса — только с клавиатуры (Tab), после щелчка мышью его нет, как у Keynote. */
+.ex-sheet :focus:not(:focus-visible) { outline: none; }
+.ex-sheet__title { margin: -1px 0 0; font-size: 18px; line-height: 24px; text-align: center; }
+
+/* Вкладки: серая дорожка 608 × 24, выбранная — белая плашка */
+.ex-tabs {
+  display: flex; box-sizing: border-box; width: 608px; height: 24px; margin: 19px 0 0 12px;
+  border-radius: 7px; background: var(--ex-tabs-bg); box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+}
+.ex-tabs__tab {
+  position: relative; flex: none; height: 24px; padding: 0; border: none; border-radius: 7px;
+  font: inherit; font-size: 13px; color: var(--pw-text); background: transparent; white-space: nowrap;
+}
+.ex-tabs__tab + .ex-tabs__tab::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 1px; background: rgba(0, 0, 0, 0.1); }
+.ex-tabs__tab--on::before, .ex-tabs__tab--on + .ex-tabs__tab::before { display: none; }
+.ex-tabs__tab--on { background: var(--ex-tab-on); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.12); }
+
+.ex-sheet__body { padding: 0 0 0 90px; }
+.ex-sheet__info { width: 532px; margin: 22.5px 0 0 -38px; line-height: 16px; color: var(--ex-faint); text-align: center; }
+.ex-sheet__grid { display: grid; grid-template-columns: 296px auto; row-gap: 9px; margin-top: 6.5px; }
+
+.ex-check { display: flex; align-items: center; gap: 6.5px; height: 18px; white-space: nowrap; }
+.ex-check--disabled { opacity: 0.45; }
+.ex-check input {
+  appearance: none; -webkit-appearance: none; flex: none; width: 14px; height: 14px; margin: 0 0 0 1px;
+  border-radius: 4px; background: var(--pw-btn-bg); box-shadow: 0 0 0 0.5px var(--pw-btn-edge), 0 0.5px 1px rgba(0, 0, 0, 0.1);
+  display: grid; place-items: center;
+}
+.ex-check input:checked { background: var(--pw-blue); box-shadow: none; }
+.ex-check input:checked::after { content: ""; width: 4px; height: 8px; margin-top: -2px; border: solid #fff; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); }
+
+.ex-sheet__quality { display: flex; align-items: center; gap: 10.5px; height: 22px; margin-top: 7px; }
+.ex-sheet__password { margin-top: 13px; }
+.ex-sheet__pptx { padding-top: 4px; }
+.ex-sheet__pptx .ex-sheet__password { margin-top: 18px; }
+
+/* Вкладка «Фильм» (замер Keynote 14.5: лист 712 × 610, дорожка вкладок 684, ось контролов x=304, в доп. параметрах x=246, шаг строк 36 px). */
+.ex-sheet--movie {
+  width: 712px;
+  min-height: 610px;
+  padding: 18px 0 64px;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.14), 0 12px 32px rgba(0, 0, 0, 0.24);
+}
+.ex-sheet--movie .ex-tabs { width: 684px; margin: 19px auto 0; }
+.ex-sheet--movie .ex-tabs__tab { flex: auto; width: auto !important; padding: 0 10px; }
+.ex-sheet--movie .ex-sheet__body { padding: 0 14px; }
+.ex-movie { margin: 35px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.ex-movie__row { display: flex; align-items: center; gap: 10px; min-height: 22px; }
+.ex-movie__row--top { align-items: flex-start; margin-top: 2px; }
+.ex-movie__row--slide-delay { margin-top: 3px; }
+.ex-movie__row--build-delay { margin-top: 4px; }
+.ex-movie__row--section { margin-top: 6px; }
+.ex-movie__row--alpha { margin-top: -11px; }
+.ex-movie__label { flex: none; width: 282px; text-align: right; line-height: 18px; color: var(--pw-text); white-space: nowrap; }
+.ex-movie__label--more { width: 222px; }
+.ex-movie__inline { display: flex; align-items: center; gap: 8px; }
+.ex-movie__radios { display: flex; flex-direction: column; gap: 1px; }
+.ex-radio { display: inline-flex; align-items: center; gap: 6px; height: 19px; white-space: nowrap; }
+.ex-radio input {
+  appearance: none; -webkit-appearance: none; flex: none; width: 14px; height: 14px; margin: 0 0 0 1px;
+  border-radius: 50%; background: var(--pw-btn-bg);
+  box-shadow: 0 0 0 0.75px rgba(0, 0, 0, 0.26), 0 0.5px 1px rgba(0, 0, 0, 0.12);
+  display: grid; place-items: center;
+}
+.ex-radio input:checked { background: var(--pw-blue); box-shadow: none; }
+.ex-radio input:checked::after { content: ""; width: 5.5px; height: 5.5px; border-radius: 50%; background: #fff; }
+.ex-movie__num {
+  box-sizing: border-box; width: 42px; height: 21px; padding: 0 6px; text-align: right; font-size: 13px;
+  box-shadow: inset 0 0 0 0.5px var(--ex-field-edge), inset 0 -0.5px 0 var(--ex-field-bottom), 0 0.5px 0 var(--ex-field-under);
+}
+.ex-movie__num::-webkit-inner-spin-button,
+.ex-movie__num::-webkit-outer-spin-button,
+.ex-movie__dim::-webkit-inner-spin-button,
+.ex-movie__dim::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.ex-movie__num--slide { width: 48px; text-align: left; }
+.ex-movie__num:disabled { opacity: 0.45; }
+.ex-movie__dim {
+  box-sizing: border-box; width: 66px; height: 21px; padding: 0 6px; text-align: right; font-size: 13px;
+  box-shadow: inset 0 0 0 0.5px var(--ex-field-edge), inset 0 -0.5px 0 var(--ex-field-bottom), 0 0.5px 0 var(--ex-field-under);
+}
+.ex-movie__unit { color: var(--pw-text); font-size: 13px; }
+.ex-movie__hint { margin: 14px 0 0 292px; max-width: 396px; font-size: 11px; line-height: 14px; color: var(--ex-faint); }
+.ex-movie__hint--strong { margin-top: -2px; max-width: none; white-space: nowrap; color: var(--pw-text); }
+.ex-movie__hint--more { margin: -8px 0 0 232px; max-width: 390px; }
+.ex-movie .ex-movie__disclosure { margin: 6px 0 0 290px; }
+.ex-movie__more { display: flex; flex-direction: column; gap: 14px; margin-top: 9px; }
+.ex-sheet--movie .ex-check input:not(:checked) {
+  box-shadow: 0 0 0 0.75px rgba(0, 0, 0, 0.24), 0 0.5px 1px rgba(0, 0, 0, 0.12);
+}
+.ex-popup--disabled { opacity: 0.45; }
+
+.ex-progress {
+  display: flex; align-items: center; gap: 10px; margin-right: auto; height: 22px;
+}
+.ex-progress__label { font-size: 12px; color: var(--pw-text); white-space: nowrap; }
+.ex-progress__track {
+  position: relative; width: 150px; height: 6px; border-radius: 3px; overflow: hidden;
+  background: var(--ex-tabs-bg); box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+}
+.ex-progress__fill {
+  display: block; height: 100%; border-radius: 3px;
+  background: linear-gradient(color-mix(in srgb, var(--pw-blue), white 14%), var(--pw-blue));
+  transition: width 0.12s linear;
+}
+
+/* Список: белая плашка 22 пт, синий квадрат со стрелками справа */
+.ex-popup {
+  position: relative; display: inline-flex; flex: none; height: 22px; border-radius: 6px;
+  background: var(--pw-btn-bg); box-shadow: 0 0 0 0.5px var(--pw-btn-edge), 0 0.5px 1.5px rgba(0, 0, 0, 0.12);
+}
+.ex-popup select {
+  appearance: none; -webkit-appearance: none; width: 100%; height: 100%; padding: 0 24px 0 8.5px;
+  border: none; background: transparent; color: var(--pw-text); font: inherit; font-size: 13px; outline: none;
+}
+.ex-popup__trigger {
+  width: 100%; height: 100%; padding: 0 24px 0 8.5px; border: none; background: transparent;
+  color: var(--pw-text); font: inherit; font-size: 13px; text-align: left;
+  display: flex; align-items: center; overflow: hidden;
+}
+.ex-popup__value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ex-popup__menu {
+  position: absolute; left: -12px; top: -5px; z-index: 30; min-width: 214px; padding: 5px;
+  border-radius: 8px; background: rgba(246, 246, 248, 0.97);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.16), 0 8px 24px rgba(0, 0, 0, 0.22);
+  display: flex; flex-direction: column; gap: 1px;
+}
+@media (prefers-color-scheme: dark) {
+  .ex-popup__menu { background: rgba(42, 42, 46, 0.97); box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.18), 0 8px 24px rgba(0, 0, 0, 0.45); }
+}
+.ex-popup__item {
+  display: flex; align-items: center; gap: 6px; width: 100%; height: 22px; padding: 0 10px 0 6px;
+  border: none; border-radius: 5px; background: transparent; color: var(--pw-text);
+  font: inherit; font-size: 13px; text-align: left; white-space: nowrap;
+}
+.ex-popup__item--active { background: var(--pw-blue); color: #fff; }
+.ex-popup__check { flex: none; width: 12px; display: inline-flex; align-items: center; justify-content: center; }
+.ex-popup__arrows {
+  position: absolute; right: 3px; top: 3px; width: 16px; height: 16px; border-radius: 4px;
+  display: flex; align-items: center; justify-content: center; pointer-events: none;
+  color: #fff; background: linear-gradient(color-mix(in srgb, var(--pw-blue), white 12%), var(--pw-blue));
+}
+
+/* «Дополнительные параметры» */
+.ex-disclosure {
+  display: flex; align-items: center; gap: 3px; height: 18px; margin-top: 22px; padding: 0; border: none;
+  font: inherit; font-size: 13px; color: var(--pw-text); background: transparent;
+}
+.ex-disclosure__chevron { flex: none; color: var(--ex-faint); transition: transform 0.15s; }
+.ex-disclosure[aria-expanded="true"] .ex-disclosure__chevron { transform: rotate(90deg); }
+/* Внутри — шрифт 13, пояснение 11 (замер Keynote). */
+.ex-more { margin-left: 21px; font-size: 13px; }
+.ex-more__row { display: flex; align-items: center; gap: 7px; height: 22px; margin-top: 7px; }
+.ex-more__row .ex-popup select { font-size: 13px; }
+.ex-more__note { width: 347px; margin: 9px 0 0 158px; font-size: 11px; line-height: 14px; color: var(--ex-faint); }
+
+/* Поля пароля под флажком (замер Keynote): пояснение 11 по центру листа в 26 под флажком,
+   место поля 284 × 23 в 144 от флажка, через 18, у подсказки — 61 в высоту; подписи 13.
+   Видимое поле — 281 × 20 (подсказка 281 × 58) в 1,5 от края места: светлая рамка,
+   снизу тёмная черта и под ней мягкая тень. */
+.ex-pass { position: relative; margin: 26px 0 -6px 0; font-size: 13px; }
+.ex-pass__note { width: 420px; margin: 0 0 19px 18px; font-size: 11px; line-height: 14px; color: var(--ex-faint); text-align: center; }
+.ex-pass__row { display: flex; align-items: center; gap: 8px; }
+.ex-pass__row + .ex-pass__row, .ex-pass__error + .ex-pass__row { margin-top: 18px; }
+.ex-pass__row > span { flex: none; width: 136px; line-height: 17px; text-align: right; }
+.ex-pass__row .pw-field {
+  box-sizing: border-box; width: 281px; height: 20px; margin: 1.5px; font-size: 13px;
+  box-shadow: inset 0 0 0 0.5px var(--ex-field-edge), inset 0 -0.5px 0 var(--ex-field-bottom), 0 0.5px 0 var(--ex-field-under);
+}
+.ex-pass__row .pw-field:focus { box-shadow: 0 0 0 3.5px var(--pw-ring); }
+.ex-pass__row--hint { align-items: flex-start; }
+.ex-pass__row--hint textarea.pw-field { height: 58px; resize: none; font-family: inherit; }
+/* Ошибка пароля (замер Keynote): 12, полужирная, сразу под полем, ниже ничего не сдвигает. */
+.ex-pass__error { margin: 0 0 -14px 145.5px; font-size: 12px; font-weight: 600; line-height: 14px; color: var(--ex-red); }
+
+/* Низ листа: черта в 51 от низа, кнопки на 14 ниже черты; рамки кнопок на 1 пт уже места под них, как у Keynote. Лист растёт, если не хватает места
+   (у Keynote с паролем и «Дополнительными параметрами» — 634, а не 611), и остаётся по центру. */
+.ex-sheet__footer {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 51px; box-sizing: border-box;
+  display: flex; align-items: flex-start; gap: 9px; padding: 14px 20px 0 13px;
+  border-top: 1px solid var(--ex-line);
+}
+.ex-help {
+  flex: none; width: 22px; height: 22px; margin-right: auto; border-radius: 50%;
+  display: grid; place-items: center; font-size: 14px; color: var(--pw-text);
+  background: var(--pw-btn-bg); box-shadow: 0 0 0 0.5px var(--pw-btn-edge), 0 0.5px 1.5px rgba(0, 0, 0, 0.12);
+}
+.ex-btn {
+  height: 22px; padding: 0 0 2px; border: none; border-radius: 6px;
+  font: inherit; font-size: 13px; color: var(--pw-text);
+  background: var(--pw-btn-bg); box-shadow: 0 0 0 0.5px var(--pw-btn-edge), 0 0.5px 1.5px rgba(0, 0, 0, 0.12);
+}
+.ex-btn--cancel { width: 83px; }
+/* Замер Keynote: текст 13 с 10 пт, стрелка 7 × 4,5 пт в 8 пт от правого края (между ними 9). */
+.ex-btn--share { width: 140px; display: inline-flex; align-items: center; padding: 0 7px 2px 8px; }
+/* Шеврон у Keynote на 1 pt ниже и на полточки правее (замер исходных снимков fz22 и fz25). */
+.ex-btn__chevron { flex: none; margin-left: auto; position: relative; top: 1.5px; left: 0.5px; }
+.ex-btn--default {
+  width: 98px; color: #fff;
+  background: linear-gradient(color-mix(in srgb, var(--pw-blue), #3395ff 18%), color-mix(in srgb, var(--pw-blue), #0055e5 14%));
+  box-shadow: 0 0.5px 1.5px rgba(0, 0, 0, 0.2);
+}
+.ex-btn:active:not(:disabled) { filter: brightness(0.92); }
+.ex-btn:disabled { opacity: 0.45; }
+
+/* Вкладка «Изображения» (замер Keynote 14.5, k46/k47): надписи кончаются на x=207, контролы — с x=211
+   (поле листа 90 уже есть у тела листа). */
+.ex-images { margin: 27.5px 0 0 -90px; display: flex; flex-direction: column; }
+.ex-images__row { display: flex; align-items: center; gap: 4px; }
+.ex-images__row--top { align-items: flex-start; }
+.ex-images__label { flex: none; width: 207px; text-align: right; line-height: 19px; white-space: nowrap; }
+.ex-images .ex-movie__inline > .ex-radio { margin-right: 15px; }
+.ex-images__stages { margin: 14.5px 0 0 211px; }
+.ex-images__row--format { margin-top: 11px; }
+.ex-images__row--format .ex-images__label { line-height: 22px; }

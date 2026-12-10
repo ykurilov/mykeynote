@@ -1,0 +1,1071 @@
+{
+  "note": "Общий эталон кадра «Прорисовки линии» между показом (app/src/show/lineDraw.ts) и экспортом фильма (crates/render/src/line_draw.rs).",
+  "cases": [
+    {
+      "t": 0.0,
+      "phase": "in",
+      "direction": "startToEnd",
+      "includeEndpoints": true,
+      "acceleration": "easeInOut",
+      "segments": [],
+      "startHead": {
+        "visible": false,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 0.0,
+        "opacity": 0.0
+      },
+      "endHead": {
+        "visible": false,
+        "u": 0.0,
+        "forwardTangent": true,
+        "scale": 0.0,
+        "opacity": 0.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.05,
+      "phase": "in",
+      "direction": "startToEnd",
+      "includeEndpoints": true,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.0,
+          0.005
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.140159,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 0.005,
+        "forwardTangent": true,
+        "scale": 0.334563,
+        "opacity": 0.1
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.19,
+      "phase": "in",
+      "direction": "startToEnd",
+      "includeEndpoints": true,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.0,
+          0.0722
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 0.0722,
+        "forwardTangent": true,
+        "scale": 0.714175,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.38,
+      "phase": "in",
+      "direction": "startToEnd",
+      "includeEndpoints": true,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.0,
+          0.2888
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 0.2888,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.62,
+      "phase": "in",
+      "direction": "startToEnd",
+      "includeEndpoints": true,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.0,
+          0.7112
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 0.7112,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.4224
+    },
+    {
+      "t": 0.85,
+      "phase": "in",
+      "direction": "startToEnd",
+      "includeEndpoints": true,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.0,
+          0.955
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 0.955,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.91
+    },
+    {
+      "t": 1.0,
+      "phase": "in",
+      "direction": "startToEnd",
+      "includeEndpoints": true,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 1.0
+    },
+    {
+      "t": 0.05,
+      "phase": "in",
+      "direction": "startToEnd",
+      "includeEndpoints": false,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.0,
+          0.005
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.140159,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": false,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 0.0,
+        "opacity": 0.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.5,
+      "phase": "in",
+      "direction": "startToEnd",
+      "includeEndpoints": false,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.0,
+          0.5
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": false,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 0.0,
+        "opacity": 0.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.85,
+      "phase": "in",
+      "direction": "startToEnd",
+      "includeEndpoints": false,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.0,
+          0.955
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": false,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 0.0,
+        "opacity": 0.0
+      },
+      "fillOpacity": 0.91
+    },
+    {
+      "t": 0.93,
+      "phase": "in",
+      "direction": "startToEnd",
+      "includeEndpoints": false,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.0,
+          0.9902
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 1.289256,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.9804
+    },
+    {
+      "t": 1.0,
+      "phase": "in",
+      "direction": "startToEnd",
+      "includeEndpoints": false,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 1.0
+    },
+    {
+      "t": 0.05,
+      "phase": "out",
+      "direction": "startToEnd",
+      "includeEndpoints": true,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.005,
+          1.0
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.005,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.99
+    },
+    {
+      "t": 0.38,
+      "phase": "out",
+      "direction": "startToEnd",
+      "includeEndpoints": true,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.2888,
+          1.0
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.2888,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.4224
+    },
+    {
+      "t": 0.62,
+      "phase": "out",
+      "direction": "startToEnd",
+      "includeEndpoints": true,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.7112,
+          1.0
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.7112,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.93,
+      "phase": "out",
+      "direction": "startToEnd",
+      "includeEndpoints": true,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.9902,
+          1.0
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.9902,
+        "forwardTangent": false,
+        "scale": 0.366919,
+        "opacity": 0.196
+      },
+      "endHead": {
+        "visible": true,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 1.289256,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 1.0,
+      "phase": "out",
+      "direction": "startToEnd",
+      "includeEndpoints": true,
+      "acceleration": "easeInOut",
+      "segments": [],
+      "startHead": {
+        "visible": false,
+        "u": 1.0,
+        "forwardTangent": false,
+        "scale": 0.0,
+        "opacity": 0.0
+      },
+      "endHead": {
+        "visible": false,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 0.0,
+        "opacity": 0.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.07,
+      "phase": "out",
+      "direction": "startToEnd",
+      "includeEndpoints": false,
+      "acceleration": "none",
+      "segments": [
+        [
+          0.07,
+          1.0
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.289256,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.86
+    },
+    {
+      "t": 0.5,
+      "phase": "out",
+      "direction": "startToEnd",
+      "includeEndpoints": false,
+      "acceleration": "none",
+      "segments": [
+        [
+          0.5,
+          1.0
+        ]
+      ],
+      "startHead": {
+        "visible": false,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 0.0,
+        "opacity": 0.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.93,
+      "phase": "out",
+      "direction": "startToEnd",
+      "includeEndpoints": false,
+      "acceleration": "none",
+      "segments": [
+        [
+          0.93,
+          1.0
+        ]
+      ],
+      "startHead": {
+        "visible": false,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 0.0,
+        "opacity": 0.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 1.289256,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.25,
+      "phase": "in",
+      "direction": "endToStart",
+      "includeEndpoints": true,
+      "acceleration": "easeIn",
+      "segments": [
+        [
+          0.9375,
+          1.0
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.9375,
+        "forwardTangent": false,
+        "scale": 0.669141,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.5,
+      "phase": "in",
+      "direction": "endToStart",
+      "includeEndpoints": false,
+      "acceleration": "easeIn",
+      "segments": [
+        [
+          0.75,
+          1.0
+        ]
+      ],
+      "startHead": {
+        "visible": false,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 0.0,
+        "opacity": 0.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.93,
+      "phase": "in",
+      "direction": "endToStart",
+      "includeEndpoints": false,
+      "acceleration": "easeIn",
+      "segments": [
+        [
+          0.1351,
+          1.0
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.289256,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.7298
+    },
+    {
+      "t": 0.07,
+      "phase": "out",
+      "direction": "endToStart",
+      "includeEndpoints": true,
+      "acceleration": "easeOut",
+      "segments": [
+        [
+          0.0,
+          0.8649
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 0.8649,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.7298
+    },
+    {
+      "t": 0.5,
+      "phase": "out",
+      "direction": "endToStart",
+      "includeEndpoints": false,
+      "acceleration": "easeOut",
+      "segments": [
+        [
+          0.0,
+          0.25
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": false,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 0.0,
+        "opacity": 0.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.93,
+      "phase": "out",
+      "direction": "endToStart",
+      "includeEndpoints": true,
+      "acceleration": "easeOut",
+      "segments": [
+        [
+          0.0,
+          0.0049
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.289256,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 0.0049,
+        "forwardTangent": true,
+        "scale": 0.33388,
+        "opacity": 0.098
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.1,
+      "phase": "in",
+      "direction": "fromCenter",
+      "includeEndpoints": true,
+      "acceleration": "none",
+      "segments": [
+        [
+          0.45,
+          0.55
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.45,
+        "forwardTangent": false,
+        "scale": 0.825,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 0.55,
+        "forwardTangent": true,
+        "scale": 0.825,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.5,
+      "phase": "in",
+      "direction": "fromCenter",
+      "includeEndpoints": true,
+      "acceleration": "none",
+      "segments": [
+        [
+          0.25,
+          0.75
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.25,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 0.75,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.93,
+      "phase": "in",
+      "direction": "fromCenter",
+      "includeEndpoints": false,
+      "acceleration": "none",
+      "segments": [
+        [
+          0.035,
+          0.965
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.289256,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 1.289256,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.86
+    },
+    {
+      "t": 0.25,
+      "phase": "out",
+      "direction": "fromCenter",
+      "includeEndpoints": true,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.0,
+          0.4375
+        ],
+        [
+          0.5625,
+          1.0
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.75
+    },
+    {
+      "t": 0.5,
+      "phase": "out",
+      "direction": "fromCenter",
+      "includeEndpoints": false,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.0,
+          0.25
+        ],
+        [
+          0.75,
+          1.0
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.93,
+      "phase": "out",
+      "direction": "fromCenter",
+      "includeEndpoints": true,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.0,
+          0.0049
+        ],
+        [
+          0.9951,
+          1.0
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.289256,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 1.289256,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.2,
+      "phase": "in",
+      "direction": "clockwise",
+      "includeEndpoints": true,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.0,
+          0.08
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 0.08,
+        "forwardTangent": true,
+        "scale": 0.748,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.5,
+      "phase": "in",
+      "direction": "clockwise",
+      "includeEndpoints": true,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.0,
+          0.5
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 0.5,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.75,
+      "phase": "in",
+      "direction": "clockwise",
+      "includeEndpoints": true,
+      "acceleration": "easeInOut",
+      "segments": [
+        [
+          0.0,
+          0.875
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 0.875,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.75
+    },
+    {
+      "t": 0.25,
+      "phase": "out",
+      "direction": "clockwise",
+      "includeEndpoints": true,
+      "acceleration": "none",
+      "segments": [
+        [
+          0.25,
+          1.0
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.25,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.5
+    },
+    {
+      "t": 0.25,
+      "phase": "in",
+      "direction": "counterClockwise",
+      "includeEndpoints": true,
+      "acceleration": "easeIn",
+      "segments": [
+        [
+          0.9375,
+          1.0
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.9375,
+        "forwardTangent": false,
+        "scale": 0.669141,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 1.0,
+        "forwardTangent": true,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.0
+    },
+    {
+      "t": 0.75,
+      "phase": "out",
+      "direction": "counterClockwise",
+      "includeEndpoints": true,
+      "acceleration": "easeOut",
+      "segments": [
+        [
+          0.0,
+          0.0625
+        ]
+      ],
+      "startHead": {
+        "visible": true,
+        "u": 0.0,
+        "forwardTangent": false,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "endHead": {
+        "visible": true,
+        "u": 0.0625,
+        "forwardTangent": true,
+        "scale": 0.669141,
+        "opacity": 1.0
+      },
+      "fillOpacity": 0.0
+    }
+  ]
+}

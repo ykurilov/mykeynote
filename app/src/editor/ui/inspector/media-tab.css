@@ -1,0 +1,206 @@
+/* Вкладки «Фильм» и «Аудио» инспектора «Формат» по замеру Keynote 14. */
+
+.media-tab__subhead {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--insp-text);
+  margin: 0 0 8px;
+}
+
+.media-tab__subhead--spaced {
+  margin-top: 14px;
+}
+
+/* «Управление»: три белые круглые кнопки (назад 24, пуск/пауза 32, вперёд 24) по центру. */
+.media-transport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 2px 0 4px;
+}
+
+.media-transport__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 0.5px solid rgba(0, 0, 0, 0.14);
+  background: var(--insp-control, #ffffff);
+  color: var(--insp-text, #1d1d1f);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  padding: 0;
+  cursor: default;
+}
+
+.media-transport__btn--side {
+  width: 24px;
+  height: 24px;
+}
+
+.media-transport__btn--play {
+  width: 32px;
+  height: 32px;
+}
+
+.media-transport__btn:hover:not(:disabled) {
+  background: var(--hover, rgba(0, 0, 0, 0.05));
+}
+
+.media-transport__btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.media-transport__btn:disabled {
+  opacity: 0.4;
+}
+
+/* «Громкость»: тихий динамик — ползунок — громкий динамик */
+.media-volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.media-volume__icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--insp-muted, #6e6e73);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+
+.media-volume__icon:hover:not(:disabled) {
+  color: var(--insp-text, #1d1d1f);
+}
+
+.media-volume .slider {
+  flex: 1;
+  min-width: 0;
+}
+
+/* «Обрезка»: двуручный ползунок в стиле Keynote + два таймкода 00:00:00,000 под ним. */
+.media-trim {
+  position: relative;
+  height: 22px;
+  margin: 2px 4px 4px;
+  user-select: none;
+  touch-action: none;
+}
+
+.media-trim__track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 2px;
+  background: var(--insp-slider-track, rgba(0, 0, 0, 0.14));
+}
+
+.media-trim__active {
+  position: absolute;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 2px;
+  background: var(--insp-slider-track, rgba(0, 0, 0, 0.24));
+}
+
+.media-trim__handle {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 18px;
+  margin-left: -4px;
+  margin-top: -9px;
+  border-radius: 4px;
+  border: 0.5px solid rgba(0, 0, 0, 0.22);
+  background: var(--insp-control, #ffffff);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  padding: 0;
+  cursor: ew-resize;
+}
+
+.media-trim__handle:focus-visible {
+  outline: 2px solid var(--accent, #0a84ff);
+  outline-offset: 1px;
+}
+
+.media-trim__times {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.media-time-input {
+  width: 86px;
+  padding: 2px 4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--insp-text, #1d1d1f);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.media-time-input--right {
+  text-align: right;
+}
+
+.media-time-input:hover:not(:disabled) {
+  border-color: var(--insp-line, rgba(0, 0, 0, 0.12));
+}
+
+.media-time-input:focus {
+  outline: none;
+  border-color: var(--accent, #0a84ff);
+  background: var(--insp-field, #ffffff);
+}
+
+.media-time-input:disabled {
+  opacity: 0.5;
+}
+
+/* «Заставка» (только фильм): ползунок на всю ширину + таймкод слева под ним, как в Keynote 14 */
+.media-poster {
+  margin-top: 10px;
+}
+
+.media-poster__row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.media-poster__row .slider {
+  width: 100%;
+}
+
+/* «Повторять» и два флажка воспроизведения в показе */
+.media-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.media-checks .checkbox {
+  align-items: flex-start;
+  line-height: 1.3;
+}
+
+.media-checks .checkbox input {
+  margin-top: 2px;
+}

@@ -1,0 +1,8 @@
+[
+  { "fill": { "type": "none" } },
+  { "fill": { "type": "none" }, "stroke": { "color": "#000000", "width": 1, "dash": "solid" } },
+  { "fill": { "type": "none" }, "shadow": { "color": "#00000073", "offsetX": 0, "offsetY": 10, "blur": 18 } },
+  { "fill": { "type": "none" }, "reflection": { "opacity": 0.45 } },
+  { "fill": { "type": "none" }, "stroke": { "color": "#8c8c8c", "width": 1, "dash": "solid" } },
+  { "fill": { "type": "none" }, "stroke": { "color": "#ffffff", "width": 8, "dash": "solid" }, "shadow": { "color": "#000000ff", "offsetX": 0, "offsetY": 1, "blur": 0, "kind": { "type": "curved", "curve": -0.12 } } }
+]

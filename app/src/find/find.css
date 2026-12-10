@@ -1,0 +1,250 @@
+/* Панель «Найти и заменить» — размеры по снимкам панели Keynote. */
+/* Фон — только в окне панели: стили общие для всех окон, а у редактора окно прозрачное. */
+:root:has(.find),
+:root:has(.find) body,
+:root:has(.find) #root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  /* Тёплый серый фон панели Keynote. */
+  background: #efeeed;
+}
+html,
+body,
+#root {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Строка заголовка служебной панели: 19 пт, название по середине, кнопки окна — системные. */
+.find__titlebar {
+  height: 19px;
+  line-height: 19px;
+  text-align: center;
+  font: 11px -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #4d4d4d;
+  cursor: default;
+  /* У Keynote строка заголовка чуть светлее панели. */
+  background: rgba(255, 255, 255, 0.35);
+}
+/* Середина названия — в 10 пт от верха, как у Keynote. */
+.find__titlebar span {
+  position: relative;
+  top: 3px;
+}
+.find__titlebar--inactive {
+  color: #b0b0b0;
+}
+
+/* По кадру Keynote: поля по 20, ряд 22,5 по середине высоты 61,5. */
+.find {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18.5px 20px 0 20px;
+  /* Тонкая линия под строкой заголовка, как у Keynote. */
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  font: 13px -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.find__row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 22.5px;
+}
+
+.find__gear,
+.find__spacer {
+  flex: none;
+  width: 46.5px;
+}
+
+.find__gear {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 22.5px;
+  padding: 0 3px 0 7px;
+  border: 0.5px solid rgba(0, 0, 0, 0.18);
+  border-radius: 5px;
+  background: #fff;
+  color: #2b2b2b;
+  box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.12);
+}
+
+.find__gear > svg {
+  fill: currentColor;
+}
+
+.find__chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--accent, #0a63e0);
+  color: #fff;
+}
+
+.find__field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 22.5px;
+  padding: 0 6px;
+  border: 0.5px solid rgba(0, 0, 0, 0.2);
+  /* У Keynote углы полей почти прямые; кольцо фокуса идёт по тому же радиусу. */
+  border-radius: 3.5px;
+  background: #fff;
+  color: #8a8a8a;
+}
+
+.find__field:focus-within {
+  outline: 3px solid color-mix(in srgb, var(--accent, #0a63e0) 50%, transparent);
+  outline-offset: 0;
+  border-radius: 3.5px;
+}
+
+.find__field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #1d1d1d;
+  font: inherit;
+}
+
+.find__count {
+  flex: none;
+  color: #9a9a9a;
+  font-size: 13px;
+}
+
+.find__arrows {
+  flex: none;
+  display: flex;
+  height: 22.5px;
+  border: 0.5px solid rgba(0, 0, 0, 0.18);
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.find__arrows button,
+.find__button {
+  border: 0;
+  background: transparent;
+  color: #2b2b2b;
+  font: inherit;
+}
+
+.find__arrows {
+  width: 65px;
+}
+
+.find__arrows button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.find__arrows button + button {
+  border-left: 0.5px solid rgba(0, 0, 0, 0.1);
+  background-clip: padding-box;
+}
+
+.find__clear {
+  flex: none;
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #2a2a2a;
+}
+
+.find__arrows button:disabled,
+.find__button:disabled {
+  color: #b5b5b5;
+}
+
+/* Режим замены по кадру Keynote: середины рядов в 30,5, 61 и 102 пт от верха содержимого. */
+.find--replace .find__row:nth-child(2) {
+  margin-top: -2.5px;
+}
+.find--replace .find__row--buttons {
+  margin-top: 10px;
+}
+
+.find__row--buttons {
+  height: 19px;
+  margin-top: 11.5px;
+  gap: 12px;
+}
+
+.find__row--buttons .find__arrows {
+  margin-left: auto;
+  height: 19px;
+}
+
+.find__pencil {
+  flex: none;
+  /* По кадру Keynote: карандаш правее и дальше от текста, чем лупа. */
+  margin: 0 2.5px 0 3.5px;
+  color: #2a2a2a;
+}
+
+.find__button {
+  flex: none;
+  height: 19px;
+  padding: 0 9px;
+  border: 0.5px solid rgba(0, 0, 0, 0.18);
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  .find {
+    border-top-color: rgba(0, 0, 0, 0.5);
+  }
+  .find__titlebar {
+    color: #c8c8c8;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .find__titlebar--inactive {
+    color: #6e6e6e;
+  }
+  :root:has(.find),
+  :root:has(.find) body,
+  :root:has(.find) #root {
+    background: var(--window-bg, #2b2b2d);
+  }
+  .find__gear,
+  .find__arrows,
+  .find__button,
+  .find__field {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: #4a4a4c;
+    color: #e6e6e6;
+  }
+  .find__field input {
+    color: #f2f2f2;
+  }
+  .find__clear {
+    color: #d0d0d0;
+  }
+  .find__arrows button,
+  .find__button {
+    color: #e6e6e6;
+  }
+  .find__arrows button:disabled,
+  .find__button:disabled {
+    color: #7a7a7a;
+  }
+}

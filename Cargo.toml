@@ -1,0 +1,101 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/model",
+    "crates/themes",
+    "crates/core",
+    "crates/format",
+    "crates/render",
+    "crates/interop",
+    "crates/agent",
+    "crates/cli",
+    "app/src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+# Свои крейты
+mk-model = { path = "crates/model" }
+mk-themes = { path = "crates/themes" }
+mk-core = { path = "crates/core" }
+mk-format = { path = "crates/format" }
+mk-render = { path = "crates/render" }
+mk-interop = { path = "crates/interop" }
+mk-agent = { path = "crates/agent" }
+
+# Общие
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+thiserror = "2"
+ts-rs = { version = "12", features = ["serde-compat"] }
+nanoid = "0.5"
+sha2 = "0.11"
+parking_lot = "0.13"
+# Пути в одной нормальной форме Юникода (macOS отдаёт «й» и одним символом, и двумя)
+unicode-normalization = "0.1"
+unicode-bidi = "0.3"
+# Сравнение текста по правилам языка (сортировка таблиц, как Intl.Collator в интерфейсе)
+icu_collator = "2"
+icu_locale_core = "2"
+# Числа и даты по языку и региону документа («Язык и регион…»)
+icu_decimal = "2"
+icu_datetime = "2"
+# Регулярные выражения в формулах (РЕГВЫРАЖЕН, СЧЕТСООТВ)
+regex = "1"
+base64 = "0.23"
+tempfile = "3"
+# Слияние настроек Codex (.codex/config.toml) без потери оформления
+toml_edit = "0.25"
+# Чужие ключи JSON-настроек — в прежнем порядке
+indexmap = { version = "2", features = ["serde"] }
+
+# Логические операции над контурами фигур (объединить, вычесть, пересечь, исключить)
+flo_curves = "0.8"
+
+# Формат файла
+zip = { version = "9", default-features = false, features = ["deflate"] }
+# Пароль на файл: ключ из пароля (Argon2id), шифрование (XChaCha20-Poly1305)
+argon2 = "0.5"
+chacha20poly1305 = "0.10"
+zeroize = "1"
+# Связка ключей macOS для «Запомнить пароль»
+keyring = { version = "3", features = ["apple-native"] }
+
+# Отрисовка
+cosmic-text = "0.19"
+resvg = { version = "0.50", default-features = false, features = ["raster-images"] }
+svgtypes = "0.16"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "tiff"] }
+
+# Для этапа B (PDF/PPTX) — заранее выбранные версии
+krilla = "0.8"
+quick-xml = "0.38"
+# Проверка PDF в тестах (чтение текста и страниц)
+lopdf = "0.47"
+getrandom = "0.3"
+# PowerPoint с паролем (шифрование Office: AES и составной документ)
+aes = "0.9"
+cfb = "0.14"
+# Импорт защищённых .key (Keynote 13+/14.5): PBKDF2-HMAC-SHA1 (на одной ветке digest 0.11 с sha2)
+sha1 = "0.11"
+hmac = "0.13"
+pbkdf2 = { version = "0.13", default-features = false, features = ["hmac"] }
+# Импорт Keynote (.key): распаковка кадров Snappy в .iwa (лицензия BSD-3-Clause)
+snap = "1"
+
+# Для этапа C (агентский пульт)
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "sync", "time"] }
+clap = { version = "4", features = ["derive"] }
+
+# Приложение
+tauri = { version = "2", features = ["macos-private-api"] }
+tauri-build = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+
+[profile.dev.package."*"]
+opt-level = 2

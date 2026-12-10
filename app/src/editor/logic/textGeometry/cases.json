@@ -1,0 +1,1997 @@
+[
+ {
+  "name": "заголовок по центру, 96 пт жирный, интервал 1,1, после абзаца 12",
+  "width": 1760,
+  "height": 186,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Заголовок",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "title",
+   "charStyle": {
+    "fontSize": 96,
+    "bold": true
+   },
+   "paragraphStyle": {
+    "lineSpacing": 1.1,
+    "spaceAfter": 12,
+    "bullet": {
+     "type": "none"
+    },
+    "align": "left"
+   },
+   "insets": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+   },
+   "verticalAlign": "middle",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "заголовок снизу, 116 пт, интервал 0,8 (строка ужимается сверху)",
+  "width": 1730,
+  "height": 366,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Заголовок презентации длиннее строки",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "title",
+   "charStyle": {
+    "fontSize": 116,
+    "bold": true
+   },
+   "paragraphStyle": {
+    "lineSpacing": 0.8,
+    "spaceAfter": 0
+   },
+   "insets": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+   },
+   "verticalAlign": "bottom",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "три абзаца сверху: до 10, после 24, перенос строк",
+  "width": 900,
+  "height": 700,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Первый абзац",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Съешь же ещё этих мягких французских булок, да выпей чаю. Широкая электрификация южных губерний даст мощный толчок подъёму сельского хозяйства.",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Третий",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "body",
+   "charStyle": {
+    "fontSize": 40
+   },
+   "paragraphStyle": {
+    "spaceBefore": 10,
+    "spaceAfter": 24,
+    "bullet": {
+     "type": "none"
+    },
+    "align": "left"
+   },
+   "insets": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "verticalAlign": "top",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "снизу, интервал ровно 60",
+  "width": 900,
+  "height": 600,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Съешь же ещё этих мягких французских булок, да выпей чаю. Широкая электрификация южных губерний даст мощный толчок подъёму сельского хозяйства.",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Конец",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "body",
+   "charStyle": {
+    "fontSize": 36
+   },
+   "paragraphStyle": {
+    "lineSpacingRule": "exactly",
+    "lineSpacing": 60,
+    "spaceAfter": 8,
+    "bullet": {
+     "type": "none"
+    }
+   },
+   "insets": {
+    "top": 6,
+    "right": 6,
+    "bottom": 6,
+    "left": 6
+   },
+   "verticalAlign": "bottom",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "не менее 70 при кегле 40",
+  "width": 900,
+  "height": 600,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Съешь же ещё этих мягких французских булок, да выпей чаю. Широкая электрификация южных губерний даст мощный толчок подъёму сельского хозяйства.",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "body",
+   "charStyle": {
+    "fontSize": 40
+   },
+   "paragraphStyle": {
+    "lineSpacingRule": "atLeast",
+    "lineSpacing": 70,
+    "bullet": {
+     "type": "none"
+    }
+   },
+   "insets": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "verticalAlign": "middle",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "не менее 30 при кегле 40 (берётся естественная высота)",
+  "width": 900,
+  "height": 600,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Съешь же ещё этих мягких французских булок, да выпей чаю. Широкая электрификация южных губерний даст мощный толчок подъёму сельского хозяйства.",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "body",
+   "charStyle": {
+    "fontSize": 40
+   },
+   "paragraphStyle": {
+    "lineSpacingRule": "atLeast",
+    "lineSpacing": 30,
+    "bullet": {
+     "type": "none"
+    }
+   },
+   "insets": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "verticalAlign": "top",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "интервал 1,5 по центру",
+  "width": 900,
+  "height": 700,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Съешь же ещё этих мягких французских булок, да выпей чаю. Широкая электрификация южных губерний даст мощный толчок подъёму сельского хозяйства.",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Ещё",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "body",
+   "charStyle": {
+    "fontSize": 32
+   },
+   "paragraphStyle": {
+    "lineSpacing": 1.5,
+    "spaceAfter": 20,
+    "bullet": {
+     "type": "none"
+    }
+   },
+   "insets": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "verticalAlign": "middle",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "маркеры по уровням",
+  "width": 1000,
+  "height": 700,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Пункт 1",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Вложенный пункт",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 1
+     },
+     {
+      "runs": [
+       {
+        "text": "Ещё глубже Съешь же ещё этих мягких французских булок, да выпей чаю. Широкая электрификация южных губерний даст мощный толчок подъёму сельского хозяйства.",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 2
+     },
+     {
+      "runs": [
+       {
+        "text": "Снова верхний",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "body",
+   "charStyle": {
+    "fontSize": 36
+   },
+   "paragraphStyle": {
+    "bullet": {
+     "type": "char",
+     "char": "•"
+    },
+    "spaceAfter": 10
+   },
+   "insets": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "verticalAlign": "top",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "маркеры со своими отступами",
+  "width": 1000,
+  "height": 500,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Пункт с отступами Съешь же ещё этих мягких французских булок, да выпей чаю. Широкая электрификация южных губерний даст мощный толчок подъёму сельского хозяйства.",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Второй",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "body",
+   "charStyle": {
+    "fontSize": 30
+   },
+   "paragraphStyle": {
+    "bullet": {
+     "type": "char",
+     "char": "–"
+    },
+    "bulletIndent": 20,
+    "textIndent": 60,
+    "spaceBefore": 6
+   },
+   "insets": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "verticalAlign": "top",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "нумерованный список",
+  "width": 1000,
+  "height": 500,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Один",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Два Съешь же ещё этих мягких французских булок, да выпей чаю. Широкая электрификация южных губерний даст мощный толчок подъёму сельского хозяйства.",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Три",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "body",
+   "charStyle": {
+    "fontSize": 30
+   },
+   "paragraphStyle": {
+    "bullet": {
+     "type": "numbered",
+     "start": 1
+    },
+    "spaceAfter": 12
+   },
+   "insets": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "verticalAlign": "middle",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "разные кегли в абзаце",
+  "width": 1000,
+  "height": 600,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Мелко ",
+        "style": {
+         "fontSize": 24
+        }
+       },
+       {
+        "text": "КРУПНО",
+        "style": {
+         "fontSize": 60
+        }
+       },
+       {
+        "text": " и снова мелко Съешь же ещё этих мягких французских булок, да выпей чаю. Широкая электрификация южных губерний даст мощный толчок подъёму сельского хозяйства.",
+        "style": {
+         "fontSize": 24
+        }
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "body",
+   "charStyle": {
+    "fontSize": 40
+   },
+   "paragraphStyle": {
+    "bullet": {
+     "type": "none"
+    }
+   },
+   "insets": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "verticalAlign": "top",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "все куски мельче кегля объекта",
+  "width": 1000,
+  "height": 600,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Съешь же ещё этих мягких французских булок, да выпей чаю. Широкая электрификация южных губерний даст мощный толчок подъёму сельского хозяйства.",
+        "style": {
+         "fontSize": 20
+        }
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Второй абзац",
+        "style": {
+         "fontSize": 28
+        }
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "body",
+   "charStyle": {
+    "fontSize": 48
+   },
+   "paragraphStyle": {
+    "bullet": {
+     "type": "none"
+    },
+    "spaceAfter": 10
+   },
+   "insets": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "verticalAlign": "middle",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "отступы первой строки, слева и справа, по ширине",
+  "width": 900,
+  "height": 600,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Съешь же ещё этих мягких французских булок, да выпей чаю. Широкая электрификация южных губерний даст мощный толчок подъёму сельского хозяйства.",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Съешь же ещё этих мягких французских булок, да выпей чаю. Широкая электрификация южных губерний даст мощный толчок подъёму сельского хозяйства.",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "body",
+   "charStyle": {
+    "fontSize": 32
+   },
+   "paragraphStyle": {
+    "firstLineIndent": 40,
+    "leftIndent": 30,
+    "rightIndent": 50,
+    "align": "justify",
+    "bullet": {
+     "type": "none"
+    }
+   },
+   "insets": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "verticalAlign": "top",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "по центру и справа",
+  "width": 900,
+  "height": 400,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "По центру",
+        "style": {}
+       }
+      ],
+      "style": {
+       "align": "center"
+      },
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Справа",
+        "style": {}
+       }
+      ],
+      "style": {
+       "align": "right"
+      },
+      "level": 0
+     }
+    ]
+   },
+   "role": "body",
+   "charStyle": {
+    "fontSize": 44
+   },
+   "paragraphStyle": {
+    "bullet": {
+     "type": "none"
+    }
+   },
+   "insets": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "verticalAlign": "top",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "нет такого шрифта, курсив",
+  "width": 900,
+  "height": 400,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Съешь же ещё этих мягких французских булок, да выпей чаю. Широкая электрификация южных губерний даст мощный толчок подъёму сельского хозяйства.",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "body",
+   "charStyle": {
+    "fontSize": 36,
+    "fontFamily": "Нет Такого Шрифта",
+    "italic": true
+   },
+   "paragraphStyle": {
+    "bullet": {
+     "type": "none"
+    }
+   },
+   "insets": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "verticalAlign": "middle",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "текст выше рамки, по центру",
+  "width": 600,
+  "height": 120,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Съешь же ещё этих мягких французских булок, да выпей чаю. Широкая электрификация южных губерний даст мощный толчок подъёму сельского хозяйства.",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "body",
+   "charStyle": {
+    "fontSize": 36
+   },
+   "paragraphStyle": {
+    "bullet": {
+     "type": "none"
+    }
+   },
+   "insets": {
+    "top": 8,
+    "right": 8,
+    "bottom": 8,
+    "left": 8
+   },
+   "verticalAlign": "middle",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "автоуменьшение текста",
+  "width": 600,
+  "height": 200,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Съешь же ещё этих мягких французских булок, да выпей чаю. Широкая электрификация южных губерний даст мощный толчок подъёму сельского хозяйства.",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Хвост",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "body",
+   "charStyle": {
+    "fontSize": 48
+   },
+   "paragraphStyle": {
+    "bullet": {
+     "type": "none"
+    },
+    "spaceAfter": 12
+   },
+   "insets": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+   },
+   "verticalAlign": "top",
+   "autofit": "shrinkText",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "пустой абзац в середине",
+  "width": 900,
+  "height": 500,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Первый",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Третий",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "body",
+   "charStyle": {
+    "fontSize": 40
+   },
+   "paragraphStyle": {
+    "bullet": {
+     "type": "none"
+    },
+    "spaceBefore": 8,
+    "spaceAfter": 8
+   },
+   "insets": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "verticalAlign": "bottom",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "сверху, 48 пт, интервал 0,9: первая строка не ужимается выше букв, перенос, перед абзацем 45",
+  "width": 300,
+  "height": 400,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Раз два три четыре",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Два",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "textBox",
+   "charStyle": {
+    "fontSize": 48
+   },
+   "paragraphStyle": {
+    "lineSpacing": 0.9,
+    "spaceBefore": 45,
+    "spaceAfter": 0,
+    "bullet": {
+     "type": "none"
+    },
+    "align": "left"
+   },
+   "insets": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+   },
+   "verticalAlign": "top",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "сверху, интервал 0,8: в первой строке два кегля — по самому крупному",
+  "width": 300,
+  "height": 400,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Раз ",
+        "style": {
+         "fontSize": 24
+        }
+       },
+       {
+        "text": "ДВА",
+        "style": {
+         "fontSize": 60
+        }
+       },
+       {
+        "text": " три",
+        "style": {
+         "fontSize": 24
+        }
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Четыре",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "textBox",
+   "charStyle": {
+    "fontSize": 48
+   },
+   "paragraphStyle": {
+    "lineSpacing": 0.8,
+    "spaceBefore": 45,
+    "spaceAfter": 0,
+    "bullet": {
+     "type": "none"
+    },
+    "align": "left"
+   },
+   "insets": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+   },
+   "verticalAlign": "top",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "сверху, 48 пт, интервал 0,8: первый абзац пустой",
+  "width": 300,
+  "height": 400,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Два",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Три",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "textBox",
+   "charStyle": {
+    "fontSize": 48
+   },
+   "paragraphStyle": {
+    "lineSpacing": 0.8,
+    "spaceBefore": 45,
+    "spaceAfter": 0,
+    "bullet": {
+     "type": "none"
+    },
+    "align": "left"
+   },
+   "insets": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+   },
+   "verticalAlign": "top",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "сверху, 48 пт, интервал 0,8: первый абзац с маркером",
+  "width": 300,
+  "height": 400,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Раз два три четыре",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Пять",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "textBox",
+   "charStyle": {
+    "fontSize": 48
+   },
+   "paragraphStyle": {
+    "lineSpacing": 0.8,
+    "spaceBefore": 45,
+    "spaceAfter": 0,
+    "bullet": {
+     "type": "char",
+     "char": "•"
+    },
+    "align": "left"
+   },
+   "insets": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+   },
+   "verticalAlign": "top",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "сверху, 48 пт, интервал 0,5",
+  "width": 300,
+  "height": 400,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Раз два три четыре",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Пять",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "textBox",
+   "charStyle": {
+    "fontSize": 48
+   },
+   "paragraphStyle": {
+    "lineSpacing": 0.5,
+    "spaceBefore": 45,
+    "spaceAfter": 0,
+    "bullet": {
+     "type": "none"
+    },
+    "align": "left"
+   },
+   "insets": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+   },
+   "verticalAlign": "top",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "сверху, 48 пт, интервал 0,8, две колонки по две строки",
+  "width": 500,
+  "height": 150,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Раз два три четыре пять",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "textBox",
+   "charStyle": {
+    "fontSize": 48
+   },
+   "paragraphStyle": {
+    "lineSpacing": 0.8,
+    "spaceBefore": 45,
+    "spaceAfter": 0,
+    "bullet": {
+     "type": "none"
+    },
+    "align": "left"
+   },
+   "insets": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+   },
+   "verticalAlign": "top",
+   "autofit": "none",
+   "columns": 2,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "сверху, 48 пт, интервал 0,99: строка не ниже букв, поправки нет",
+  "width": 300,
+  "height": 400,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Раз два три четыре",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Пять",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "textBox",
+   "charStyle": {
+    "fontSize": 48
+   },
+   "paragraphStyle": {
+    "lineSpacing": 0.99,
+    "spaceBefore": 45,
+    "spaceAfter": 0,
+    "bullet": {
+     "type": "none"
+    },
+    "align": "left"
+   },
+   "insets": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+   },
+   "verticalAlign": "top",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "сверху, 48 пт, интервал 0,8, две колонки, пять абзацев — три и два",
+  "width": 500,
+  "height": 160,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Раз",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Два",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Три",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Четыре",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Пять",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "textBox",
+   "charStyle": {
+    "fontSize": 48
+   },
+   "paragraphStyle": {
+    "lineSpacing": 0.8,
+    "spaceBefore": 0,
+    "spaceAfter": 0,
+    "bullet": {
+     "type": "none"
+    },
+    "align": "left"
+   },
+   "insets": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+   },
+   "verticalAlign": "top",
+   "autofit": "none",
+   "columns": 2,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "сверху, 48 пт, интервал 0,8, две колонки, абзац рвётся — три строки и две",
+  "width": 500,
+  "height": 160,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Первая Вторая Третья Четвёртая Пятая",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "textBox",
+   "charStyle": {
+    "fontSize": 48
+   },
+   "paragraphStyle": {
+    "lineSpacing": 0.8,
+    "spaceBefore": 0,
+    "spaceAfter": 0,
+    "bullet": {
+     "type": "none"
+    },
+    "align": "left"
+   },
+   "insets": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+   },
+   "verticalAlign": "top",
+   "autofit": "none",
+   "columns": 2,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "сверху, 48 пт, интервал 1, две колонки по очереди — три и одна",
+  "width": 500,
+  "height": 180,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Раз",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Два",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Три",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Четыре",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "textBox",
+   "charStyle": {
+    "fontSize": 48
+   },
+   "paragraphStyle": {
+    "lineSpacing": 1.0,
+    "spaceBefore": 0,
+    "spaceAfter": 0,
+    "bullet": {
+     "type": "none"
+    },
+    "align": "left"
+   },
+   "insets": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+   },
+   "verticalAlign": "top",
+   "autofit": "none",
+   "columns": 2,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "посередине, 48 пт, интервал 0,8, две колонки — три и два",
+  "width": 500,
+  "height": 220,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Раз",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Два",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Три",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Четыре",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Пять",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "textBox",
+   "charStyle": {
+    "fontSize": 48
+   },
+   "paragraphStyle": {
+    "lineSpacing": 0.8,
+    "spaceBefore": 0,
+    "spaceAfter": 0,
+    "bullet": {
+     "type": "none"
+    },
+    "align": "left"
+   },
+   "insets": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+   },
+   "verticalAlign": "middle",
+   "autofit": "none",
+   "columns": 2,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "снизу, 48 пт, интервал 0,8, две колонки — абзац рвётся",
+  "width": 500,
+  "height": 180,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Первая Вторая Третья Четвёртая",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "textBox",
+   "charStyle": {
+    "fontSize": 48
+   },
+   "paragraphStyle": {
+    "lineSpacing": 0.8,
+    "spaceBefore": 0,
+    "spaceAfter": 0,
+    "bullet": {
+     "type": "none"
+    },
+    "align": "left"
+   },
+   "insets": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+   },
+   "verticalAlign": "bottom",
+   "autofit": "none",
+   "columns": 2,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "посередине, 48 пт, интервал 0,8, две колонки — абзац рвётся",
+  "width": 500,
+  "height": 180,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Первая Вторая Третья Четвёртая Пятая",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "textBox",
+   "charStyle": {
+    "fontSize": 48
+   },
+   "paragraphStyle": {
+    "lineSpacing": 0.8,
+    "spaceBefore": 0,
+    "spaceAfter": 0,
+    "bullet": {
+     "type": "none"
+    },
+    "align": "left"
+   },
+   "insets": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+   },
+   "verticalAlign": "middle",
+   "autofit": "none",
+   "columns": 2,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "посередине, 48 пт, интервал 1, три колонки — пять абзацев",
+  "width": 900,
+  "height": 180,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Раз",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Два",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Три",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Четыре",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Пять",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "textBox",
+   "charStyle": {
+    "fontSize": 48
+   },
+   "paragraphStyle": {
+    "lineSpacing": 1,
+    "spaceBefore": 0,
+    "spaceAfter": 0,
+    "bullet": {
+     "type": "none"
+    },
+    "align": "left"
+   },
+   "insets": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+   },
+   "verticalAlign": "middle",
+   "autofit": "none",
+   "columns": 3,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "снизу, 48 пт, интервал 1, две колонки — абзац рвётся",
+  "width": 500,
+  "height": 180,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Первая Вторая Третья",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "textBox",
+   "charStyle": {
+    "fontSize": 48
+   },
+   "paragraphStyle": {
+    "lineSpacing": 1,
+    "spaceBefore": 0,
+    "spaceAfter": 0,
+    "bullet": {
+     "type": "none"
+    },
+    "align": "left"
+   },
+   "insets": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+   },
+   "verticalAlign": "bottom",
+   "autofit": "none",
+   "columns": 2,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "сверху, 48 пт, интервал 1, две колонки — текст не влез, хвост спрятан",
+  "width": 500,
+  "height": 180,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Раз",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Два",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Три",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Четыре",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Пять",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Шесть",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Семь",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Восемь",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     },
+     {
+      "runs": [
+       {
+        "text": "Девять",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "textBox",
+   "charStyle": {
+    "fontSize": 48
+   },
+   "paragraphStyle": {
+    "lineSpacing": 1.0,
+    "spaceBefore": 0,
+    "spaceAfter": 0,
+    "bullet": {
+     "type": "none"
+    },
+    "align": "left"
+   },
+   "insets": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+   },
+   "verticalAlign": "top",
+   "autofit": "none",
+   "columns": 2,
+   "columnGap": 18
+  }
+ },
+ {
+  "name": "подпись по середине, 48 пт, отступы 30/40/30/90 (плашка «Что будет сегодня»)",
+  "width": 1600,
+  "height": 232,
+  "content": {
+   "body": {
+    "paragraphs": [
+     {
+      "runs": [
+       {
+        "text": "Мы разберёмся в визуальных стилях игр",
+        "style": {}
+       }
+      ],
+      "style": {},
+      "level": 0
+     }
+    ]
+   },
+   "role": "label",
+   "charStyle": {
+    "fontSize": 48
+   },
+   "paragraphStyle": {
+    "bullet": {
+     "type": "none"
+    }
+   },
+   "insets": {
+    "top": 30,
+    "right": 40,
+    "bottom": 30,
+    "left": 90
+   },
+   "verticalAlign": "middle",
+   "autofit": "none",
+   "columns": 1,
+   "columnGap": 18
+  }
+ }
+]

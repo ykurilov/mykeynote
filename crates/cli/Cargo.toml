@@ -1,0 +1,22 @@
+[package]
+name = "mykeynote-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+mk-agent.workspace = true
+mk-core.workspace = true
+mk-render.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
+indexmap.workspace = true
+serde.workspace = true
+toml_edit.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[[bin]]
+name = "mykeynote"
+path = "src/main.rs"

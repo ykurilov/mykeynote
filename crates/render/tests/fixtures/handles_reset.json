@@ -1,0 +1,8 @@
+[
+  { "name": "прямоугольник", "geometry": { "type": "rectangle" }, "width": 200, "height": 100, "bounds": [0,  0,  1,  1], "subpaths": 1 },
+  { "name": "скруглённый, радиус 25", "geometry": { "type": "roundedRectangle", "cornerRadius": 25 }, "width": 200, "height": 100, "bounds": [0,  0,  1,  1], "subpaths": 1 },
+  { "name": "эллипс", "geometry": { "type": "ellipse" }, "width": 200, "height": 100, "bounds": [0,  0,  1,  1], "subpaths": 1 },
+  { "name": "звезда", "geometry": { "type": "star", "points": 5, "innerRatio": 0.38 }, "width": 110, "height": 110, "bounds": [0.025,  0,  0.976,  0.905], "subpaths": 1 },
+  { "name": "облачко с цитатой", "geometry": { "type": "quoteBubble" }, "width": 130, "height": 64, "bounds": [0.001,  0.006,  0.997,  1.2], "subpaths": 1 },
+  { "name": "прямоугольный комментарий", "geometry": { "type": "callout" }, "width": 100, "height": 100, "bounds": [-0.2,  0,  1,  1], "subpaths": 1 }
+]

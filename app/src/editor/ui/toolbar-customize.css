@@ -1,0 +1,86 @@
+/* «Настроить панель инструментов…» — шторка под панелью, размеры по снимку Keynote (S14). */
+.tb-sheet-veil { position: fixed; inset: 70px 0 0 0; z-index: 60; }
+.tb-sheet {
+  position: fixed; z-index: 61; top: 70px; left: 50%; transform: translateX(-50%);
+  width: min(100vw, 1480px); padding: 13px 25px 12px; box-sizing: border-box;
+  background: var(--tb-sheet-bg); color: var(--tb-sheet-text); border-radius: 0 0 10px 10px;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.2), 0 12px 32px rgba(0, 0, 0, 0.25);
+  animation: tb-sheet-in 0.2s ease-out; user-select: none; -webkit-user-select: none;
+  font-size: 13px;
+}
+@keyframes tb-sheet-in { from { transform: translate(-50%, -24px); opacity: 0; } }
+.tb-sheet { --tb-sheet-bg: #ffffff; --tb-sheet-text: #262626; --tb-bezel: #efeeee; --tb-label: #3b3b3b; --tb-box: #f7f7f7; --tb-line: #e2e2e2; }
+@media (prefers-color-scheme: dark) {
+  .tb-sheet { --tb-sheet-bg: #2c2c2e; --tb-sheet-text: #e6e6e6; --tb-bezel: #3d3d3f; --tb-label: #d0d0d0; --tb-box: #252527; --tb-line: #444; }
+}
+.tb-sheet__title { line-height: 16px; }
+.tb-sheet__title--default { margin-top: 16px; }
+/* Ряды по снимку Keynote: шаг рядов 74 точки при любой длине подписей; объект — ячейка 1/13,3 ширины,
+   полные ряды растягиваются поровну до края, последний ряд прижат влево (его остаток забирает ::after). */
+.tb-sheet__palette { display: flex; flex-wrap: wrap; align-items: flex-start; padding: 29px 30px 0; }
+.tb-sheet__palette::after { content: ""; flex: 1000 0 0; }
+.tb-sheet__item { flex: 1 0 calc(100% / 13.3); min-width: 80px; height: 74px; display: flex; justify-content: center; cursor: default; }
+.tb-sheet__item--wide { flex-basis: calc(196% / 13.3); min-width: 196px; }
+/* «На передний план» и «На задний план» у Keynote шире: во втором ряду 12 объектов. */
+.tb-sheet__item--layer { flex-basis: calc(127% / 13.3); min-width: 102px; }
+.tb-sheet__item--used { opacity: 0.35; }
+.tb-sheet__default {
+  /* Как у Keynote: набор тянется от края до края полосы; в узком окне промежутки сжимаются, а не обрезают конец. */
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; margin-top: 12px; padding: 18px 14px 10px 20px; overflow: hidden;
+  background: var(--tb-box); border: 1px solid var(--tb-line); border-radius: 8px; cursor: default;
+}
+.tb-sheet__default .tb-face__bezel { background: transparent; }
+.tb-sheet__default .tb-face__label { max-width: none; white-space: nowrap; }
+.tb-sheet__default-space { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: none; }
+.tb-sheet__footer { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; }
+.tb-sheet__show { display: flex; align-items: center; gap: 8px; }
+.tb-sheet__popup {
+  display: flex; align-items: center; gap: 6px; height: 22px; padding: 0 3px 0 7px; border: none; border-radius: 5px;
+  background: var(--tb-sheet-bg); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.2), 0 1px 1.5px rgba(0, 0, 0, 0.12); color: inherit; font-size: 13px;
+}
+/* Синий квадрат со стрелками вверх-вниз, как у всплывающей кнопки macOS. */
+.tb-sheet__popup-arrows { display: flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 4px; background: var(--system-accent, #0a63e0); color: #fff; }
+/* У Keynote после выбора во всплывающем меню кольца фокуса нет. */
+.tb-sheet__popup:focus { outline: none; }
+.tb-sheet__done { height: 22px; min-width: 70px; padding: 0 12px; background: var(--system-accent, #0a63e0); color: #fff; font-size: 13px; box-shadow: none; }
+
+/* Объект: значок в подложке, подпись под ним (в две строки, как «Воспроизвести в окне»). */
+.tb-face { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--tool-icon); }
+.tb-face__bezel { width: 40px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: var(--tb-bezel, var(--tool-box)); }
+.tb-face__bezel--on { background: var(--tool-box); }
+/* Ширина подписи по Keynote: «Добавить слайд» и «Список объектов» в одну строку, «На передний план» — в две. */
+.tb-face__label { max-width: 95px; text-wrap: balance; text-align: center; line-height: 13px; color: var(--tb-label, var(--tool-label)); font-size: 11px; }
+.tb-face__trio { display: flex; gap: 4px; }
+/* Шаг «Формат · Анимация · Документ» 65 точек, как у Keynote: подписи не слипаются. */
+.tb-face__part { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 61px; }
+.tb-face__zoom { display: flex; align-items: center; justify-content: center; width: 100%; }
+.tb-face__space { width: 28px; height: 28px; margin-top: -2px; box-sizing: border-box; border: 1px solid var(--tb-line, #d6d6d6); background: var(--tb-sheet-bg, #fff); display: flex; align-items: center; justify-content: center; }
+.tb-face__space--flex { width: 42px; }
+
+/* Призрак под указателем. */
+/* Призрак как у Keynote: только значок в подложке, без подписи, там же под указателем, где его схватили. */
+.tb-ghost { position: fixed; z-index: 70; pointer-events: none; display: flex; justify-content: center; opacity: 0.85; font-size: 13px; }
+.tb-ghost .tb-face__label { visibility: hidden; }
+.tb-ghost--set { justify-content: flex-start; }
+/* Пока идёт настройка, кнопки панели у Keynote все обычного цвета, серых нет. */
+.toolbar--customizing .tool:disabled { opacity: 1; }
+.tb-ghost__set { padding: 4px 8px; border-radius: 6px; background: var(--tool-box); color: var(--tool-label); }
+
+/* Панель во время настройки: кнопки только перетаскиваются, пробелы видны рамками. */
+.toolbar--customizing { z-index: 62; }
+.toolbar--customizing .tb-slot { display: flex; align-self: stretch; cursor: default; }
+.toolbar--customizing .tb-slot > * { pointer-events: none; }
+.toolbar--customizing .tb-slot--flex { flex: 1; }
+.toolbar--customizing .toolbar__space,
+.toolbar--customizing .toolbar__fixed-space { height: 28px; margin-top: 4px; box-sizing: border-box; border: 1px solid var(--tool-box); }
+.toolbar__fixed-space { flex: none; align-self: stretch; }
+.toolbar__inspector { display: flex; align-items: flex-start; flex: none; }
+.toolbar__drop { flex: none; align-self: stretch; }
+.toolbar__drop--flex { flex: 1; min-width: 32px; }
+.toolbar--drop-default .toolbar__row { box-shadow: inset 0 0 0 2px var(--system-accent, #0a63e0); border-radius: 6px; }
+
+/* «Показывать»: «Только значок» — без подписей, ряд ниже. */
+.toolbar--icon { height: 56px; }
+.toolbar--icon .toolbar__row { height: 28px; }
+.toolbar--icon .tool { height: 28px; }
+.toolbar--icon .tool__label { display: none; }

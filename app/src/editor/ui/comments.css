@@ -1,0 +1,203 @@
+/* Комментарии на холсте по замерам Keynote 14.5 (s22, s27, s6):
+   1) Объектный: жёлтый квадратик 14 пт у угла объекта, жёлтая линия вдоль левого края,
+      белая заметка 266×156 (слева или справа со стрелкой к середине края), автор #b79a3d.
+   2) Свободный стикер слайда: жёлтый #fdf7b3 размером 450×262.5 в координатах слайда,
+      всегда виден по центру своей точки; в режиме правки внизу золотистые «Удалить» и ‹ ›.
+   Цвета — от «Авторского цвета» автора (--comment-note, --comment-mark, --comment-accent), по умолчанию жёлтый. */
+.comment-marker {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--comment-accent, color(display-p3 0.7176 0.6039 0.2392));
+  border-radius: 1px;
+  background: var(--comment-mark, color(display-p3 0.9922 0.9569 0.6431));
+  cursor: default;
+  z-index: 4;
+}
+.comment-edge {
+  position: absolute;
+  width: 1.5px;
+  background: var(--comment-accent, color(display-p3 0.7176 0.6039 0.2392));
+  z-index: 4;
+  pointer-events: none;
+}
+.comment-note {
+  position: absolute;
+  width: 266px;
+  height: 156px;
+  box-sizing: border-box;
+  transform: translateX(calc(-100% - 10px));
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.18), 0 6px 20px rgba(0, 0, 0, 0.2);
+  color: #1d1d1f;
+  font: 13px/1.35 -apple-system, BlinkMacSystemFont, sans-serif;
+  z-index: 5;
+}
+/* Стрелка вправо — к середине левого края объекта. */
+.comment-note::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  box-shadow: 0.5px -0.5px 0 rgba(0, 0, 0, 0.14);
+  transform: translateY(-50%) rotate(45deg) scale(0.75, 1);
+}
+/* Когда слева нет места: белая заметка справа от объекта, стрелка влево к его правому краю. */
+.comment-note--right {
+  transform: none;
+}
+.comment-note--right::after {
+  right: auto;
+  left: -7px;
+  box-shadow: -0.5px 0.5px 0 rgba(0, 0, 0, 0.14);
+}
+.comment-note__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 14px 0 14px;
+  font-size: 12px;
+}
+.comment-note__author {
+  color: var(--comment-accent, color(display-p3 0.7176 0.6039 0.2392));
+  font-size: 13px;
+  font-weight: 600;
+}
+.comment-note__time {
+  color: #808080;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.comment-note__text {
+  flex: 1;
+  resize: none;
+  border: 0;
+  outline: 0;
+  padding: 6px 14px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  box-sizing: border-box;
+}
+.comment-note__text--view {
+  white-space: pre-wrap;
+  overflow: hidden;
+  user-select: none;
+}
+.comment-note__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 14px 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+.comment-note__footer button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: 500 13px -apple-system, BlinkMacSystemFont, sans-serif;
+  cursor: default;
+}
+.comment-note__delete {
+  color: var(--comment-accent, color(display-p3 0.7176 0.6039 0.2392));
+}
+.comment-note__done {
+  color: #0a64d6;
+  font-weight: 600;
+}
+.comment-note__done:disabled {
+  color: rgba(0, 0, 0, 0.25);
+}
+.comment-note__pager {
+  display: flex;
+  gap: 14px;
+}
+.comment-note__pager button {
+  color: var(--comment-accent, color(display-p3 0.7176 0.6039 0.2392));
+  font-size: 16px;
+  line-height: 1;
+}
+.comment-note__pager button:disabled {
+  color: color-mix(in display-p3, var(--comment-accent, color(display-p3 0.7176 0.6039 0.2392)) 35%, transparent);
+}
+
+/* Комментарий к слайду (замер Keynote 14.5): жёлтый #fdf7b3 размером 450×262.5 в координатах
+   слайда (масштабируется через --s), по центру своей точки, без стрелки;
+   шапка: жирный золотистый автор #b79a3d и серое время #a8a8a8;
+   нижняя панель «Удалить ‹ ›» появляется только в режиме правки и без разделительной полосы. */
+.comment-note--slide {
+  --s: 0.68;
+  /* Место стикера считает CommentLayer на целых пикселях; сдвиг белой заметки здесь не нужен. */
+  transform: none;
+  background: linear-gradient(
+    var(--comment-note-top, var(--comment-note, color(display-p3 0.9922 0.9686 0.702))),
+    var(--comment-note-bottom, var(--comment-note, color(display-p3 0.9922 0.9686 0.702)))
+  );
+  /* Keynote 14 (замер в настоящих пикселях Retina, 04.12): край — волосяная линия в один пиксель экрана,
+     серая #bbb с прозрачностью 0.79 поверх заливки (на любом цвете стикера), и мягкая тень вокруг,
+     чуть сильнее книзу и вправо. Тема окна стикер не меняет. */
+  border: 0;
+  border-radius: 1px;
+  box-shadow:
+    inset 0 0 0 0.5px rgba(187, 187, 187, 0.79),
+    0.1px 0.6px 2.5px rgba(0, 0, 0, 0.19);
+  color: #000;
+  font: calc(23.5px * var(--s)) / 1.3 -apple-system, BlinkMacSystemFont, sans-serif;
+  z-index: 4;
+}
+.comment-note--slide.comment-note--editing {
+  z-index: 6;
+}
+.comment-note--slide::after {
+  display: none;
+}
+.comment-note--slide .comment-note__head {
+  padding: calc(21px * var(--s)) calc(29px * var(--s)) 0 calc(29px * var(--s));
+}
+.comment-note--slide .comment-note__author {
+  color: var(--comment-accent, color(display-p3 0.7176 0.6039 0.2392));
+  font-size: calc(22px * var(--s));
+  font-weight: 700;
+}
+.comment-note--slide .comment-note__author {
+  flex-shrink: 0;
+}
+/* Длинная подпись времени у Keynote уступает имени автора и обрезается многоточием («33 минут…»). */
+.comment-note--slide .comment-note__time {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #a8a8a8;
+  font-size: calc(20px * var(--s));
+  font-weight: 600;
+}
+.comment-note--slide .comment-note__text {
+  padding: calc(8px * var(--s)) calc(29px * var(--s));
+}
+.comment-note--slide .comment-note__footer {
+  padding: 0 calc(29px * var(--s)) calc(14px * var(--s));
+  border-top: 0;
+}
+.comment-note--slide .comment-note__footer button {
+  font-size: calc(21px * var(--s));
+  font-weight: 500;
+}
+.comment-note--slide .comment-note__delete {
+  color: var(--comment-accent, color(display-p3 0.7176 0.6039 0.2392));
+}
+.comment-note--slide .comment-note__pager {
+  gap: calc(24px * var(--s));
+}
+.comment-note--slide .comment-note__pager button {
+  color: var(--comment-accent, color(display-p3 0.7176 0.6039 0.2392));
+  font-size: calc(26px * var(--s));
+}

@@ -1,0 +1,104 @@
+/* «Галерея изображений»: вкладка инспектора и стрелки на слайде (вид Keynote 14.5). */
+/* «Оформление»: строки ровным шагом 24 пт, как у Keynote 14.5 (k61). */
+.gallery-tab__look .checkbox,
+.gallery-tab__look .radio-line {
+  min-height: 24px;
+  margin: 0;
+}
+.gallery-tab__mode {
+  margin: 0 0 0 20px;
+}
+.gallery-tab__mode--off {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.gallery-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  /* Высокий список до низа панели, пустые строки полосами, как у Keynote 14.5 (k61). */
+  height: max(220px, calc(100vh - 514px));
+  overflow-y: auto;
+  border: 1px solid var(--insp-line, rgba(0, 0, 0, 0.12));
+  /* Полосы сплошные, а не полупрозрачные: иначе сквозь них темнеет подложка панели (k61: #FFF и #F4F5F5). */
+  --gallery-stripe: color-mix(in srgb, var(--insp-control, #fff) 95.7%, #000);
+  background: repeating-linear-gradient(to bottom, var(--insp-control, #fff) 0 43px, var(--gallery-stripe) 43px 86px);
+  background-attachment: local;
+}
+.gallery-list__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 43px;
+  box-sizing: border-box;
+  padding: 0 8px;
+  cursor: default;
+}
+/* Видимый кадр в списке — серая полоса на всю ширину, заметно темнее полос, как у Keynote 14.5 (k61: #DCDCDC). */
+.gallery-list__item--current {
+  background: color-mix(in srgb, var(--insp-control, #fff) 86.3%, #000);
+}
+.gallery-list__thumb {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 2px;
+  flex: none;
+}
+.gallery-list__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* «+ −» — одна белая кнопка с тонкой чертой посередине, как у Keynote 14.5 (k61). */
+.gallery-list__buttons {
+  display: inline-flex;
+  margin-top: 10px;
+  border-radius: 6px;
+  background: var(--insp-control, #fff);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.14), 0 1px 1.5px rgba(0, 0, 0, 0.12);
+}
+.gallery-list__btn {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  line-height: 20px;
+}
+.gallery-list__btn + .gallery-list__btn::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: rgba(0, 0, 0, 0.1);
+}
+.gallery-list__btn:disabled {
+  opacity: 0.35;
+}
+
+/* Стрелки листания у выбранной галереи — только в редакторе. */
+.gallery-arrow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  margin-top: -15px;
+  border: none;
+  border-radius: 50%;
+  /* Тёмный полупрозрачный кружок с белой галочкой, как у Keynote 14.5 (k61). */
+  background: rgba(60, 60, 60, 0.82);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  z-index: 3;
+}
+.gallery-arrow:hover {
+  background: rgba(40, 40, 40, 0.9);
+}

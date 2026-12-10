@@ -1,0 +1,588 @@
+/* Плавающая панель «Запись звука» («Вставить › Запись звука») и модальное окно
+   «Правка записи», по замерам Keynote 14:
+   - HUD-панель: 312×150 пт, углы 6 пт, почти без тени, заголовок 29 пт;
+   - волна: шаг штрихов 2 пт, толщина 1 пт, цвет P3 (235, 75, 70);
+   - «Стоп» и малая кнопка записи: 32×32 пт (0,103 ширины панели);
+   - окно «Правка записи»: 634×294 пт, синяя рамка обрезки #007aff, кнопки «Прослушать»,
+     круглые «Запись / Обрезать / Удалить» и синяя «Готово». */
+
+.rec-audio {
+  position: absolute;
+  left: 50%;
+  bottom: 48px;
+  z-index: 45;
+  box-sizing: border-box;
+  width: 312px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px;
+  background: rgba(226, 226, 228, 0.88);
+  -webkit-backdrop-filter: blur(28px) saturate(0.42);
+  backdrop-filter: blur(28px) saturate(0.42);
+  border: 0.5px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.05);
+  color: #1d1d1f;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  .rec-audio {
+    background: rgba(44, 44, 48, 0.86);
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
+    color: #f5f5f7;
+  }
+}
+
+.rec-audio__header {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  height: 29px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.12);
+  cursor: grab;
+}
+
+.rec-audio__header:active {
+  cursor: grabbing;
+}
+
+@media (prefers-color-scheme: dark) {
+  .rec-audio__header {
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.rec-audio__close {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(120, 120, 126, 0.78);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.rec-audio__close:hover {
+  background: rgba(96, 96, 102, 0.92);
+}
+
+.rec-audio__title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.rec-audio__edit-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 2px 4px;
+  border: none;
+  background: transparent;
+  color: var(--accent, #007aff);
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.rec-audio__edit-btn:hover {
+  opacity: 0.78;
+}
+
+.rec-audio__body {
+  flex: 1;
+  min-height: 119px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.rec-audio__body--error {
+  padding-top: 12px;
+}
+
+/* ---------- Исходное состояние: одна крупная красная кнопка записи (50×50, внутри 39×39) */
+
+.rec-audio__record-idle {
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.14);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 80ms ease;
+}
+
+.rec-audio__record-idle:hover {
+  transform: scale(1.03);
+}
+
+.rec-audio__record-idle:active {
+  transform: scale(0.96);
+}
+
+.rec-audio__record-idle-dot {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: #ff3b30;
+  background: color(display-p3 0.922 0.294 0.275);
+  display: block;
+}
+
+/* ---------- Волна (во время записи и после остановки) */
+
+.rec-audio__wave-wrap {
+  position: relative;
+  width: 100%;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.rec-audio__wave-wrap--scrub {
+  cursor: ew-resize;
+}
+
+.rec-audio__wave-svg {
+  width: 312px;
+  flex: none;
+  height: 60px;
+  display: block;
+}
+
+.rec-audio__axis {
+  stroke: rgba(60, 60, 67, 0.55);
+  stroke-width: 1;
+  stroke-dasharray: 1 2;
+}
+
+@media (prefers-color-scheme: dark) {
+  .rec-audio__axis {
+    stroke: rgba(235, 235, 245, 0.4);
+  }
+}
+
+.rec-audio__bar {
+  stroke: #e53935;
+  stroke: color(display-p3 0.902 0.255 0.235);
+  stroke-width: 1;
+  stroke-linecap: butt;
+}
+
+.rec-audio rect.rec-audio__bar {
+  stroke: none;
+  fill: #e03a34;
+  fill: color(display-p3 0.922 0.298 0.275);
+}
+
+.rec-audio__bar--dim {
+  stroke: rgba(142, 142, 147, 0.42);
+}
+
+.rec-audio__needle {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  transform: translateX(-0.5px);
+  background: #1d1d1f;
+  pointer-events: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .rec-audio__needle {
+    background: #f5f5f7;
+  }
+}
+
+.rec-audio__needle--recording {
+  background: #ff3b30;
+  background: color(display-p3 0.922 0.294 0.275);
+}
+
+/* ---------- Нижняя панель кнопок HUD */
+
+.rec-audio__controls {
+  flex: 1;
+  width: 100%;
+  padding: 0 10px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.rec-audio__stop-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.14);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.rec-audio__stop-sq {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: #48484a;
+  display: block;
+}
+
+.rec-audio__record-small {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.14);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.rec-audio__record-small-dot {
+  width: 16.5px;
+  height: 16.5px;
+  border-radius: 50%;
+  background: #ff3b30;
+  background: color(display-p3 0.922 0.294 0.275);
+  display: block;
+}
+
+.rec-audio__push {
+  flex: 1;
+  min-width: 0;
+  height: 23px;
+  padding: 0 6px;
+  border-radius: 5px;
+  border: 0.5px solid rgba(0, 0, 0, 0.14);
+  background: #ffffff;
+  box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.10);
+  color: #1d1d1f;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 21px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rec-audio__push:hover:not(:disabled) {
+  background: #f5f5f7;
+}
+
+.rec-audio__push:active:not(:disabled) {
+  background: #e8e8ed;
+}
+
+.rec-audio__push:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (prefers-color-scheme: dark) {
+  .rec-audio__push {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #f5f5f7;
+  }
+  .rec-audio__push:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.24);
+  }
+}
+
+.rec-audio__error {
+  margin: 8px 10px 8px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: rgba(255, 59, 48, 0.14);
+  color: #b71c1c;
+  font-size: 11px;
+  line-height: 14px;
+  text-align: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  .rec-audio__error {
+    background: rgba(255, 69, 58, 0.22);
+    color: #ff9a93;
+  }
+}
+
+/* ---------- Модальное окно «Правка записи» (как в Keynote 14: 634×294 пт) */
+
+.rec-edit-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.rec-edit {
+  box-sizing: border-box;
+  width: 634px;
+  max-width: calc(100vw - 32px);
+  height: 294px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.14);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22), 0 1px 3px rgba(0, 0, 0, 0.10);
+  color: #1d1d1f;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  .rec-edit {
+    background: #2c2c2e;
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #f5f5f7;
+  }
+}
+
+.rec-edit__header {
+  flex: none;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.10);
+}
+
+@media (prefers-color-scheme: dark) {
+  .rec-edit__header {
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.rec-edit__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.rec-edit__wave-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.10);
+  overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  .rec-edit__wave-wrap {
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.rec-edit__wave-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rec-edit__selection {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-top: 2px solid #007aff;
+  border-bottom: 2px solid #007aff;
+  background: rgba(0, 122, 255, 0.08);
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.rec-edit__time {
+  position: absolute;
+  top: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 13px;
+  color: #007aff;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.rec-edit__time--start {
+  left: 6px;
+}
+
+.rec-edit__time--end {
+  right: 6px;
+}
+
+.rec-edit__handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  padding: 0;
+  border: none;
+  background: #007aff;
+  cursor: ew-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5px;
+}
+
+.rec-edit__handle--start {
+  margin-left: -10px;
+  border-radius: 4px 0 0 4px;
+}
+
+.rec-edit__handle--end {
+  border-radius: 0 4px 4px 0;
+}
+
+.rec-edit__handle-grip {
+  width: 1px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 0.5px;
+}
+
+.rec-edit__footer {
+  flex: none;
+  height: 68px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.rec-edit__btn {
+  width: 118px;
+  height: 22px;
+  margin-top: 12px;
+  padding: 0 10px;
+  border-radius: 5px;
+  border: 0.5px solid rgba(0, 0, 0, 0.14);
+  background: #ffffff;
+  box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.10);
+  color: #1d1d1f;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.rec-edit__btn:hover:not(:disabled) {
+  background: #f5f5f7;
+}
+
+.rec-edit__btn--primary {
+  border-color: rgba(0, 102, 230, 0.45);
+  background: linear-gradient(180deg, #1a86ff 0%, #006ae6 100%);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.rec-edit__btn--primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #0d7cf8 0%, #005fd1 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .rec-edit__btn:not(.rec-edit__btn--primary) {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #f5f5f7;
+  }
+}
+
+.rec-edit__center-tools {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+  gap: 14px;
+}
+
+.rec-edit__tool {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0.5px solid rgba(0, 0, 0, 0.14);
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.10);
+  color: #1d1d1f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.rec-edit__tool:hover:not(:disabled) {
+  background: #f5f5f7;
+}
+
+.rec-edit__tool:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (prefers-color-scheme: dark) {
+  .rec-edit__tool {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #f5f5f7;
+  }
+}
+
+.rec-edit__record-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ff3b30;
+  background: color(display-p3 0.922 0.294 0.275);
+  display: block;
+}

@@ -1,0 +1,17 @@
+{
+  "about": "Новая фигура из «Вставить › Фигура» Keynote 14 (размер — замер k23, слайд 1920×1080; фигура — как у редактора, shapeGeometry): agent — addShape без frame и без параметров, kind — пункт меню редактора. Читают crates/agent/tests/new_shape_look.rs и app/src/editor/logic/objects.test.ts.",
+  "cases": [
+    { "shape": "rectangle", "kind": "rectangle", "size": [100, 100], "geometry": { "type": "rectangle" } },
+    { "shape": "roundedRectangle", "kind": "roundedRectangle", "size": [100, 100], "geometry": { "type": "roundedRectangle", "cornerRadius": 15 } },
+    { "shape": "ellipse", "kind": "ellipse", "size": [100, 100], "geometry": { "type": "ellipse" } },
+    { "shape": "triangle", "kind": "triangle", "size": [100, 100], "geometry": { "type": "triangle" } },
+    { "shape": "rightTriangle", "kind": "rightTriangle", "size": [100, 100], "geometry": { "type": "rightTriangle" } },
+    { "shape": "arrow", "kind": "arrow", "size": [100, 100], "geometry": { "type": "arrow" } },
+    { "shape": "doubleArrow", "kind": "doubleArrow", "size": [110, 100], "geometry": { "type": "doubleArrow" } },
+    { "shape": "diamond", "kind": "diamond", "size": [100, 100], "geometry": { "type": "diamond" } },
+    { "shape": "quoteBubble", "kind": "quoteBubble", "size": [130, 64], "geometry": { "type": "quoteBubble" } },
+    { "shape": "callout", "kind": "callout", "size": [100, 100], "geometry": { "type": "callout" } },
+    { "shape": "polygon", "kind": "pentagon", "size": [110, 110], "geometry": { "type": "polygon", "sides": 5 } },
+    { "shape": "star", "kind": "star", "size": [110, 110], "geometry": { "type": "star", "points": 5, "innerRatio": 0.38 } }
+  ]
+}

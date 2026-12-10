@@ -1,0 +1,2592 @@
+/* Окна показа и докладчика (этап B). */
+html:has(.show-root),
+body:has(.show-root) {
+  margin: 0;
+  background: #000;
+  overflow: hidden;
+}
+
+.show-root {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #000;
+  cursor: none;
+  user-select: none;
+}
+
+.show-root--pointer {
+  cursor: default;
+}
+
+.show-frame {
+  position: relative;
+  overflow: hidden;
+  width: min(100vw, calc(100vh * var(--slide-aspect)));
+  aspect-ratio: var(--slide-aspect);
+  background: #000;
+}
+
+.show-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.show-layer > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Живой слой видео поверх слайда в окне показа и окне докладчика. */
+.show-media-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.show-media-box {
+  position: absolute;
+  transform-origin: center;
+  overflow: hidden;
+}
+
+.show-media-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.show-web-video-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.show-web-video-box--active {
+  pointer-events: auto;
+  background: #000;
+}
+
+.show-web-video-play {
+  pointer-events: auto;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.94);
+  color: #3a3a3c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.show-web-video-play:hover {
+  background: #ffffff;
+  transform: scale(1.06);
+}
+
+.show-web-video-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #000;
+}
+
+.show-web-video-offline {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #141416;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.show-web-video-offline__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.42);
+}
+
+.show-web-video-offline__card {
+  position: relative;
+  z-index: 2;
+  max-width: 82%;
+  padding: 18px 24px;
+  border-radius: 12px;
+  background: rgba(24, 24, 26, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.show-web-video-offline__title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.show-web-video-offline__sub {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.show-web-video-offline__actions {
+  margin-top: 6px;
+  display: flex;
+  gap: 10px;
+}
+
+.show-web-video-offline__btn {
+  padding: 6px 16px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.show-build {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Слово или буква при показе текста по словам и буквам. */
+.show-unit {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.show-build[data-hidden],
+.show-build[data-lifted] {
+  visibility: hidden;
+}
+
+/* Объёмный слой «Куба» и «Зеркально»: копия объекта, перспектива на HTML честная. */
+.show-depth {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.show-depth > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* «Волшебный сдвиг»: точка поворота задаётся в координатах слайда. */
+.show-magic {
+  transform-box: view-box;
+}
+
+/* Навигатор слайдов окна показа: полоса слева во всю высоту, как у Keynote 14.5 (замер kctl2) */
+.show-nav {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  font: 13px -apple-system, BlinkMacSystemFont, sans-serif;
+  cursor: default;
+}
+
+/* Чёрная подложка во всё окно: под ней лежит закрытый навигатор. */
+.show-root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+
+/* Закрытый навигатор не прячется, а лежит под подложкой: WebKit заранее рисует миниатюры с фото,
+   и по цифре полоса выходит одним кадром. Спрятанный через visibility он рисовался только при открытии,
+   и полоса выходила на 0,28–0,42 с против 0,21–0,27 у Keynote 14.5 (запись g3 05.12). */
+.show-nav--closed {
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* После «Переход» Keynote 14.5 в том же кадре меняет слайд и подсветку, затем плавно уводит полосу
+   влево за ≈0,17 с (запись g3 05.12: сдвиг 0/10/30/58/85/104/118 из 118 px через кадр). Полоса закрывается
+   вместе со сменой слайда (navigatorLeave.ts); первые кадры отъезда WebKit отдаёт с той же задержкой,
+   поэтому на экране 260 мс анимации видны как ≈0,17 с (запись m-full9: при 200 мс было ≈0,12 с). */
+.show-nav--leaving {
+  animation: show-nav-leave 260ms;
+}
+
+@keyframes show-nav-leave {
+  0%,
+  8% {
+    z-index: 20;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  100% {
+    z-index: 20;
+    transform: translateX(-100%);
+  }
+}
+
+.show-nav__back {
+  flex: none;
+  width: 20px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgb(255 255 255 / 0.6);
+}
+
+/* Размеры по навигатору Keynote 14.5 (замер kctl2): поле номера узкое, миниатюры 135 pt
+   с шагом 84, номер внизу слева, у текущего и набранного — жирный белый. */
+.show-nav {
+  background: #1e2022;
+  box-shadow: 2px 0 8px rgb(0 0 0 / 0.35);
+}
+
+/* Строка поля у Keynote — чёрная полоса 47 pt. */
+.show-nav .presenter-nav__jump {
+  align-items: center;
+  height: 47px;
+  box-sizing: border-box;
+  margin: 0 0 6px;
+  padding: 0 8px 0 4px;
+  background: #000;
+}
+
+.show-nav .presenter-nav__search {
+  flex: none;
+  width: 46px;
+  height: 26px;
+  border-color: #0a84ff;
+  background: transparent;
+}
+
+.show-nav .presenter-nav__go {
+  height: 22px;
+  padding: 0 14px;
+  border-radius: 5px;
+}
+
+.show-nav .presenter-nav__list {
+  padding: 0 22px 12px 4px;
+}
+
+.show-nav .presenter-nav__item {
+  align-items: flex-end;
+  gap: 5px;
+  margin: 0 0 9px;
+  padding: 0;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.show-nav .presenter-nav__number {
+  width: 14px;
+  text-align: right;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.show-nav .presenter-nav__item--current .presenter-nav__number,
+.show-nav .presenter-nav__item--target .presenter-nav__number {
+  color: #fff;
+  font-weight: 700;
+}
+
+.show-message {
+  color: #aaa;
+  font: 18px -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Окно докладчика, как у Keynote: тёмное, панель сверху, навигатор слева. */
+.presenter {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #1e1e1e;
+  color: #f2f2f7;
+  font: 13px/1.35 -apple-system, BlinkMacSystemFont, sans-serif;
+  user-select: none;
+}
+
+.presenter__toolbar {
+  position: relative;
+  flex: none;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* Слева место под кнопками окна macOS. */
+  padding: 0 12px 0 80px;
+  background: #2a2a2c;
+  border-bottom: 1px solid #000;
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.04);
+}
+
+.presenter__tool {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: rgb(255 255 255 / 0.78);
+}
+
+.presenter__tool:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.presenter__tool--on {
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+}
+
+.presenter__tools-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.presenter__tool:last-of-type {
+  margin-left: auto;
+}
+
+.presenter__tools-right .presenter__tool:last-of-type {
+  margin-left: 0;
+}
+
+.presenter__status {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.presenter__clock {
+  font-size: 22px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.presenter__timer {
+  font: inherit;
+  font-size: 22px;
+  font-weight: 500;
+  color: #fff;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.presenter__timer--over {
+  color: #ff453a;
+}
+
+/* Сигнал готовности: красный, пока идёт анимация; зелёный — можно дальше. */
+.presenter__ready {
+  width: 64px;
+  height: 8px;
+  border-radius: 4px;
+  background: #ff3b30;
+  box-shadow: 0 0 8px rgb(255 59 48 / 0.6);
+  transition: background 0.12s, box-shadow 0.12s;
+}
+
+.presenter__ready--go {
+  background: #30d158;
+  box-shadow: 0 0 8px rgb(48 209 88 / 0.55);
+}
+
+.presenter__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.presenter__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.presenter__slides {
+  flex: none;
+  display: grid;
+  grid-template-columns: 11fr 8fr;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 20px 14px;
+  max-height: 40vh;
+}
+
+.presenter__slides:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+.presenter__pane {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  max-width: calc((40vh - 56px) * var(--slide-aspect));
+  justify-self: center;
+}
+
+/* Подпись по центру над слайдом, как в Keynote: «Текущий: слайд 2 из 4». */
+.presenter__pane figcaption {
+  margin-bottom: 8px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 400;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.presenter__slot {
+  position: relative;
+}
+
+.presenter__slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--slide-aspect);
+  background: #000;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+
+.presenter__slide-svg {
+  position: absolute;
+  inset: 0;
+}
+
+.presenter__end {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: var(--slide-aspect);
+  background: #000;
+  color: rgb(255 255 255 / 0.6);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+
+.presenter__paused {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 12px;
+  background: rgb(0 0 0 / 0.75);
+  color: #fff;
+  font-weight: 500;
+}
+
+.presenter__paused--white {
+  background: rgb(255 255 255 / 0.85);
+  color: #000;
+}
+
+.presenter__paused--freeze {
+  background: rgb(0 0 0 / 0.35);
+}
+
+.presenter__jump {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: rgb(60 60 62 / 0.95);
+  color: #fff;
+  font: 600 24px/1.2 -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* «Параметры экрана» */
+.presenter-options {
+  position: absolute;
+  top: 48px;
+  right: 8px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 240px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #323234;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6), 0 12px 32px rgb(0 0 0 / 0.5);
+  color: #f2f2f7;
+}
+
+.presenter-options__row,
+.presenter-options__timer label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.presenter-options__timer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding-left: 22px;
+}
+
+.presenter-options__minutes input {
+  width: 52px;
+  padding: 2px 4px;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: #1e1e1e;
+  color: #fff;
+  font: inherit;
+}
+
+/* Навигатор слайдов */
+.presenter-nav {
+  flex: none;
+  width: 180px;
+  display: flex;
+  flex-direction: column;
+  background: #252527;
+  border-right: 1px solid #000;
+}
+
+.presenter-nav__jump {
+  display: flex;
+  gap: 6px;
+  margin: 8px 8px 6px;
+}
+
+.presenter-nav__go {
+  flex: none;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: #0a84ff;
+  color: #fff;
+  font: inherit;
+}
+
+.presenter-nav__go:disabled {
+  opacity: 0.45;
+}
+
+.presenter-nav__search {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid #4a4a4c;
+  border-radius: 6px;
+  background: #1c1c1e;
+  color: #fff;
+  font: inherit;
+}
+
+.presenter-nav__list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 8px 12px;
+}
+
+.presenter-nav__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: rgb(255 255 255 / 0.7);
+  font: inherit;
+  text-align: right;
+}
+
+/* Текущий слайд обведён жёлтым, выбранный по номеру — синим, как в навигаторе Keynote. */
+.presenter-nav__item--current {
+  color: #fff;
+}
+
+.presenter-nav__item--current .presenter-nav__thumb {
+  box-shadow: 0 0 0 2px #f5b82e;
+}
+
+.presenter-nav__item--target .presenter-nav__thumb {
+  box-shadow: 0 0 0 2px #0a84ff;
+}
+
+.presenter-nav__item--skipped .presenter-nav__thumb {
+  opacity: 0.4;
+}
+
+.presenter-nav__number {
+  width: 18px;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.presenter-nav__thumb {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Заметки */
+.presenter-notes {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #000;
+}
+
+.presenter-notes__bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 12px;
+  background: #2a2a2c;
+}
+
+.presenter-notes__bar button {
+  min-width: 34px;
+  height: 22px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 0.08);
+  color: rgb(255 255 255 / 0.85);
+  font: inherit;
+}
+
+.presenter-notes__bar button:disabled {
+  opacity: 0.4;
+}
+
+.presenter-notes__bar .presenter-notes__on {
+  background: #0a84ff;
+  color: #fff;
+}
+
+.presenter-notes__spacer {
+  flex: 1;
+}
+
+.presenter-notes__text {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 20px;
+  background: #1e1e1e;
+  color: #fff;
+  font-size: calc(28px * var(--notes-scale, 1));
+  line-height: 1.35;
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+.presenter-notes__text--empty {
+  color: rgb(255 255 255 / 0.4);
+}
+
+.presenter-notes--inverted .presenter-notes__text {
+  background: #fff;
+  color: #000;
+}
+
+.presenter-notes--inverted .presenter-notes__text--empty {
+  color: rgb(0 0 0 / 0.4);
+}
+
+.presenter-notes__edit {
+  border: 0;
+  outline: 2px solid #0a84ff;
+  outline-offset: -2px;
+  resize: none;
+  font-family: inherit;
+}
+
+/* Пауза в окне показа (B, W): поверх слайда, в захвате окна тоже. */
+.show-pause {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+.show-pause--black {
+  background: #000;
+}
+
+.show-pause--white {
+  background: #fff;
+}
+
+@keyframes show-pause-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes show-pause-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* S: номер слайда в углу. */
+/* Номер слайда по S, как у Keynote 14.5 (замер kctl 05.12): квадрат 98 pt по центру, 26 pt от низа. */
+.show-number {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  width: 98px;
+  height: 98px;
+  display: grid;
+  place-items: center;
+  transform: translateX(-50%);
+  border-radius: 6px;
+  background: rgb(81 81 81);
+  color: #fff;
+  font: 600 40px/1 -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Окно «Сочетания клавиш» */
+/* «Сочетания клавиш», как у Keynote 14.5: панель 916×781 (кадр экрана 2240×1260 pt, 05.12), фон полупрозрачный, плашки клавиш #616060;
+   край плашек 136 pt от края панели, правая колонка с 437 pt, плашки 21 pt, длинные — от 55 pt. */
+.show-help {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 30;
+  transform: translate(-50%, -50%);
+  width: min(916px, 96vw);
+  height: min(781px, 92vh);
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  /* Полупрозрачная с размытием, как у Keynote (кадр 05.12: над белым 85, над чёрным 41). */
+  background: rgb(50 49 49 / 0.83);
+  -webkit-backdrop-filter: blur(30px);
+  backdrop-filter: blur(30px);
+  color: #fff;
+  font: 13px/1.25 -apple-system, BlinkMacSystemFont, sans-serif;
+  cursor: default;
+}
+
+.show-help__close {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #252525;
+  color: #d0d0d0;
+}
+
+.show-help__title {
+  padding: 24px 16px 18px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.show-help__body {
+  display: grid;
+  grid-template-columns: 437px 1fr;
+  gap: 0;
+  overflow-y: auto;
+  padding: 0 32px 24px 0;
+}
+
+.show-help h3 {
+  margin: 3px 0 8px 154px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.show-help section + section {
+  margin-top: 26px;
+}
+
+.show-help__row {
+  display: grid;
+  grid-template-columns: 136px 1fr;
+  align-items: start;
+  gap: 18px;
+  margin-bottom: 9px;
+}
+
+.show-help__row > span:last-child {
+  padding: 2px 20px 0 0;
+}
+
+.show-help__keys {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.show-help__keypart {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.show-help__joint {
+  color: #fff;
+}
+
+.show-help kbd {
+  min-width: 21px;
+  height: 21px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+  background: #616060;
+  font: 700 12px -apple-system, BlinkMacSystemFont, sans-serif;
+  white-space: nowrap;
+}
+
+.show-help kbd.show-help__cap--wide {
+  min-width: 55px;
+}
+
+/* «В окне»: полоска при наведении поверх слайда, как панель окна Keynote.
+   Слева место под кнопками окна macOS. */
+.show-strip {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 8px 0 78px;
+  box-sizing: border-box;
+  background: rgb(40 40 42 / 0.82);
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  border-bottom: 1px solid rgb(0 0 0 / 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  cursor: default;
+}
+
+.show-strip--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.show-strip__title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 260px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.85);
+  font: 600 13px/1 -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.show-strip__button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.show-strip__button:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
+/* ---------- Студия записи показа (в стиле Keynote 14.5) ---------- */
+
+.presenter--studio {
+  background: #121212;
+}
+
+.presenter-studio__ready-bar {
+  flex: none;
+  width: 100%;
+  height: 10px;
+  background: #ff3b30;
+  transition: background-color 0.12s ease;
+}
+
+.presenter-studio__ready-bar--go {
+  background: #4fd64c;
+}
+
+.presenter--studio .presenter__toolbar {
+  height: auto;
+  min-height: clamp(64px, 8.8vh, 108px);
+  padding: 1.6vw 2.5vw 0;
+  background: transparent;
+  border-bottom: 0;
+  box-shadow: none;
+  align-items: flex-start;
+}
+
+.presenter-studio__nav-pill {
+  flex: none;
+  margin-top: 0.3vw;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: #464648;
+  color: #e5e5ea;
+  font: 400 clamp(12px, 1.05vw, 18px)/1.2 -apple-system, BlinkMacSystemFont, sans-serif;
+  cursor: pointer;
+}
+
+.presenter-studio__nav-pill:hover {
+  background: #545458;
+}
+
+.presenter-studio__nav-pill--on {
+  background: #636366;
+  color: #fff;
+}
+
+.presenter--studio .presenter__status {
+  top: 2.05vw;
+  transform: translateX(-50%);
+}
+
+.presenter--studio .presenter__clock {
+  font-family: -apple-system, "SF Pro Display", "Helvetica Neue", BlinkMacSystemFont, sans-serif;
+  font-size: clamp(32px, 4.05vw, 78px);
+  font-weight: 200;
+  letter-spacing: -0.008em;
+  line-height: 1;
+  color: #acc8dc;
+}
+
+.presenter--studio .presenter__main {
+  min-height: 0;
+  padding: 0 2.5vw 3.8vh;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.presenter--studio .presenter__slides {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.2%;
+  width: 100%;
+  max-height: none;
+  padding: 0;
+  min-height: 0;
+}
+
+.presenter--studio .presenter__pane {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  max-width: none;
+  max-height: 100%;
+  margin: 0;
+}
+
+.presenter--studio .presenter__pane--current {
+  flex: 0 0 57.45%;
+}
+
+.presenter--studio .presenter__pane--next {
+  flex: 0 0 40.35%;
+  margin-top: 0;
+}
+
+.presenter--studio .presenter__pane > figcaption {
+  margin-bottom: 1.1vw;
+  font-size: clamp(14px, 1.65vw, 28px);
+  font-weight: 400;
+  color: #f2f2f7;
+  text-align: center;
+}
+
+.presenter--studio .presenter__slot {
+  width: 100%;
+  aspect-ratio: var(--slide-aspect);
+  max-height: 64vh;
+  background: #000;
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.presenter--studio .presenter__slide {
+  width: 100%;
+  height: 100%;
+}
+
+.presenter__pane--recording .presenter__slot {
+  box-shadow: 0 0 0 2px #ff453a, 0 8px 28px rgb(0 0 0 / 0.55);
+}
+
+.rec-studio__live-pill {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #ff3b30;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  vertical-align: 1px;
+}
+
+.rec-studio__bar {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  background: #262626;
+  border-top: 1px solid #141414;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  color: #f2f2f7;
+  user-select: none;
+}
+
+.rec-studio__bar--live {
+  background: #2b2224;
+  box-shadow: inset 0 1px 0 rgb(255 69 58 / 0.35);
+}
+
+.rec-studio__audio {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Тонкая горизонтальная пилюля уровня микрофона (как в Keynote 14.5: ≈65 px на 1920, слева узкая зелёная скобка без круглой точки). */
+.rec-studio__meter {
+  position: relative;
+  width: clamp(54px, 3.4vw, 68px);
+  height: 10px;
+  border-radius: 999px;
+  background: #1c1c1e;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.55);
+  overflow: hidden;
+}
+
+.rec-studio__meter--muted {
+  opacity: 0.45;
+}
+
+.rec-studio__meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: 0;
+  background: linear-gradient(90deg, #4cd93c 0%, #4cd93c 70%, #ffd60a 85%, #ff453a 100%);
+  background-size: clamp(54px, 3.4vw, 68px) 100%;
+  transition: width 0.06s linear;
+}
+
+.rec-studio__icon-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: rgb(255 255 255 / 0.7);
+  cursor: pointer;
+}
+
+.rec-studio__icon-btn:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+}
+
+.rec-studio__icon-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.rec-studio__icon-btn--muted {
+  color: rgb(255 255 255 / 0.46);
+}
+
+/* Тройная капсула управления Keynote 14.5: ≈190 px при ширине кадра 1950 (9.8vw). */
+.rec-studio__transport {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  width: clamp(136px, 9.8vw, 200px);
+  height: 32px;
+  padding: 0 2px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  background: #333333;
+  border: 0.5px solid rgb(255 255 255 / 0.06);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+.rec-studio__cap-btn {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: rgb(255 255 255 / 0.82);
+  cursor: pointer;
+}
+
+.rec-studio__cap-btn:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.rec-studio__cap-btn:disabled {
+  color: rgb(255 255 255 / 0.25);
+  cursor: default;
+}
+
+.rec-studio__cap-btn--on {
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+}
+
+.rec-studio__rec-dot {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e53226;
+  transform: translateX(-3px);
+  transition: width 0.15s ease, height 0.15s ease, border-radius 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rec-studio__rec-btn--active {
+  background: #5c1818;
+}
+
+.rec-studio__rec-btn--active:hover:not(:disabled) {
+  background: #6d1d1d;
+}
+
+.rec-studio__rec-btn--active .rec-studio__rec-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff3b30;
+}
+
+.rec-studio__timeline {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+}
+
+.rec-studio__sr-time {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.rec-studio__track-wrap {
+  position: relative;
+  flex: 1;
+  height: 26px;
+  display: flex;
+  align-items: center;
+}
+
+.rec-studio__track-wrap--disabled {
+  opacity: 0.78;
+}
+
+/* Утопленная дорожка таймлайна в стиле Keynote 14.5. */
+.rec-studio__track {
+  position: relative;
+  width: 100%;
+  height: 24px;
+  border-radius: 5px;
+  background: #1d1d1d;
+  border: 1px solid #141414;
+  box-sizing: border-box;
+  overflow: hidden;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+.rec-studio__track-label {
+  padding-left: 10px;
+  font-size: 12px;
+  color: rgb(255 255 255 / 0.28);
+}
+
+.rec-studio__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #172748;
+}
+
+.rec-studio__marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgb(255 255 255 / 0.16);
+  pointer-events: none;
+}
+
+.rec-studio__playhead {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -44%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rec-studio__scrubber {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.rec-studio__scrubber:disabled {
+  cursor: default;
+}
+
+.rec-studio__clear-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: rgb(255 255 255 / 0.65);
+  cursor: pointer;
+}
+
+.rec-studio__clear-btn:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+}
+
+.rec-studio__clear-btn:disabled {
+  opacity: 0.22;
+  cursor: default;
+}
+
+.rec-studio__notice {
+  position: absolute;
+  left: 50%;
+  bottom: 70px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgb(44 44 46 / 0.94);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  color: rgb(255 255 255 / 0.9);
+  font-size: 12px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.45);
+  z-index: 25;
+}
+
+.rec-studio__notice-close {
+  border: 0;
+  background: transparent;
+  color: rgb(255 255 255 / 0.6);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Обратный отсчёт Keynote 14.5: размытый тёмный экран и ряд «3 2 1 ●» с голубым свечением активной цифры. */
+.rec-studio__countdown {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 30;
+}
+
+.rec-studio__countdown-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 3.6vw, 68px);
+}
+
+.rec-studio__countdown-num {
+  font-size: clamp(92px, 11.5vw, 220px);
+  font-weight: 100;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: rgb(20 20 24 / 0.85);
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.1);
+  text-shadow: 0 8px 24px rgb(0 0 0 / 0.85);
+  transition: color 0.12s ease, text-shadow 0.12s ease;
+}
+
+.rec-studio__countdown-num--active {
+  color: #f4f8ff;
+  -webkit-text-stroke: 0;
+  text-shadow:
+    0 0 12px rgb(165 215 255 / 0.95),
+    0 0 34px rgb(70 150 255 / 0.9),
+    0 0 64px rgb(40 120 255 / 0.55);
+}
+
+.rec-studio__countdown-dot {
+  width: clamp(24px, 2.7vw, 52px);
+  height: clamp(24px, 2.7vw, 52px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 40%, #3b1c20 0%, #241013 70%, #170a0c 100%);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.8);
+}
+
+/* Диалог подтверждения перезаписи / очистки (в стиле Keynote 14.5: компактное тёмное окно вверху по центру, синяя «Записать»). */
+.rec-studio__modal-layer {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 21vh;
+  z-index: 40;
+  pointer-events: auto;
+}
+
+.rec-studio__modal {
+  width: 326px;
+  padding: 16px 18px 14px;
+  border-radius: 10px;
+  background: rgb(56 56 58 / 0.96);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.24);
+  color: #f2f2f7;
+}
+
+.rec-studio__modal-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.rec-studio__modal-body {
+  margin: 0 0 16px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.rec-studio__modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.rec-studio__btn {
+  height: 24px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 0.3);
+  color: #fff;
+  font: 500 12px/1 -apple-system, BlinkMacSystemFont, sans-serif;
+  cursor: pointer;
+}
+
+.rec-studio__btn:hover {
+  background: rgb(255 255 255 / 0.38);
+}
+
+.rec-studio__btn--primary {
+  background: #2b6ef6;
+}
+
+.rec-studio__btn--primary:hover {
+  background: #3d7cf7;
+}
+
+/* Окно съёмки фильма с прозрачным фоном: под слайдом ничего не закрашено. */
+html:has(.movie-capture--transparent),
+body:has(.movie-capture--transparent),
+.movie-capture--transparent,
+.movie-capture--transparent .show-frame {
+  background: transparent;
+}
+
+/* Экран докладчика «В окне», как у Keynote 14.5 (замеры 04.12, окно 1600×1000): светлый или тёмный
+   по системе, навигатор слева, вверху точка готовности и таймер, два равных слайда с тенью,
+   полоса заметок «A A · Заметки: слайд N · Правка». */
+.presenter--window {
+  --pw-top: #f1f0f0;
+  --pw-nav: #e5e4e3;
+  --pw-stage: #f1f0f0;
+  --pw-notes: #fff;
+  --pw-text: #1d1d1f;
+  --pw-dim: #8a8a8e;
+  --pw-line: rgb(0 0 0 / 0.1);
+  --pw-button: #fff;
+  --pw-button-line: rgb(0 0 0 / 0.14);
+  --pw-icon: rgb(0 0 0 / 0.55);
+  --pw-pop: #dbdbdc;
+  background: var(--pw-stage);
+  color: var(--pw-text);
+}
+
+@media (prefers-color-scheme: dark) {
+  .presenter--window {
+    --pw-top: #333230;
+    --pw-nav: #4a4949;
+    --pw-stage: #333230;
+    --pw-notes: #121212;
+    --pw-text: #f2f2f2;
+    --pw-dim: #9a9a9e;
+    --pw-line: rgb(0 0 0 / 0.5);
+    --pw-button: #5a5a5a;
+    --pw-button-line: rgb(255 255 255 / 0.08);
+    --pw-icon: rgb(255 255 255 / 0.6);
+    --pw-pop: #2c2c2c;
+  }
+}
+
+.presenter--window .presenter__toolbar {
+  background: var(--pw-top);
+  border-bottom: 0;
+  box-shadow: none;
+  padding-left: 84px;
+}
+
+/* Навигатор во всю высоту окна: кнопки окна и «Скрыть навигатор» стоят на нём, как у Keynote. */
+.presenter--window-nav .presenter__toolbar {
+  background: linear-gradient(to right, var(--pw-nav) var(--pw-nav-w), var(--pw-line) var(--pw-nav-w), var(--pw-line) calc(var(--pw-nav-w) + 1px), var(--pw-top) calc(var(--pw-nav-w) + 1px));
+}
+
+/* Таймер с точкой — по центру части справа от навигатора, как у Keynote. */
+.presenter--window-nav .presenter__status {
+  left: calc(50% + (var(--pw-nav-w) + 1px) / 2);
+}
+
+/* Линию навигатора берут в 4 точках слева от неё включительно (175–178 при 178), по всей высоте окна,
+   как у Keynote. WebKit выбирает курсор на точку левее рамки элемента — отсюда сдвиг на 2, а не на 3. */
+.presenter__nav-split {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--pw-nav-w) - 2px);
+  width: 4px;
+  z-index: 6;
+}
+
+.presenter--window .presenter__toolbar > .presenter__tool {
+  margin-left: 0;
+}
+
+.presenter--window .presenter__timer:focus {
+  outline: none;
+}
+
+.presenter--window .presenter__tool {
+  color: var(--pw-icon);
+}
+
+.presenter--window .presenter__tool:hover {
+  background: var(--pw-line);
+}
+
+.presenter--window .presenter__tool--on {
+  background: transparent;
+  color: var(--pw-icon);
+}
+
+.presenter--window .presenter__status {
+  gap: 9px;
+}
+
+/* Точка готовности: зелёная — можно дальше, красная — идёт анимация. */
+.presenter__dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ff3b30;
+}
+
+.presenter__dot--go {
+  background: #28c840;
+}
+
+.presenter--window .presenter__timer {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--pw-text);
+}
+
+/* Навигатор окна во всю высоту под кнопками окна, как боковая панель macOS. */
+.presenter--window .presenter__body {
+  background: var(--pw-stage);
+}
+
+.presenter--window .presenter-nav {
+  /* Содержимое --pw-nav-w, линия справа в 1 точку. */
+  width: calc(var(--pw-nav-w) + 1px);
+  background: var(--pw-nav);
+  border-right: 1px solid var(--pw-line);
+}
+
+.presenter--window .presenter-nav__jump {
+  margin: 4px 10px 12px;
+}
+
+.presenter--window .presenter-nav__search {
+  height: 26px;
+  padding: 0 8px 0 26px;
+  border: 0;
+  border-radius: 7px;
+  background: rgb(0 0 0 / 0.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Ccircle cx='5' cy='5' r='3.8' fill='none' stroke='%23888' stroke-width='1.4'/%3E%3Cpath d='M8 8l3 3' stroke='%23888' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") 9px center no-repeat;
+  color: var(--pw-text);
+}
+
+.presenter--window .presenter-nav__search::placeholder {
+  color: var(--pw-dim);
+}
+
+.presenter--window .presenter-nav__list {
+  padding: 0 10px 12px;
+}
+
+/* Миниатюра от 34 точек до ширины навигатора минус 16, шаг — высота + 11, как у Keynote. */
+.presenter--window .presenter-nav__item {
+  position: relative;
+  margin-bottom: 5px;
+  padding: 3px 6px 3px 24px;
+  border-radius: 7px;
+  color: var(--pw-dim);
+}
+
+.presenter--window .presenter-nav__item--current {
+  background: #0a84ff;
+  color: #fff;
+}
+
+.presenter--window .presenter-nav__item--current .presenter-nav__thumb {
+  box-shadow: none;
+}
+
+/* Номер у нижнего левого угла миниатюры. */
+.presenter--window .presenter-nav__number {
+  position: absolute;
+  left: 2px;
+  bottom: 2px;
+  width: auto;
+  font-size: 10px;
+}
+
+.presenter--window .presenter-nav__thumb .presenter__slide {
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+/* Два равных слайда с мягкой тенью, жирные подписи. Как у Keynote: высоту слайдов задаёт разделитель
+   (--pw-slide-h), подпись 23 точки сверху, 20 точек снизу; слайды прижаты к верху, поля по 12 точек,
+   свободное место поровну между краями и промежутком. */
+.presenter--window .presenter__slides {
+  --pw-slide-h: 236px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  box-sizing: border-box;
+  height: calc(var(--pw-slide-h) + 43px);
+  padding: 0 12px 20px;
+  gap: 0;
+  max-height: none;
+  overflow: hidden;
+}
+
+.presenter--window .presenter__pane {
+  flex: none;
+  width: calc(var(--pw-slide-h) * var(--slide-aspect));
+  max-width: none;
+}
+
+.presenter--window .presenter__pane figcaption {
+  box-sizing: border-box;
+  height: 23px;
+  margin: 0;
+  padding: 0;
+  line-height: 16px;
+  font-size: 11.75px;
+  font-weight: 600;
+  color: var(--pw-text);
+}
+
+/* Разделитель между слайдами и заметками: тонкая линия, захват на 2 точки выше и ниже. */
+.presenter__split {
+  position: relative;
+  flex: none;
+  height: 1px;
+  background: var(--pw-line);
+  cursor: row-resize;
+}
+
+.presenter__split::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
+  z-index: 2;
+}
+
+.presenter--window .presenter__slide,
+.presenter--window .presenter__end {
+  border-radius: 3px;
+  /* Тень как у Keynote: мягкая, видна на 8–10 точек вокруг слайда. */
+  box-shadow: 0 1px 8px rgb(0 0 0 / 0.3);
+}
+
+.presenter--window .presenter__end {
+  background: #000;
+}
+
+/* Заметки: белое поле с чёрным текстом (в тёмной теме — наоборот). */
+/* Заметки: белое поле с чёрным текстом (в тёмной теме — наоборот). Над ними линия разделителя;
+   слайды спрятаны — своя тонкая линия. */
+.presenter--window .presenter-notes {
+  border-top: 1px solid var(--pw-line);
+}
+
+.presenter--window .presenter__split + .presenter-notes {
+  border-top: 0;
+}
+
+.presenter--window .presenter-notes__bar {
+  position: relative;
+  justify-content: space-between;
+  height: 36px;
+  padding: 0 19px 0 20px;
+  background: var(--pw-notes);
+}
+
+.presenter-notes__sizes {
+  display: flex;
+}
+
+/* Кнопки полосы заметок как у Keynote: «Правка» 68 × 20 точек, «A A» — две кнопки в одной рамке
+   с тонкой чертой между ними. */
+.presenter--window .presenter-notes__bar button,
+.presenter--window .presenter-notes__sizes {
+  height: 20px;
+  border-radius: 6px;
+  background: var(--pw-button);
+  box-shadow: 0 0 0 0.5px var(--pw-button-line), 0 1px 1px rgb(0 0 0 / 0.08);
+}
+
+.presenter--window .presenter-notes__bar button {
+  min-width: 0;
+  padding: 0 11px;
+  color: var(--pw-text);
+  font-size: 13px;
+}
+
+.presenter--window .presenter-notes__sizes {
+  align-items: center;
+}
+
+.presenter--window .presenter-notes__sizes button {
+  position: relative;
+  width: 33px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.presenter--window .presenter-notes__sizes button + button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  bottom: 5px;
+  width: 1px;
+  background: var(--pw-line);
+}
+
+/* Буквы стоят на общей линии на 2 точки выше середины рамки, как у Keynote. */
+.presenter--window .presenter-notes__a {
+  position: relative;
+  top: -2px;
+  font-weight: 400;
+}
+
+.presenter--window .presenter-notes__a--small {
+  font-size: 12px;
+}
+
+.presenter--window .presenter-notes__a--big {
+  font-size: 17px;
+}
+
+.presenter-notes__a {
+  font-weight: 600;
+}
+
+.presenter-notes__a--small {
+  font-size: 10px;
+}
+
+.presenter-notes__a--big {
+  font-size: 15px;
+}
+
+.presenter-notes__title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--pw-dim);
+  font-size: 12px;
+}
+
+.presenter--window .presenter-notes__bar .presenter-notes__on {
+  background: #0a84ff;
+  color: #fff;
+}
+
+.presenter--window .presenter-notes__edit {
+  outline: none;
+  caret-color: #0a84ff;
+}
+
+.presenter--window .presenter-notes__text {
+  padding: 6px 12px;
+  background: var(--pw-notes);
+  color: var(--pw-text);
+  font-size: calc(12px * var(--notes-scale, 1));
+}
+
+/* «Параметры экрана»: светлое окошко с заголовком, как у Keynote. */
+.presenter--window .presenter-options {
+  gap: 8px;
+  min-width: 250px;
+  padding: 12px 16px 14px;
+  background: var(--pw-pop);
+  color: var(--pw-text);
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.2), 0 10px 30px rgb(0 0 0 / 0.25);
+}
+
+.presenter-options__title {
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2px;
+}
+
+.presenter-options__separator {
+  width: 100%;
+  margin: 2px 0;
+  border: 0;
+  border-top: 1px solid var(--pw-line);
+}
+
+.presenter-options__hint {
+  margin: -4px 0 0 24px;
+  color: var(--pw-dim);
+  font-size: 11px;
+}
+
+/* ---------- Полноэкранный экран докладчика Keynote 14.5 («Опробовать», показ во весь экран; замер 05.12) ---------- */
+/* Блоки стоят по долям экрана (presenterLayout.autoBoxes); слайд встаёт в блок по своим сторонам. */
+
+.presenter--full {
+  background: #121212;
+}
+
+.presenter__ready-bar {
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 auto;
+  height: 1.27vh;
+  background: #ff3b30;
+  transition: background-color 0.12s ease;
+}
+
+.presenter__ready-bar--go {
+  background: #6fe877;
+}
+
+.presenter--full .presenter__toolbar {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  height: 14vh;
+  padding: 6.67vh 0 0 2.81vw;
+  background: transparent;
+  border-bottom: 0;
+  box-shadow: none;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.presenter--full .presenter__toolbar > * {
+  pointer-events: auto;
+}
+
+.presenter--full .presenter-studio__nav-pill {
+  margin-top: 0;
+  width: 10.04vw;
+  height: 3.89vh;
+  padding: 0 0.5vw;
+  border-radius: 0.45vh;
+  background: #535253;
+  font-size: max(11px, 0.8vw);
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* Часы посередине; с таймером — две отдельные надписи, центры на 32,6 % и 63,8 % ширины (замер 05.12). */
+.presenter--full .presenter__status {
+  inset: 4.8vh 0 auto;
+  transform: none;
+  display: block;
+  pointer-events: none;
+}
+
+.presenter--full .presenter__clock,
+.presenter--full .presenter__timer {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  padding: 0 0.4vw;
+  border: 1px solid transparent;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.presenter__status--both .presenter__clock {
+  left: 32.6%;
+}
+
+.presenter__status--both .presenter__timer {
+  left: 63.8%;
+}
+
+.presenter--full .presenter__clock,
+.presenter--full .presenter__timer {
+  font-family: -apple-system, "SF Pro Display", "Helvetica Neue", BlinkMacSystemFont, sans-serif;
+  font-size: clamp(32px, 4.3vw, 140px);
+  font-weight: 200;
+  letter-spacing: -0.008em;
+  line-height: 1;
+  color: #acc8dc;
+}
+
+/* Таймер у Keynote белый, часы — голубые. */
+.presenter--full .presenter__timer {
+  color: #fff;
+}
+
+/* В правке раскладки Keynote убирает «Показать навигатор» и значки справа. */
+.presenter--customizing .presenter-studio__nav-pill,
+.presenter--customizing .presenter__tools-right {
+  visibility: hidden;
+}
+
+/* Значки справа: «?», раскладка и «×» — серые знаки без подложки, центры на 87,4 %, 91,1 % и 94,9 % ширины. */
+.presenter--full .presenter__tools-right {
+  position: absolute;
+  top: 8.4vh;
+  left: 87.4vw;
+  margin: 0;
+  gap: 0;
+  transform: translateY(-50%);
+}
+
+.presenter__glyph {
+  display: grid;
+  place-items: center;
+  width: 3.75vw;
+  margin-left: -1.875vw;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #87888a;
+  cursor: pointer;
+}
+
+.presenter__glyph + .presenter__glyph {
+  margin-left: 0;
+}
+
+.presenter__glyph:hover {
+  color: #a5a6a8;
+}
+
+.presenter__glyph svg {
+  width: 1.2vw;
+  height: 1.2vw;
+}
+
+.presenter__glyph--layout svg {
+  width: 1.65vw;
+  height: 1.3vw;
+}
+
+.presenter__glyph:last-child svg {
+  width: 1.34vw;
+  height: 1.34vw;
+}
+
+.presenter--full .presenter__body {
+  position: absolute;
+  inset: 0;
+}
+
+.presenter--full .presenter__main {
+  position: relative;
+}
+
+.presenter--full .presenter__slides {
+  position: absolute;
+  inset: 0;
+  display: block;
+  max-height: none;
+  padding: 0;
+}
+
+.presenter--full .presenter__pane {
+  position: absolute;
+  margin: 0;
+  max-width: none;
+  container-type: size;
+}
+
+.presenter--full .presenter__pane > figcaption {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  /* Над слайдом, а не над блоком: блок бывает выше слайда. */
+  bottom: calc(50% + min(50cqh, 50cqw / var(--slide-aspect)));
+  margin: 0 0 2.5vh;
+  transform: translateX(-50%);
+  font-size: clamp(14px, 1.74vw, 60px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: #fff;
+}
+
+/* С заметками Keynote ставит подпись ближе к слайду: зазор 1,75 % высоты экрана против 2,78 % (замер 05.12). */
+.presenter--full:has(.presenter__notes-box) .presenter__pane > figcaption {
+  margin-bottom: 1.45vh;
+}
+
+.presenter--full .presenter__slot {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+.presenter--full .presenter__pane .presenter__slide,
+.presenter--full .presenter__pane .presenter__end {
+  width: min(100cqw, calc(100cqh * var(--slide-aspect)));
+  box-shadow: none;
+}
+
+.presenter__notes-box {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+}
+
+.presenter--full .presenter-notes {
+  border-top: 0;
+}
+
+/* Заметки во весь экран у Keynote светлые: белый фон, чёрный текст, сверху серый заголовок
+   «Заметки докладчика»; кнопки шрифта, «Инвертировать цвета» и «Правка» видны при наведении. */
+.presenter--full .presenter-notes__bar {
+  position: relative;
+  height: 24px;
+  background: #1e1e1e;
+}
+
+.presenter--full .presenter-notes--light .presenter-notes__bar {
+  background: #fff;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.presenter-notes__heading {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #8e8e93;
+  pointer-events: none;
+}
+
+.presenter--full .presenter-notes__bar button {
+  height: 18px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.presenter--full .presenter-notes:hover .presenter-notes__bar button,
+.presenter--full .presenter-notes:focus-within .presenter-notes__bar button {
+  opacity: 1;
+}
+
+.presenter--full .presenter-notes--light .presenter-notes__bar button:not(.presenter-notes__on) {
+  background: rgb(0 0 0 / 0.06);
+  color: #333;
+}
+
+.presenter--full .presenter-notes__text {
+  padding: 1.1vh 2.4vw;
+  font-size: calc(clamp(12px, 0.75vw, 24px) * var(--notes-scale, 1));
+}
+
+.presenter--full .presenter-notes--light .presenter-notes__text {
+  background: #fff;
+  color: #000;
+}
+
+.presenter--full .presenter-notes--light .presenter-notes__text--empty {
+  color: rgb(0 0 0 / 0.4);
+}
+
+/* «Настройка экрана докладчика»: тёмно-синий фон, блоки в штрихованных рамках с ручками. */
+.presenter--customizing {
+  background: linear-gradient(to bottom, #040f24 30%, #0b1a41);
+}
+
+.presenter--customizing .presenter-studio__nav-pill {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.presenter--customizing .presenter__clock,
+.presenter--customizing .presenter__timer {
+  border-color: #414752;
+}
+
+.presenter--customizing .presenter__pane,
+.presenter--customizing .presenter__notes-box {
+  cursor: move;
+}
+
+.presenter--customizing .presenter__pane > figcaption {
+  padding: 0 0.3vw;
+  background: #232c40;
+  outline: 1px solid rgb(255 255 255 / 0.25);
+}
+
+/* Рамка — сам блок (замер 05.12): пустое место блока вокруг слайда в штриховке, у выбранного блока
+   синяя обводка и ручки, у остальных — тонкая серая. */
+.presenter--customizing .presenter__pane {
+  background: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.13) 0 1px, transparent 1px 5px), #040f24;
+}
+
+.presenter__frame {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  pointer-events: none;
+}
+
+.presenter__frame--picked {
+  border-color: #3d6fd6;
+}
+
+/* «0 источников» под слайдом — источники видеотрансляции. */
+.presenter__sources {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: calc(50% + min(50cqh, 50cqw / var(--slide-aspect)));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0.5vh;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: clamp(11px, 0.72vw, 18px);
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.presenter__sources svg {
+  width: 1.3em;
+  height: 0.9em;
+}
+
+.presenter__handle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -4px 0 0 -4px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+  pointer-events: auto;
+}
+
+.presenter__handle--nw { left: 0; top: 0; cursor: nwse-resize; }
+.presenter__handle--n { left: 50%; top: 0; cursor: ns-resize; }
+.presenter__handle--ne { left: 100%; top: 0; cursor: nesw-resize; }
+.presenter__handle--e { left: 100%; top: 50%; cursor: ew-resize; }
+.presenter__handle--se { left: 100%; top: 100%; cursor: nwse-resize; }
+.presenter__handle--s { left: 50%; top: 100%; cursor: ns-resize; }
+.presenter__handle--sw { left: 0; top: 100%; cursor: nesw-resize; }
+.presenter__handle--w { left: 0; top: 50%; cursor: ew-resize; }
+
+/* Панель настройки: тёмно-серая, заголовок в синей штриховке, слева внизу (6,2 % слева, 69,4 % сверху, ширина 24,9 %). */
+.presenter-customize {
+  position: absolute;
+  z-index: 10;
+  left: 6.16vw;
+  top: 69.4vh;
+  width: 558px;
+  overflow: hidden;
+  border: 1px solid rgb(0 0 0 / 0.6);
+  border-radius: 8px;
+  background: linear-gradient(#575655 75%, #2a303d);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+  color: #fff;
+  font: 13px/1.3 -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.presenter-customize input {
+  color-scheme: dark;
+  accent-color: #7c7c7c;
+}
+
+/* Флажки как у Keynote: квадрат со скруглением, отмеченный — синий с белой галочкой. */
+.presenter-customize input[type="checkbox"],
+.presenter-options--full input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0 6px 0 0;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 3.5px;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.presenter-customize input[type="checkbox"]:checked,
+.presenter-options--full input[type="checkbox"]:checked {
+  border-color: #0a84ff;
+  background: #0a84ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2 6 9.6l4.6-5.2' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+
+/* В панели правки раскладки у Keynote отмеченные флажки серые (замер 05.12), в списке над экраном — синие. */
+.presenter-customize input[type="checkbox"]:checked {
+  border-color: #7c7c7c;
+  background-color: #7c7c7c;
+}
+
+.presenter-customize input[type="checkbox"]:disabled,
+.presenter-options--full input[type="checkbox"]:disabled {
+  opacity: 0.4;
+}
+
+.presenter-customize__title {
+  padding: 9px 0;
+  text-align: center;
+  background: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.12) 0 2px, transparent 2px 7px), #4593f4;
+}
+
+.presenter-customize__text {
+  margin: 12px 12px 19px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.presenter-customize__columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0 12px;
+}
+
+.presenter-customize__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  white-space: nowrap;
+}
+
+.presenter-customize__timer {
+  display: flex;
+  gap: 24px;
+}
+
+.presenter-customize__separator {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.presenter-customize > .presenter-customize__row {
+  margin: 6px 12px 0;
+}
+
+.presenter-customize__hint {
+  margin: 2px 12px 13px 32px;
+  font-size: 11px;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.presenter-customize__buttons {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.presenter-customize__spacer {
+  flex: 1;
+}
+
+.presenter-customize__buttons button {
+  min-width: 62px;
+  height: 22px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 5px;
+  background: #6b6b6b;
+  color: #fff;
+  font: inherit;
+}
+
+.presenter-customize__buttons button:disabled {
+  color: rgb(255 255 255 / 0.35);
+  background: rgb(255 255 255 / 0.12);
+}
+
+.presenter-customize__buttons .presenter-customize__ok {
+  min-width: 84px;
+  background: #2f7cf6;
+}
+
+/* Список под значком раскладки (Keynote 14.5, замер 05.12): тёмный, стрелкой к значку, ширина 286 pt. */
+.presenter--full .presenter__glyph--on {
+  color: #fff;
+}
+
+.presenter-options--full {
+  position: absolute;
+  top: calc(8.4vh + 30px);
+  left: 91.1vw;
+  right: auto;
+  width: 286px;
+  min-width: 0;
+  gap: 0;
+  padding: 10px 12px 12px;
+  transform: translateX(-50%);
+  border-radius: 10px;
+  background: #232323;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 12px 32px rgb(0 0 0 / 0.5);
+  font: 13px/1.3 -apple-system, BlinkMacSystemFont, sans-serif;
+  pointer-events: auto;
+}
+
+.presenter-options--full::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  transform: rotate(45deg);
+  background: #232323;
+  box-shadow: -1px -1px 0 rgb(255 255 255 / 0.14);
+}
+
+.presenter-options--full .presenter-options__row {
+  height: 27px;
+  white-space: nowrap;
+}
+
+.presenter-options__timer-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.presenter-options--full .presenter-options__separator {
+  margin: 6px -12px;
+}
+
+.presenter-options--full .presenter-options__hint {
+  margin: 0 0 10px;
+  padding-left: 0;
+}
+
+.presenter-options__customize {
+  height: 20px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 5px;
+  background: #5b5b5d;
+  color: #fff;
+  font: inherit;
+}
+
+.presenter-timer-modes {
+  display: flex;
+  flex-direction: column;
+}
+
+.presenter-timer-modes label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  white-space: nowrap;
+}
+
+.presenter-timer-modes label:has(input:disabled) {
+  color: rgb(255 255 255 / 0.4);
+}
+
+.presenter-timer-modes__remaining {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.presenter-timer-modes__duration {
+  width: 52px;
+  height: 20px;
+  border: 0;
+  background: #6e6e6e;
+  color: #fff;
+  font: inherit;
+  text-align: center;
+}
+
+.presenter-timer-modes__duration:disabled {
+  color: rgb(255 255 255 / 0.4);
+}
+
+/* Навигатор полноэкранного экрана: поверх слайдов слева, 178 pt; сверху чёрная полоса со стрелкой, полем и «Переход». */
+.presenter--full .presenter-nav {
+  position: absolute;
+  z-index: 5;
+  inset: 0 auto 0 0;
+  width: 178px;
+  border-right: 0;
+  background: #202123;
+}
+
+.presenter--full .presenter-nav__jump {
+  align-items: center;
+  margin: 0;
+  padding: 10px 10px 10px 4px;
+  background: #000;
+}
+
+.presenter-nav__hide {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #8e8e93;
+}
+
+.presenter-nav__hide svg {
+  width: 11px;
+  height: 20px;
+}
+
+.presenter--full .presenter-nav__search {
+  width: 46px;
+  flex: none;
+  border-color: #3d7bf0;
+  background: #000;
+}
+
+.presenter__ready-bar--nav {
+  left: 178px;
+}
+
+/* Окно «Сочетания клавиш» показа в окне, как у Keynote 14.5 (кадр 05.12, 520×874):
+   тёмный фон #35312F, заголовки разделов 38 пт со стрелкой, линии между разделами,
+   плашки клавиш справа до 88 пт, подписи с 99 пт. */
+html:has(.show-keys),
+body:has(.show-keys) {
+  margin: 0;
+  background: #35312f;
+  color-scheme: dark;
+}
+
+.show-keys {
+  padding: 0 20px 12px;
+  color: rgba(255, 255, 255, 0.85);
+  font: 13px/16px -apple-system, BlinkMacSystemFont, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+.show-keys__section {
+  border-bottom: 1px solid #4d4947;
+}
+
+.show-keys__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  /* С линией под разделом — 38 пт, как шаг заголовков у Keynote. */
+  height: 37px;
+  padding: 0 0 0 3px;
+  border: 0;
+  background: none;
+  color: #dfdede;
+  font: 700 13px/16px -apple-system, BlinkMacSystemFont, sans-serif;
+  text-align: left;
+  outline: none;
+}
+
+.show-keys__chevron {
+  flex: none;
+  color: #b8b5b3;
+}
+
+.show-keys__body {
+  margin-top: -4px;
+  padding-bottom: 4px;
+}
+
+.show-keys__row {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  align-items: center;
+  gap: 11px;
+  min-height: 38px;
+  padding: 9px 0;
+  box-sizing: border-box;
+}
+
+.show-keys__row > span:last-child {
+  padding-right: 20px;
+}
+
+.show-keys .show-help__keys {
+  gap: 0;
+}
+
+.show-keys .show-help__keypart {
+  gap: 0;
+}
+
+.show-keys .show-help__joint {
+  width: 8px;
+  text-align: center;
+  align-self: center;
+}
+
+.show-keys .show-help__joint--plus {
+  width: 12px;
+}
+
+.show-keys kbd {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 3px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+  background: #9b9b9b;
+  color: #fff;
+  font: 600 13px -apple-system, BlinkMacSystemFont, sans-serif;
+  white-space: nowrap;
+}

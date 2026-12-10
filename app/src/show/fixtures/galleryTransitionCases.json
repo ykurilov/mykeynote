@@ -1,0 +1,454 @@
+{
+  "cases": [
+    {
+      "effect": "dissolve",
+      "direction": "left",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 0.0,
+      "expected": {
+        "outDx": 0.0,
+        "outOpacity": 1.0,
+        "inDx": 0.0,
+        "inOpacity": 1.0,
+        "outCaptionOpacity": 1.0,
+        "inCaptionOpacity": 0.0
+      }
+    },
+    {
+      "effect": "dissolve",
+      "direction": "left",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 0.25,
+      "expected": {
+        "outDx": 0.0,
+        "outOpacity": 0.87084,
+        "inDx": 0.0,
+        "inOpacity": 1.0,
+        "outCaptionOpacity": 0.87084,
+        "inCaptionOpacity": 0.12916
+      }
+    },
+    {
+      "effect": "dissolve",
+      "direction": "left",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 0.5,
+      "expected": {
+        "outDx": 0.0,
+        "outOpacity": 0.5,
+        "inDx": 0.0,
+        "inOpacity": 1.0,
+        "outCaptionOpacity": 0.5,
+        "inCaptionOpacity": 0.5
+      }
+    },
+    {
+      "effect": "dissolve",
+      "direction": "left",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 0.75,
+      "expected": {
+        "outDx": 0.0,
+        "outOpacity": 0.12916,
+        "inDx": 0.0,
+        "inOpacity": 1.0,
+        "outCaptionOpacity": 0.12916,
+        "inCaptionOpacity": 0.87084
+      }
+    },
+    {
+      "effect": "dissolve",
+      "direction": "left",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 1.0,
+      "expected": {
+        "outDx": 0.0,
+        "outOpacity": 0.0,
+        "inDx": 0.0,
+        "inOpacity": 1.0,
+        "outCaptionOpacity": 0.0,
+        "inCaptionOpacity": 1.0
+      }
+    },
+    {
+      "effect": "moveIn",
+      "direction": "left",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 0.0,
+      "expected": {
+        "outDx": -0.0,
+        "outOpacity": 1.0,
+        "inDx": 800.0,
+        "inOpacity": 1.0,
+        "outCaptionOpacity": 1.0,
+        "inCaptionOpacity": 0.0
+      }
+    },
+    {
+      "effect": "moveIn",
+      "direction": "left",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 0.25,
+      "expected": {
+        "outDx": -84.71403,
+        "outOpacity": 1.0,
+        "inDx": 715.28597,
+        "inOpacity": 1.0,
+        "outCaptionOpacity": 0.89411,
+        "inCaptionOpacity": 0.10589
+      }
+    },
+    {
+      "effect": "moveIn",
+      "direction": "left",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 0.5,
+      "expected": {
+        "outDx": -400.0,
+        "outOpacity": 1.0,
+        "inDx": 400.0,
+        "inOpacity": 1.0,
+        "outCaptionOpacity": 0.5,
+        "inCaptionOpacity": 0.5
+      }
+    },
+    {
+      "effect": "moveIn",
+      "direction": "left",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 0.75,
+      "expected": {
+        "outDx": -715.28597,
+        "outOpacity": 1.0,
+        "inDx": 84.71403,
+        "inOpacity": 1.0,
+        "outCaptionOpacity": 0.10589,
+        "inCaptionOpacity": 0.89411
+      }
+    },
+    {
+      "effect": "moveIn",
+      "direction": "left",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 1.0,
+      "expected": {
+        "outDx": -800.0,
+        "outOpacity": 1.0,
+        "inDx": 0.0,
+        "inOpacity": 1.0,
+        "outCaptionOpacity": 0.0,
+        "inCaptionOpacity": 1.0
+      }
+    },
+    {
+      "effect": "moveIn",
+      "direction": "right",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 0.0,
+      "expected": {
+        "outDx": 0.0,
+        "outOpacity": 1.0,
+        "inDx": -800.0,
+        "inOpacity": 1.0,
+        "outCaptionOpacity": 1.0,
+        "inCaptionOpacity": 0.0
+      }
+    },
+    {
+      "effect": "moveIn",
+      "direction": "right",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 0.25,
+      "expected": {
+        "outDx": 84.71403,
+        "outOpacity": 1.0,
+        "inDx": -715.28597,
+        "inOpacity": 1.0,
+        "outCaptionOpacity": 0.89411,
+        "inCaptionOpacity": 0.10589
+      }
+    },
+    {
+      "effect": "moveIn",
+      "direction": "right",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 0.5,
+      "expected": {
+        "outDx": 400.0,
+        "outOpacity": 1.0,
+        "inDx": -400.0,
+        "inOpacity": 1.0,
+        "outCaptionOpacity": 0.5,
+        "inCaptionOpacity": 0.5
+      }
+    },
+    {
+      "effect": "moveIn",
+      "direction": "right",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 0.75,
+      "expected": {
+        "outDx": 715.28597,
+        "outOpacity": 1.0,
+        "inDx": -84.71403,
+        "inOpacity": 1.0,
+        "outCaptionOpacity": 0.10589,
+        "inCaptionOpacity": 0.89411
+      }
+    },
+    {
+      "effect": "moveIn",
+      "direction": "right",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 1.0,
+      "expected": {
+        "outDx": 800.0,
+        "outOpacity": 1.0,
+        "inDx": -0.0,
+        "inOpacity": 1.0,
+        "outCaptionOpacity": 0.0,
+        "inCaptionOpacity": 1.0
+      }
+    },
+    {
+      "effect": "fadeAndMove",
+      "direction": "left",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 0.0,
+      "expected": {
+        "outDx": -0.0,
+        "outOpacity": 1.0,
+        "inDx": 800.0,
+        "inOpacity": 0.0,
+        "outCaptionOpacity": 1.0,
+        "inCaptionOpacity": 0.0
+      }
+    },
+    {
+      "effect": "fadeAndMove",
+      "direction": "left",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 0.25,
+      "expected": {
+        "outDx": -260.23597,
+        "outOpacity": 0.67471,
+        "inDx": 539.76403,
+        "inOpacity": 0.32529,
+        "outCaptionOpacity": 0.67471,
+        "inCaptionOpacity": 0.32529
+      }
+    },
+    {
+      "effect": "fadeAndMove",
+      "direction": "left",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 0.5,
+      "expected": {
+        "outDx": -651.74529,
+        "outOpacity": 0.18532,
+        "inDx": 148.25471,
+        "inOpacity": 0.81468,
+        "outCaptionOpacity": 0.18532,
+        "inCaptionOpacity": 0.81468
+      }
+    },
+    {
+      "effect": "fadeAndMove",
+      "direction": "left",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 0.75,
+      "expected": {
+        "outDx": -773.70912,
+        "outOpacity": 0.03286,
+        "inDx": 26.29088,
+        "inOpacity": 0.96714,
+        "outCaptionOpacity": 0.03286,
+        "inCaptionOpacity": 0.96714
+      }
+    },
+    {
+      "effect": "fadeAndMove",
+      "direction": "left",
+      "travelDistance": 100.0,
+      "width": 800.0,
+      "progress": 1.0,
+      "expected": {
+        "outDx": -800.0,
+        "outOpacity": 0.0,
+        "inDx": 0.0,
+        "inOpacity": 1.0,
+        "outCaptionOpacity": 0.0,
+        "inCaptionOpacity": 1.0
+      }
+    },
+    {
+      "effect": "fadeAndMove",
+      "direction": "right",
+      "travelDistance": 50.0,
+      "width": 800.0,
+      "progress": 0.0,
+      "expected": {
+        "outDx": 0.0,
+        "outOpacity": 1.0,
+        "inDx": -400.0,
+        "inOpacity": 0.0,
+        "outCaptionOpacity": 1.0,
+        "inCaptionOpacity": 0.0
+      }
+    },
+    {
+      "effect": "fadeAndMove",
+      "direction": "right",
+      "travelDistance": 50.0,
+      "width": 800.0,
+      "progress": 0.25,
+      "expected": {
+        "outDx": 130.11799,
+        "outOpacity": 0.67471,
+        "inDx": -269.88201,
+        "inOpacity": 0.32529,
+        "outCaptionOpacity": 0.67471,
+        "inCaptionOpacity": 0.32529
+      }
+    },
+    {
+      "effect": "fadeAndMove",
+      "direction": "right",
+      "travelDistance": 50.0,
+      "width": 800.0,
+      "progress": 0.5,
+      "expected": {
+        "outDx": 325.87264,
+        "outOpacity": 0.18532,
+        "inDx": -74.12736,
+        "inOpacity": 0.81468,
+        "outCaptionOpacity": 0.18532,
+        "inCaptionOpacity": 0.81468
+      }
+    },
+    {
+      "effect": "fadeAndMove",
+      "direction": "right",
+      "travelDistance": 50.0,
+      "width": 800.0,
+      "progress": 0.75,
+      "expected": {
+        "outDx": 386.85456,
+        "outOpacity": 0.03286,
+        "inDx": -13.14544,
+        "inOpacity": 0.96714,
+        "outCaptionOpacity": 0.03286,
+        "inCaptionOpacity": 0.96714
+      }
+    },
+    {
+      "effect": "fadeAndMove",
+      "direction": "right",
+      "travelDistance": 50.0,
+      "width": 800.0,
+      "progress": 1.0,
+      "expected": {
+        "outDx": 400.0,
+        "outOpacity": 0.0,
+        "inDx": -0.0,
+        "inOpacity": 1.0,
+        "outCaptionOpacity": 0.0,
+        "inCaptionOpacity": 1.0
+      }
+    },
+    {
+      "effect": "fadeAndMove",
+      "direction": "left",
+      "travelDistance": 0.0,
+      "width": 800.0,
+      "progress": 0.0,
+      "expected": {
+        "outDx": -0.0,
+        "outOpacity": 1.0,
+        "inDx": 0.0,
+        "inOpacity": 0.0,
+        "outCaptionOpacity": 1.0,
+        "inCaptionOpacity": 0.0
+      }
+    },
+    {
+      "effect": "fadeAndMove",
+      "direction": "left",
+      "travelDistance": 0.0,
+      "width": 800.0,
+      "progress": 0.25,
+      "expected": {
+        "outDx": -0.0,
+        "outOpacity": 0.67471,
+        "inDx": 0.0,
+        "inOpacity": 0.32529,
+        "outCaptionOpacity": 0.67471,
+        "inCaptionOpacity": 0.32529
+      }
+    },
+    {
+      "effect": "fadeAndMove",
+      "direction": "left",
+      "travelDistance": 0.0,
+      "width": 800.0,
+      "progress": 0.5,
+      "expected": {
+        "outDx": -0.0,
+        "outOpacity": 0.18532,
+        "inDx": 0.0,
+        "inOpacity": 0.81468,
+        "outCaptionOpacity": 0.18532,
+        "inCaptionOpacity": 0.81468
+      }
+    },
+    {
+      "effect": "fadeAndMove",
+      "direction": "left",
+      "travelDistance": 0.0,
+      "width": 800.0,
+      "progress": 0.75,
+      "expected": {
+        "outDx": -0.0,
+        "outOpacity": 0.03286,
+        "inDx": 0.0,
+        "inOpacity": 0.96714,
+        "outCaptionOpacity": 0.03286,
+        "inCaptionOpacity": 0.96714
+      }
+    },
+    {
+      "effect": "fadeAndMove",
+      "direction": "left",
+      "travelDistance": 0.0,
+      "width": 800.0,
+      "progress": 1.0,
+      "expected": {
+        "outDx": -0.0,
+        "outOpacity": 0.0,
+        "inDx": 0.0,
+        "inOpacity": 1.0,
+        "outCaptionOpacity": 0.0,
+        "inCaptionOpacity": 1.0
+      }
+    }
+  ]
+}

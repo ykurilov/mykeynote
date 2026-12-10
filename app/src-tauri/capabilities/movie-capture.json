@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "movie-capture",
+  "description": "Невидимое окно съёмки фильма: страница показа со стандартными правами ядра Tauri; команды программы ей доступны, как другим окнам, а сама она только читает снимок документа",
+  "windows": ["movie-capture-*"],
+  "permissions": ["core:default"]
+}

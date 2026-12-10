@@ -1,0 +1,217 @@
+{
+ "styles": [
+  {
+   "name": "Нет",
+   "style": {
+    "bullet": {
+     "type": "none"
+    },
+    "textIndent": 0.0
+   }
+  },
+  {
+   "name": "Пункт",
+   "style": {
+    "bullet": {
+     "type": "char",
+     "char": "•"
+    },
+    "indentPerLevel": 48.0,
+    "bulletIndent": 0.0,
+    "textIndent": 48.0,
+    "bulletSize": 1.23,
+    "bulletShift": 0.0
+   }
+  },
+  {
+   "name": "Изображение",
+   "style": {
+    "bullet": {
+     "type": "image",
+     "picture": {
+      "kind": "ring"
+     }
+    },
+    "indentPerLevel": 48.0,
+    "bulletIndent": 0.0,
+    "textIndent": 48.0,
+    "bulletSize": 0.4,
+    "bulletShift": 0.0
+   }
+  },
+  {
+   "name": "С буквами",
+   "style": {
+    "bullet": {
+     "type": "numbered",
+     "start": 1,
+     "format": {
+      "kind": "upperAlpha",
+      "wrap": "dot"
+     },
+     "tiered": false,
+     "restart": false
+    },
+    "indentPerLevel": 70.0,
+    "bulletIndent": 0.0,
+    "textIndent": 70.0,
+    "bulletSize": 1.0,
+    "bulletShift": 0.0
+   }
+  },
+  {
+   "name": "С числами",
+   "style": {
+    "bullet": {
+     "type": "numbered",
+     "start": 1,
+     "format": {
+      "kind": "decimal",
+      "wrap": "dot"
+     },
+     "tiered": false,
+     "restart": false
+    },
+    "indentPerLevel": 70.0,
+    "bulletIndent": 0.0,
+    "textIndent": 70.0,
+    "bulletSize": 1.0,
+    "bulletShift": 0.0
+   }
+  }
+ ],
+ "shown": [
+  {
+   "why": "новый текстовый блок — «Нет»",
+   "para": {
+    "bullet": {
+     "type": "none"
+    },
+    "textIndent": 0
+   },
+   "expect": {
+    "name": "Нет",
+    "modified": false
+   }
+  },
+  {
+   "why": "без пунктов и своего отступа (заполнитель темы) — «Нет»: без маркера отступ текста не рисуется, как у Keynote 14.5 (титул «Простой белой», 05.12)",
+   "para": {
+    "bullet": {
+     "type": "none"
+    }
+   },
+   "expect": {
+    "name": "Нет",
+    "modified": false
+   }
+  },
+  {
+   "why": "«Цифры» из «Нет» — «Нет*»",
+   "para": {
+    "listStyle": "Нет",
+    "bullet": {
+     "type": "numbered",
+     "start": 1,
+     "format": {
+      "kind": "decimal",
+      "wrap": "dot"
+     },
+     "tiered": false,
+     "restart": false
+    },
+    "textIndent": 18
+   },
+   "expect": {
+    "name": "Нет",
+    "modified": true
+   }
+  },
+  {
+   "why": "стиль по имени без своих полей",
+   "para": {
+    "listStyle": "С числами"
+   },
+   "expect": {
+    "name": "С числами",
+    "modified": false
+   }
+  },
+  {
+   "why": "своё поле поверх стиля — «*»",
+   "para": {
+    "listStyle": "С числами",
+    "textIndent": 30
+   },
+   "expect": {
+    "name": "С числами",
+    "modified": true
+   }
+  },
+  {
+   "why": "без имени, но точно как «Пункт»",
+   "para": {
+    "bullet": {
+     "type": "char",
+     "char": "•"
+    },
+    "indentPerLevel": 48,
+    "bulletIndent": 0,
+    "textIndent": 48,
+    "bulletSize": 1.23
+   },
+   "expect": {
+    "name": "Пункт",
+    "modified": false
+   }
+  },
+  {
+   "why": "без имени и совпадения — «Нет*», как у Keynote для списков из pptx",
+   "para": {
+    "bullet": {
+     "type": "numbered",
+     "start": 1,
+     "format": {
+      "kind": "upperAlpha",
+      "wrap": "parens"
+     },
+     "tiered": false,
+     "restart": false
+    },
+    "textIndent": 18
+   },
+   "expect": {
+    "name": "Нет",
+    "modified": true
+   }
+  },
+  {
+   "why": "без имени и совпадения — «Нет*» и у маркера",
+   "para": {
+    "bullet": {
+     "type": "char",
+     "char": "–"
+    },
+    "textIndent": 10
+   },
+   "expect": {
+    "name": "Нет",
+    "modified": true
+   }
+  },
+  {
+   "why": "неизвестное имя — как без имени",
+   "para": {
+    "listStyle": "Нет такого",
+    "bullet": {
+     "type": "none"
+    },
+    "textIndent": 0
+   },
+   "expect": {
+    "name": "Нет",
+    "modified": false
+   }
+  }
+ ]
+}

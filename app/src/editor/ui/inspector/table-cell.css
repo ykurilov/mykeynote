@@ -1,0 +1,133 @@
+/* Вкладки «Таблица» и «Ячейка»: размеры и отступы сняты с Keynote (снимок 2×, числа — в точках). */
+
+/* Вкладки таблицы: ширина = текст + равная доля свободного места, капсула с полями 5 pt
+   по центру вкладки, разделитель — посередине между текстами (снято со снимка Keynote). */
+.insp-tabs--table { display: contents; }
+.insp-tabs--table .insp-header--fit .insp-tab { flex: 1 1 auto; padding: 0; justify-content: center; }
+.insp-tabs--table .insp-header--fit .insp-tab__pill { flex: none; padding: 0 5px; }
+
+/* Стили таблицы: миниатюры 63×50, между столбцами 10, между рядами 18. */
+.style-grid--table { grid-template-columns: repeat(3, 63px); gap: 18px 10px; }
+.style-grid--table .style-grid__cell { width: 63px; height: 50px; border-radius: 0; }
+.style-grid--table .style-grid__cell[aria-pressed="true"] { outline: 2px solid var(--insp-blue); outline-offset: 2px; }
+.style-grid-block--table .style-grid__page { top: 45px; }
+.insp-section--styles:has(.style-grid--table) .style-grid { margin-top: -2px; }
+.table-thumb { display: block; }
+
+/* Отступ от заголовка раздела до содержимого (у Keynote он свой в каждом разделе). */
+.tbl-section--options .insp-section__head { margin-bottom: 6px; }
+.tbl-section--headers .insp-section__head, .cell-section--format .insp-section__head { margin-bottom: 6.5px; }
+.tbl-section--outline .insp-section__head { margin-bottom: 1.5px; }
+.tbl-section--gridlines .insp-section__head { margin-bottom: 5px; }
+.tbl-section--size .insp-section__head { margin-bottom: 5.5px; }
+.cell-section--border .insp-section__head { margin-bottom: 2.5px; }
+
+/* Параметры таблицы: флажки с отступом 4 от края, между ними 7. */
+.insp-section.tbl-section--options { padding: 17.5px 0 19.5px; }
+.tbl-options { display: flex; flex-direction: column; gap: 6px; padding-left: 4px; }
+
+/* Подписи строк «Строки», «Столбцы», «Размер шрифта в таблице» у Keynote полужирные. */
+.tbl-section--counts .insp-row__label, .tbl-section--font .insp-row__label { font-weight: 500; }
+
+/* Заголовки строк и столбцов: три списка по 66 с равными промежутками. */
+.insp-section.tbl-section--headers { padding: 15.5px 0 20px; }
+.tbl-headers { display: flex; justify-content: space-between; }
+.insp-section.tbl-section--counts { padding: 10.5px 0 12.5px; }
+.tbl-section--counts .insp-row + .insp-row { margin-top: 8px; }
+.insp-section.tbl-section--font { padding: 14px 0 14px; }
+/* Через .tbl-headers: общий .popup (160 px) из editor.css подключается позже и иначе перебивает. */
+.tbl-headers .tbl-count { width: 66px; }
+.tbl-count__icon { position: absolute; left: 8px; top: 0; bottom: 0; display: flex; align-items: center; color: var(--insp-text); pointer-events: none; }
+.tbl-headers .tbl-count select { padding: 0 20px 0 31px; }
+
+/* Размер шрифта: две кнопки по 32, маленькая и большая «A». */
+.tbl-font { width: 65px; }
+.tbl-font .segmented__item { min-width: 0; padding: 0; }
+.tbl-font__small { font-size: 10px; font-weight: 500; }
+.tbl-font__big { font-size: 14px; font-weight: 500; }
+
+/* Контур таблицы. */
+.insp-section.tbl-section--outline { padding: 15.5px 0 16px; }
+.tbl-section--outline .insp-line { gap: 6px; }
+.tbl-outline-title { margin-top: 14px; }
+
+/* Линии сетки: группа из двух (89) и из трёх (134), между ними 15. */
+.insp-section.tbl-section--gridlines { padding: 16.5px 0 15px; }
+.insp-section.tbl-section--size { padding-top: 15.5px; }
+.tbl-gridlines { display: flex; justify-content: space-between; }
+.tbl-gridlines .segmented { height: 20px; }
+.tbl-gridlines .segmented:first-child { width: 89px; }
+.tbl-gridlines .segmented:last-child { width: 134px; }
+.tbl-gridlines .segmented__item { min-width: 0; padding: 0; }
+/* Включённые линии — синий Keynote с тёмными разделителями; без частей таблицы кнопка
+   той же синей, бледнеет только значок. */
+.tbl-gridlines { --tbl-on: #3570f6; --tbl-on-edge: #2458dd; }
+@media (prefers-color-scheme: dark) { .tbl-gridlines { --tbl-on: #3366cf; --tbl-on-edge: #204eb6; } }
+.tbl-gridlines .segmented__item--on { background: var(--tbl-on); }
+.tbl-gridlines .segmented__item--on + .segmented__item--on { box-shadow: inset 1px 0 var(--tbl-on-edge); }
+.tbl-gridlines .segmented__item--on:disabled { color: #fff; opacity: 1; }
+.tbl-gridlines .segmented__item--on:disabled svg { opacity: 0.45; }
+.tbl-alternate { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-top: 13.5px; padding-top: 4px; border-top: 1px solid var(--insp-line); }
+.tbl-alternate .checkbox { align-items: flex-start; max-width: 170px; line-height: 15px; }
+.tbl-alternate .color-well { margin-top: 11px; }
+
+/* Размер столбцов и строк: подпись, поле 79,5 со стрелками, кнопка 83. */
+.tbl-size { display: grid; grid-template-columns: 1fr auto auto; align-items: center; column-gap: 8px; row-gap: 9px; }
+.tbl-fit { width: 83px; }
+
+/* ---------- Ячейка */
+
+.insp-section.cell-section--format { padding: 15.5px 0 47px; }
+.cell-format-row { display: flex; align-items: center; gap: 6px; margin-top: 9px; }
+.cell-format-row .insp-row__label { flex: 1; }
+.cell-format-range { margin-top: 9px; }
+.cell-format-range .insp-row + .insp-row { margin-top: 6px; }
+.cell-menu { margin-top: 9px; }
+.cell-menu__items { margin: 0; padding: 0; list-style: none; }
+.cell-menu__item { display: flex; align-items: center; gap: 4px; }
+.cell-menu__item + .cell-menu__item { margin-top: 4px; }
+.cell-menu__item .text-input { flex: 1; }
+.cell-menu__add { margin-top: 4px; }
+
+/* Рамка: сетка мест 83×83 слева, справа — стили, линия, цвет и толщина. */
+.insp-section.cell-section--fill { padding-bottom: 3px; }
+.insp-section.cell-section--border { padding: 6.5px 0 19.5px; }
+.insp-section.cell-section--rules { padding: 15px 0 14.5px; }
+.cell-border { display: flex; gap: 15px; }
+.cell-border__places { flex: none; display: grid; grid-template-columns: repeat(3, 22px); grid-auto-rows: 22px; gap: 4px; padding: 4px; width: 83px; height: 83px; box-sizing: border-box; border-radius: 5px; background: var(--insp-field); box-shadow: var(--insp-control-shadow); }
+.cell-border__place { display: flex; align-items: center; justify-content: center; padding: 0; border: none; border-radius: 4px; background: transparent; color: var(--insp-text); }
+.cell-border__place--on { background: rgba(0, 0, 0, 0.12); }
+.cell-border__controls { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.cell-border__line { position: relative; display: flex; }
+.cell-border__line .popup select option { color: var(--insp-text); }
+.cell-border__sample { position: absolute; left: 12px; right: 28px; top: 50%; height: 0; border-top: 2px solid var(--insp-text); pointer-events: none; }
+.cell-border__sample--dash { border-top-style: dashed; }
+.cell-border__sample--dot { border-top-style: dotted; }
+.cell-border__line:has(.cell-border__sample) .popup select { color: transparent; }
+.cell-border__line:not(:has(.cell-border__sample)) .popup select { color: var(--insp-text); }
+.cell-border__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+/* Выделение по условию: кнопка 196 по центру. */
+.cell-rules-button { display: flex; justify-content: center; }
+.cell-rules-open { width: 196px; height: 19.5px; font-size: 12px; }
+.cell-rules-actions { display: flex; gap: 8px; }
+.cell-rules-actions .push-btn { height: 25px; }
+/* Как у Keynote: синяя «Добавить правило» шире «Готово», кнопки по 25 пт, над и под ними по 8,5 пт. */
+.push-btn.cell-rules-add { flex: 0 0 130px; background: var(--insp-blue); color: #fff; }
+.push-btn.cell-rules-done { flex: 1; }
+.insp-section.cell-rules-head { padding: 8.5px 0; }
+.cell-rules-hint { margin: 21px 12px 4px; font-size: 11px; line-height: 1.35; color: var(--insp-muted); text-align: center; }
+.cell-rules-note { margin: 12px 0 0; font-size: 11px; color: var(--insp-muted); }
+.cell-rule .insp-line + .insp-line, .cell-rule .insp-line + .cell-rule__look, .cell-rule__look + .cell-rule__look { margin-top: 9px; }
+.cell-rule__title { font-size: 12px; font-weight: 600; color: var(--insp-text); }
+.cell-rule__remove { width: 20px; height: 20px; padding: 0; border: none; border-radius: 10px; background: transparent; color: var(--insp-muted); font-size: 15px; line-height: 1; }
+.cell-rule__remove:hover { background: rgba(0, 0, 0, 0.08); }
+.cell-rule__look { display: flex; align-items: center; gap: 6px; }
+.cell-rule__look .color-well { width: 44px; }
+.cell-rule__look .checkbox + .color-well { margin-right: 6px; }
+.cell-rule__range { align-items: center; gap: 6px; }
+.cell-rule__and { font-size: 12px; color: var(--insp-text); }
+/* Пользовательский формат: «Выборка» и «Править польз. формат…» по центру, как у Keynote. */
+.cell-custom-format { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 10px; }
+.cell-custom-format__sample { font-size: 13px; }
+.cell-custom-format__edit { width: 200px; }

@@ -1,0 +1,811 @@
+{
+  "about": "Номера списков как у Keynote 14.5 (эталоны keynote-ref list-*). Общие случаи для mk-model (Rust) и редактора (TS). n — нумерованный абзац, c — символ, x — без маркера.",
+  "cases": [
+    {
+      "name": "простой список 1. 2. 3.",
+      "paragraphs": [
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": false
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": false
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": false
+          }
+        }
+      ],
+      "labels": [
+        "1.",
+        "2.",
+        "3."
+      ]
+    },
+    {
+      "name": "после вложенных уровней верхний продолжается, вложенный начинается заново",
+      "paragraphs": [
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": false
+          }
+        },
+        {
+          "level": 1,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": false
+          }
+        },
+        {
+          "level": 2,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": false
+          }
+        },
+        {
+          "level": 1,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": false
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": false
+          }
+        },
+        {
+          "level": 1,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": false
+          }
+        }
+      ],
+      "labels": [
+        "1.",
+        "1.",
+        "1.",
+        "2.",
+        "2.",
+        "1."
+      ]
+    },
+    {
+      "name": "многоуровневая нумерация: номера предков в том же формате, без пробела",
+      "paragraphs": [
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": true,
+            "restart": false
+          }
+        },
+        {
+          "level": 1,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": true,
+            "restart": false
+          }
+        },
+        {
+          "level": 2,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": true,
+            "restart": false
+          }
+        },
+        {
+          "level": 1,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": true,
+            "restart": false
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": true,
+            "restart": false
+          }
+        }
+      ],
+      "labels": [
+        "1.",
+        "1.1.",
+        "1.1.1.",
+        "1.2.",
+        "2."
+      ]
+    },
+    {
+      "name": "многоуровневая в скобках: (A)(A)(A)",
+      "paragraphs": [
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "upperAlpha",
+              "wrap": "parens"
+            },
+            "tiered": true,
+            "restart": false
+          }
+        },
+        {
+          "level": 1,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "upperAlpha",
+              "wrap": "parens"
+            },
+            "tiered": true,
+            "restart": false
+          }
+        },
+        {
+          "level": 2,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "upperAlpha",
+              "wrap": "parens"
+            },
+            "tiered": true,
+            "restart": false
+          }
+        },
+        {
+          "level": 1,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "upperAlpha",
+              "wrap": "parens"
+            },
+            "tiered": true,
+            "restart": false
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "upperAlpha",
+              "wrap": "parens"
+            },
+            "tiered": false,
+            "restart": false
+          }
+        }
+      ],
+      "labels": [
+        "(A)",
+        "(A)(A)",
+        "(A)(A)(A)",
+        "(A)(B)",
+        "(B)"
+      ]
+    },
+    {
+      "name": "все 15 форматов Keynote на третьем номере",
+      "paragraphs": [
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 3,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 3,
+            "format": {
+              "kind": "decimal",
+              "wrap": "parens"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 3,
+            "format": {
+              "kind": "decimal",
+              "wrap": "paren"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 3,
+            "format": {
+              "kind": "upperRoman",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 3,
+            "format": {
+              "kind": "upperRoman",
+              "wrap": "parens"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 3,
+            "format": {
+              "kind": "upperRoman",
+              "wrap": "paren"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 3,
+            "format": {
+              "kind": "lowerRoman",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 3,
+            "format": {
+              "kind": "lowerRoman",
+              "wrap": "parens"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 3,
+            "format": {
+              "kind": "lowerRoman",
+              "wrap": "paren"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 3,
+            "format": {
+              "kind": "upperAlpha",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 3,
+            "format": {
+              "kind": "upperAlpha",
+              "wrap": "parens"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 3,
+            "format": {
+              "kind": "upperAlpha",
+              "wrap": "paren"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 3,
+            "format": {
+              "kind": "lowerAlpha",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 3,
+            "format": {
+              "kind": "lowerAlpha",
+              "wrap": "parens"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 3,
+            "format": {
+              "kind": "lowerAlpha",
+              "wrap": "paren"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        }
+      ],
+      "labels": [
+        "3.",
+        "(3)",
+        "3)",
+        "III.",
+        "(III)",
+        "III)",
+        "iii.",
+        "(iii)",
+        "iii)",
+        "C.",
+        "(C)",
+        "C)",
+        "c.",
+        "(c)",
+        "c)"
+      ]
+    },
+    {
+      "name": "«Начать с» начинает заново посреди списка, «Продолжать» продолжает",
+      "paragraphs": [
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": false
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": false
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 10,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": false
+          }
+        }
+      ],
+      "labels": [
+        "1.",
+        "2.",
+        "10.",
+        "11."
+      ]
+    },
+    {
+      "name": "первый номер списка — «Начать с»; абзац без нумерации прерывает список",
+      "paragraphs": [
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 5,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": false
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 5,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": false
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "char",
+            "char": "•"
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "none"
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 1,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": false
+          }
+        }
+      ],
+      "labels": [
+        "5.",
+        "6.",
+        "•",
+        null,
+        "1."
+      ]
+    },
+    {
+      "name": "буквы после Z и римские до тысяч",
+      "paragraphs": [
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 26,
+            "format": {
+              "kind": "lowerAlpha",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 27,
+            "format": {
+              "kind": "lowerAlpha",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 53,
+            "format": {
+              "kind": "upperAlpha",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 1994,
+            "format": {
+              "kind": "upperRoman",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 0,
+            "format": {
+              "kind": "upperRoman",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 0,
+            "format": {
+              "kind": "upperAlpha",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        }
+      ],
+      "labels": [
+        "z.",
+        "aa.",
+        "AAA.",
+        "MCMXCIV.",
+        "0.",
+        "0."
+      ]
+    },
+    {
+      "name": "«Начать с» на весь текст: абзацы подряд с одним началом — один список",
+      "paragraphs": [
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 5,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 5,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 1,
+          "bullet": {
+            "type": "numbered",
+            "start": 5,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 5,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        },
+        {
+          "level": 0,
+          "bullet": {
+            "type": "numbered",
+            "start": 2,
+            "format": {
+              "kind": "decimal",
+              "wrap": "dot"
+            },
+            "tiered": false,
+            "restart": true
+          }
+        }
+      ],
+      "labels": [
+        "5.",
+        "6.",
+        "5.",
+        "7.",
+        "2."
+      ]
+    }
+  ]
+}

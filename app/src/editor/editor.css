@@ -1,0 +1,1887 @@
+/* Редактор — копия окна Keynote (macOS). Размеры в точках и цвета сняты
+   со снимков Keynote. Светлая и тёмная тема — по настройке macOS. */
+:root {
+  --bg: #e8e8e7;
+  --panel: #f2f1f1;
+  --panel-raised: #ffffff;
+  --border: #d2d2d7;
+  --border-strong: #b5b5bb;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  /* Акцент — системный (Настройки → Оформление), меняется вслед за системой. */
+  --accent: var(--system-accent);
+  --accent-soft: color-mix(in srgb, var(--system-accent) 14%, transparent);
+  --hover: rgba(0, 0, 0, 0.06);
+  --slide-thumb-bg: #ffffff;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+  /* Линии выравнивания и стрелки промежутков — жёлтые, как у Keynote (замеры k76–k78: 232,203,68 в цветах экрана). */
+  --guide: color(display-p3 0.91 0.796 0.267);
+  --layout-guide: color(display-p3 0.91 0.796 0.267);
+  --selection: #9fb7fb;
+  --hairline: 1px;
+  /* Серый контур пустых рамок — 209 на белом, как у Keynote 14.5 (замер kgeo 05.12). */
+  --placeholder-outline: rgba(152, 152, 152, 0.45);
+
+  --toolbar-bg: #f5f4f3;
+  /* Черты полупрозрачные: под ними системный материал, подкрашенный от обоев. */
+  --toolbar-line: rgba(0, 0, 0, 0.165);
+  --toolbar-line-soft: rgba(0, 0, 0, 0.056);
+  --tool-icon: #696867;
+  --tool-icon-on: #454545;
+  --tool-label: #6f6e6e;
+  --tool-box: #e8e7e6;
+  /* Подсветка выбранной вкладки инспектора полупрозрачная, как у Keynote: берёт оттенок
+     материала под панелью (замер fz26 и снимков экрана: на 13 единиц темнее фона в светлой, светлее в тёмной). */
+  --tool-on-box: rgba(0, 0, 0, 0.053);
+  --tool-on-box-hover: rgba(0, 0, 0, 0.109);
+  --canvas-bg: #e8e8e7;
+  /* Линейки холста — полупрозрачный слой, холст прокручивается под ним (замеры k93, k96, k97):
+     над серым полем фон 244, над белым слайдом 248. Деления, подписи и метки не закрашивают фон, а темнят
+     то, что под ними, на одну и ту же величину (наложение plus-darker): деления на 51, подписи и метки на 127. */
+  --ruler-top-bg: rgba(246, 245, 244, 0.83);
+  --ruler-top-border: rgba(215, 214, 213, 0.83);
+  --ruler-left-bg: rgba(246, 245, 245, 0.83);
+  --ruler-left-border: rgba(213, 212, 212, 0.83);
+  --ruler-ink-blend: plus-darker;
+  --ruler-blur: 30px;
+  --ruler-tick: #cccccc;
+  --ruler-major: #cccccc;
+  --ruler-label: #808080;
+  --ruler-mark: #808080;
+  --nav-line-1: rgba(0, 0, 0, 0.059);
+  --nav-line-2: rgba(0, 0, 0, 0.112);
+  --nav-selected: rgba(0, 0, 0, 0.12);
+  --nav-number: rgba(0, 0, 0, 0.5);
+  /* Матовое стекло всплывающих окон, как у Keynote: замер над серым и над белым слайдом. */
+  --popover-bg: rgba(236, 234, 232, 0.91);
+  --popover-clear-x: #fff;
+  --popover-text: rgba(0, 0, 0, 0.85);
+  --popover-muted: rgba(0, 0, 0, 0.5);
+  /* Числовые поля в окне: серая полупрозрачная подложка, у Keynote поле темнее стекла на пятую часть (замер 30.11). */
+  --popover-field: rgba(0, 0, 0, 0.2);
+  /* Списки, флажки и стрелки в окне — тоже без обводки, на тёмной подложке (замер 30.11, кадр knQ14-gear). */
+  --popover-popup: rgba(0, 0, 0, 0.25);
+  --popover-check: rgba(0, 0, 0, 0.11);
+  --popover-stepper: rgba(0, 0, 0, 0.35);
+  --popover-arrows: #000891;
+  --picker-label: rgba(0, 0, 0, 0.53);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #232120;
+    --panel: #353332;
+    --panel-raised: #313134;
+    --border: #3a3a3d;
+    --border-strong: #55555a;
+    --text: #f2f2f7;
+    --muted: #98989f;
+    --accent-soft: color-mix(in srgb, var(--system-accent) 22%, transparent);
+    --hover: rgba(255, 255, 255, 0.08);
+    --slide-thumb-bg: #3a3a3d;
+    --shadow: 0 10px 32px rgba(0, 0, 0, 0.55), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+
+    --toolbar-bg: #3d3c3a;
+    --toolbar-line: #000000;
+    --toolbar-line-soft: rgba(0, 0, 0, 0.25);
+    --tool-icon: #bdbcba;
+    --tool-icon-on: #ececed;
+    --tool-label: #9e9d9c;
+    --tool-box: #4a4947;
+    --tool-on-box: rgba(255, 255, 255, 0.067);
+    --tool-on-box-hover: rgba(255, 255, 255, 0.142);
+    --canvas-bg: #232120;
+    /* Над полем фон 60, над белым слайдом 102; деления светлее того, что под ними, на 51, подписи на 140, метки на 128 (k97). */
+    --ruler-top-bg: rgba(66, 64, 64, 0.81);
+    --ruler-top-border: rgba(98, 96, 96, 0.81);
+    --ruler-left-bg: rgba(66, 64, 64, 0.81);
+    --ruler-left-border: rgba(97, 96, 96, 0.81);
+    --ruler-ink-blend: plus-lighter;
+    --ruler-tick: #333333;
+    --ruler-major: #333333;
+    --ruler-label: #8c8c8c;
+    --ruler-mark: #808080;
+    --nav-line-1: #000000;
+    --nav-line-2: #000000;
+    --nav-selected: rgba(255, 255, 255, 0.12);
+    --nav-number: rgba(255, 255, 255, 0.55);
+    --popover-bg: rgba(76, 74, 71, 0.71);
+    --popover-clear-x: #2a2a2a;
+    --popover-text: rgba(255, 255, 255, 0.85);
+    --popover-muted: rgba(255, 255, 255, 0.55);
+    --popover-field: rgba(255, 255, 255, 0.12);
+    --popover-popup: rgba(255, 255, 255, 0.12);
+    --popover-check: rgba(255, 255, 255, 0.12);
+    --popover-stepper: rgba(255, 255, 255, 0.18);
+    --popover-arrows: var(--insp-blue-gradient);
+    --picker-label: rgba(255, 255, 255, 0.98);
+  }
+}
+
+/* Окно прозрачное, под ним системный материал «под страницей», как у Keynote:
+   macOS подкрашивает его от обоев. Под лентой — свой материал боковой панели
+   (windows/panel_material.rs); в светлой теме лента ровного цвета сверху донизу, как у Keynote 14.5
+   (замер sidebar-top-k: окно 1500×900 рядом с Keynote на тех же обоях).
+   Материал — прежнего поколения, как у Keynote (SDK 15, см. build.rs): холст
+   Keynote и есть сам материал; доли остальных сняты замерами рядом с Keynote. */
+:root:has(.editor), :root:has(.editor) body { background: transparent; }
+:root {
+  --veil-toolbar: rgba(255, 255, 255, 0.5);
+  --veil-canvas: transparent;
+  --veil-inspector: rgba(255, 255, 255, 0.39);
+  --veil-navigator: transparent;
+  --veil-navigator-top: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --veil-toolbar: rgba(255, 255, 255, 0.12);
+    --veil-canvas: transparent;
+    --veil-inspector: rgba(255, 255, 255, 0.08);
+    --veil-navigator: rgba(0, 0, 0, 0.12);
+    --veil-navigator-top: transparent;
+  }
+}
+.editor .toolbar { background: var(--veil-toolbar); }
+.editor .workspace__canvas { background: var(--veil-canvas); }
+.editor .canvas { background: transparent; }
+.editor .inspector { background: var(--veil-inspector); }
+/* Лента одного цвета по ширине, как у Keynote: черта ленты идёт от верха окна,
+   шапка начинается сразу за ней (замер снимка Keynote рядом с нашим). В тёмной теме верх светлее:
+   до 110 точек от верха окна, к 186 плавно темнеет до цвета ленты (старый замер, в светлой вуали нет). */
+.editor .navigator {
+  --veil-navigator-fade: var(--veil-navigator-top) 40px,
+    color-mix(in srgb, var(--veil-navigator) 56%, var(--veil-navigator-top)) 70px,
+    color-mix(in srgb, var(--veil-navigator) 84%, var(--veil-navigator-top)) 90px,
+    var(--veil-navigator) 116px;
+  /* Лента начинается под кнопками окна, а узор привязан к верху окна — сдвигаем его на этот отступ. */
+  background: linear-gradient(var(--veil-navigator-top), var(--veil-navigator-top)) 0 calc(0px - var(--nav-top)) / 100% 70px no-repeat,
+    linear-gradient(var(--veil-navigator-fade)) 0 calc(70px - var(--nav-top)) / 100% 100% no-repeat;
+}
+.editor .navigator__titlebar { background: var(--veil-navigator-top); }
+.editor { --toolbar-h: 70px; --nav-top: 28px; position: relative; height: 100%; user-select: none; -webkit-user-select: none; cursor: default; }
+.editor input, .editor select, .text-editor { user-select: text; -webkit-user-select: text; }
+.editor__main { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.editor--with-navigator .editor__main { left: var(--nav-w, 140px); }
+
+/* ---------- Шапка: строка заголовка 28 и ряд кнопок 42 */
+.toolbar { flex: none; height: 70px; background: var(--toolbar-bg); position: relative; z-index: 2; }
+/* Черта у Keynote — сразу под шапкой (не внутри её 70 точек), под ней мягкая тень. */
+.toolbar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 1px; background: linear-gradient(var(--toolbar-line) 50%, var(--toolbar-line-soft) 50%); pointer-events: none; }
+.toolbar__titlebar { height: 28px; }
+/* «Скрыть панель инструментов», как у Keynote: остаётся только строка заголовка окна. */
+.toolbar--hidden { height: 28px; }
+.editor--toolbar-hidden { --toolbar-h: 28px; }
+/* Полноэкранный режим, по замеру Keynote: строки заголовка нет — шапка 54 вместо 70, кнопки на 16 выше. */
+/* Полный экран: полоса 12 + ряд кнопок 42 = 54. Те же числа — FULLSCREEN_STRIP и TOOLBAR_ROW в windowFullscreen.ts (fullscreenBand): меняйте вместе. */
+.editor--fullscreen { --toolbar-h: 54px; }
+.editor--fullscreen .toolbar { height: 54px; }
+.editor--fullscreen .toolbar__titlebar { height: 12px; }
+/* Скрытая шапка в полном экране, по замеру Keynote: полосы нет, черта и лента от самого верха экрана. */
+.editor--fullscreen.editor--toolbar-hidden { --toolbar-h: 0px; --nav-top: 0px; }
+.editor--fullscreen .toolbar--hidden, .editor--fullscreen .toolbar--hidden .toolbar__titlebar { height: 0; }
+/* Лента в полном экране, как у Keynote: от верха экрана (под полосой 12), первая миниатюра на ~11 pt, без тёмной вуали. */
+.editor--fullscreen { --nav-top: 12px; }
+.editor--fullscreen .navigator { --veil-navigator: var(--veil-navigator-top); }
+/* Меню выехало в полном экране: система опускает под него строку заголовка (кнопки окна и имя)
+   поверх страницы. Как у Keynote, шапка уходит под строку заголовка, а полоса на всю ширину
+   закрывает верх ленты и холста — миниатюры не двигаются и под кнопками окна не видны
+   (замер Keynote: шапка ниже на 46, низ полосы на 100). Числа — fullscreenBand в windowFullscreen.ts; без полосы
+   (меню спрятано) правил нет: clip-path обрезал бы и черту ленты от верха окна. */
+.editor--band .toolbar { top: var(--band-toolbar-shift); }
+.editor--band .navigator, .editor--band .navigator__resize { clip-path: inset(var(--band-navigator-clip) 0 0 0); }
+.editor--band .workspace { clip-path: inset(var(--band-workspace-clip) 0 0 0); }
+.toolbar--hidden .toolbar__row { display: none; }
+/* Окно документа за показом «В окне»: кнопки бледные и не работают, как у Keynote (замер на значке «Таблица»: самая тёмная точка 101 → 130, контраст с фоном падает на ~20%). */
+.toolbar--behind-show .toolbar__row { opacity: 0.7; pointer-events: none; }
+/* Подложка ленты за показом тоже чуть темнее: у Keynote 248 → 245 по всей высоте, от заголовка до низа ленты. */
+.toolbar--behind-show { box-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, 0.016); }
+/* Отступы и места — по замеру Keynote: центры подписей совпадают до 1 pt. */
+.toolbar__row { height: 42px; display: flex; align-items: flex-start; padding: 0 3.5px 0 2px; }
+.toolbar__place { flex: none; align-self: stretch; }
+.toolbar__gap { flex: none; width: 2px; align-self: stretch; }
+.toolbar__space { flex: 1; align-self: stretch; }
+.tool--overflow { padding: 0; }
+.tool--overflow .tool__icon { margin-top: 7px; }
+/* Черта между «Анимацией» и «Документом»: у Keynote 86–100 пт по высоте и на полточки левее нашей прежней (замер fz26). */
+.toolbar__separator { width: 1px; height: 14px; margin: 4px 1.75px 0 0.75px; background: var(--tool-on-box); flex: none; }
+/* На месте промежутка «Формат» — «Анимация»: линия на стыке кнопок, ширина та же 2 пт. */
+.toolbar__separator--first { align-self: auto; width: 1px; margin: 4px -2.25px 0 3.25px; }
+.toolbar__separator--off { background: transparent; }
+.tool-wrap { position: relative; }
+.tool {
+  display: flex; flex-direction: column; align-items: center; flex: none;
+  height: 42px; padding: 0; border: none; border-radius: 0; background: transparent; color: var(--tool-icon);
+}
+.tool:disabled { opacity: 0.4; }
+.tool__icon { width: calc(100% - 2px); height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 6px; }
+.tool:active:not(:disabled) .tool__icon { background: var(--tool-box); color: var(--tool-icon-on); }
+/* Вкладки инспектора: подсветка 64 пт шириной, у Keynote она и значок стоят по центру своей
+   кнопки, а подпись — сама по себе; сдвиг от центра подписи задаёт --icon-dx (замер fz26). */
+.tool--tab .tool__icon { width: calc(100% - 1px); transform: translateX(var(--icon-dx, 0)); }
+.tool--active .tool__icon { background: var(--tool-on-box); color: var(--tool-icon-on); }
+/* Наведение на вкладки инспектора: общая плашка 1300–1494 пт по высоте подсветки, а выбранная
+   вкладка на ней ярче — у Keynote плашка на 13 единиц от фона, выбранная на 39 (замер fz27). */
+.tool-group { flex: none; align-self: stretch; display: flex; align-items: flex-start; position: relative; isolation: isolate; }
+.tool-group::before { content: ""; position: absolute; left: 5px; right: 2.5px; top: 0; height: 22px; border-radius: 6px; z-index: -1; pointer-events: none; }
+.tool-group:hover::before { background: var(--tool-on-box); }
+.tool-group:hover .tool--active .tool__icon { background: var(--tool-on-box-hover); }
+.tool__svg { display: block; }
+.tool__label { margin-top: 3.5px; font-size: 11px; line-height: 13px; color: var(--tool-label); white-space: nowrap; }
+.tool__zoom-box {
+  /* Замер Keynote 14.5 «100 %»: поле 8, текст, 6,5 до стрелки 7,5 пт, поле 7,5 — коробка 64 пт. */
+  height: 22px; display: flex; align-items: center; gap: 6.5px; padding: 0 7.5px 0 8px;
+  border: 1px solid var(--tool-box); border-radius: 6px; font-size: 11px; font-weight: 500; color: var(--tool-icon); font-variant-numeric: tabular-nums;
+}
+.tool--zoom:active:not(:disabled) .tool__zoom-box { background: var(--tool-box); }
+.tool__chevron { flex: none; }
+
+/* ---------- Всплывающие окна (со стрелкой к кнопке, как в Keynote) */
+.popover {
+  position: absolute; z-index: 50; top: 30px; left: 50%; transform: translateX(-50%);
+  background: var(--popover-bg); color: var(--popover-text); border-radius: 10px;
+  -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.18), 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+/* Стрелка — только верхний треугольник квадрата: полупрозрачный фон не ложится дважды на окно. */
+.popover::before {
+  content: ""; position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; margin-left: -7px;
+  background: var(--popover-bg); transform: rotate(45deg); border-radius: 2px;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  box-shadow: -0.5px -0.5px 0 0 rgba(0, 0, 0, 0.12);
+}
+/* Окно системы (popoverWindow.ts): форму, тень и размытие под окном даёт система, цвет — тот же, что на странице;
+   на странице остаётся невидимый двойник — по нему считается место окна. */
+.popover--ghost { visibility: hidden; pointer-events: none; }
+/* Отдельным окном фон и стрелку даёт системный материал всплывающего окна (как у Keynote — просвечивает то, что под окном). */
+.popover.popover--window, .popover.popover--window::before { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+/* Стрелка NSPopover: 28 × 10 точек, скруглённый кончик, плавный переход в тело (та же форма — в popover_window.rs). */
+.popover.popover--window::before {
+  top: -10px; width: 28px; height: 10px; margin-left: calc(-14px - var(--arrow-shift, 0px));
+  transform: none; border-radius: 0; box-shadow: none;
+  clip-path: path("M0 10 C2 10 2.7 9.1 3.4 8.4 L10.7 1.6 C11.6 0.7 12.7 0.4 14 0.4 C15.3 0.4 16.4 0.7 17.3 1.6 L24.6 8.4 C25.3 9.1 26 10 28 10 Z");
+}
+.popover.popover--window-bottom::before { top: auto; bottom: -10px; transform: scaleY(-1); }
+.popover.popover--window-none::before { display: none; }
+.popover__title { position: relative; font-size: 13px; color: var(--popover-muted); text-align: center; padding: 6px 0 10px; }
+
+/* Замер Keynote: окно 375, поля 13,5, миниатюра 110, промежуток 9 — шаг столбцов 119. */
+/* Как у Keynote (замер): шаг рядов 96 пт при любой длине подписей, шапка выше рядов на 36; окно ниже кнопки на 4,5 пт больше общего, нижний край там же, где у Keynote. */
+.layout-picker { top: 34.5px; width: 375px; padding: 0 13.5px 2.5px; }
+.layout-picker .popover__title { padding: 7.5px 0 12px; }
+.layout-picker__grid { position: relative; display: grid; grid-template-columns: repeat(3, 110px); column-gap: 9px; row-gap: 3px; grid-auto-rows: 93px; align-items: start; max-height: calc(var(--page-vh, 100vh) - 150px); overflow-y: auto; padding: 4px; margin: -4px; }
+.layout-picker__item { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 0; border: none; background: transparent; font-size: 11px; line-height: 13px; color: var(--popover-text); text-align: center; }
+.layout-icon { width: 110px; height: 62px; box-shadow: 0 0.5px 2px rgba(0, 0, 0, 0.3); }
+.layout-icon.slide-svg--loading { background: #fff; }
+.layout-icon svg { width: 100%; height: 100%; }
+/* Подпись макета, по замеру Keynote: переносится уже миниатюры (106), строка 14, приглушённый цвет. */
+.layout-picker__item > span { max-width: 106px; line-height: 14px; color: var(--picker-label); }
+.layout-picker__item:hover .layout-icon { outline: 3px solid var(--accent); }
+
+/* Видимое окно Keynote 445×358: рамка AXPopover 470×386 включает тень и стрелку (замер knQ11-basic и knQ15-basic). */
+.shape-picker { top: 35px; width: 445px; height: 358px; padding: 0; overflow: hidden; }
+.shape-picker__body { display: flex; flex-direction: column; height: 100%; }
+.shape-picker__top { position: relative; flex: none; height: 34.5px; box-sizing: border-box; padding-top: 3.5px; display: flex; align-items: flex-start; justify-content: center; }
+.shape-picker__find { position: relative; width: 202px; height: 24px; display: block; }
+.shape-picker__search-icon { position: absolute; left: 7px; top: 6px; width: 12px; height: 12px; fill: none; stroke: #8a8a8a; stroke-width: 1.4; pointer-events: none; }
+.shape-picker__search { width: 100%; height: 100%; box-sizing: border-box; padding: 0 8px 0 24px; border: 0.5px solid rgba(0, 0, 0, 0.18); border-radius: 6px; background: rgba(0, 0, 0, 0.04); font-size: 13px; outline: none; }
+.shape-picker__search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+.shape-picker__search::-webkit-search-cancel-button { -webkit-appearance: none; }
+/* Крестик очистки, как у Keynote: тёмный кружок справа в поле, только когда есть текст. */
+.shape-picker__clear { position: absolute; right: 5px; top: 5px; width: 14px; height: 14px; padding: 0; border: none; background: none; display: flex; }
+.shape-picker__clear svg { width: 14px; height: 14px; }
+.shape-picker__clear circle { fill: currentColor; opacity: 0.8; }
+.shape-picker__clear path { stroke: var(--popover-clear-x); stroke-width: 1.4; stroke-linecap: round; }
+.shape-picker__search:not(:placeholder-shown) { padding-right: 24px; }
+.shape-picker__pen { position: absolute; right: 5.5px; top: 1.5px; width: 28px; height: 28px; padding: 4px; border: none; border-radius: 6px; background: transparent; display: flex; align-items: center; justify-content: center; }
+.shape-picker__pen:hover { background: rgba(0, 0, 0, 0.08); }
+.shape-picker__main { flex: 1; min-height: 0; display: flex; }
+.shape-picker__categories { flex: none; width: 160px; box-sizing: border-box; padding: 10.5px 10px 0; overflow-y: auto; border-right: 0.5px solid rgba(0, 0, 0, 0.12); }
+.shape-picker__category { padding: 3px 10px; border-radius: 5px; font-size: 13px; line-height: 18px; cursor: default; }
+.shape-picker__category--on { background: var(--accent); color: #fff; font-weight: 600; }
+.shape-picker__grid { flex: 1; min-width: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(3, 58px); grid-auto-rows: 58px; align-content: start; column-gap: 23px; row-gap: 2.5px; padding: 8px 0 0 32.5px; }
+.shape-picker__item { width: 58px; height: 58px; padding: 9px; border: none; border-radius: 8px; background: transparent; display: flex; align-items: center; justify-content: center; }
+.shape-picker__item:hover { background: rgba(0, 0, 0, 0.08); }
+/* Рисунок у Keynote — 40 пт по большей стороне (замер knQ17-basic); у ShapePreview 34 из 40 — поле 3 пт срезаем. */
+.shape-picker__item svg { flex: none; transform: scale(calc(40 / 34)); }
+/* Пока ищут, выбранный раздел у Keynote серый (кадр knQ17-s-kot). */
+.shape-picker:has(.shape-picker__search:focus) .shape-picker__category--on { background: rgba(0, 0, 0, 0.1); color: inherit; }
+/* Найденные у Keynote — с подписью под рисунком: шаг строк 75 пт, подпись 11 пт, до двух строк (кадр knQ18-s-arrow). */
+.shape-picker__grid--found { grid-auto-rows: 72.5px; }
+.shape-picker__grid--found .shape-picker__item { position: relative; align-items: flex-start; overflow: visible; }
+.shape-picker__caption { position: absolute; top: 50px; left: -10px; right: -10px; font-size: 11px; line-height: 14px; text-align: center; color: var(--popover-text, rgba(0, 0, 0, 0.85)); pointer-events: none; }
+/* Имя своей фигуры правится прямо в сетке, на месте плитки. */
+.shape-picker__rename { width: 116px; height: 22px; align-self: center; font: inherit; font-size: 12px; }
+/* Окошко кнопки «Таблица», как в Keynote (замер 02.12): 240×186, четыре образца 80×58 сеткой 2×2
+   с промежутком 20 (слева 30, сверху 25), стрелки страниц 8,5×15 в 6 пт от краёв, центр на высоте 83,
+   точки 5 пт через 15 пт, центр — 10,5 пт от низа. */
+.table-picker { top: 35px; padding: 0; }
+.table-insert { position: relative; width: 240px; height: 186px; }
+.table-insert__grid { position: absolute; left: 29px; top: 24px; display: grid; grid-template-columns: repeat(2, 82px); gap: 18px; }
+.table-insert__tile { width: 82px; height: 60px; padding: 1px; border: none; border-radius: 2px; background: transparent; display: flex; }
+.table-insert__tile:active { filter: brightness(0.92); }
+.table-insert__sample { display: block; }
+.table-insert__page { position: absolute; top: 75.5px; width: 9px; height: 15px; padding: 0; border: none; background: transparent; color: rgba(0, 0, 0, 0.54); display: flex; }
+.table-insert__page--back { left: 5.5px; }
+.table-insert__page--next { right: 5.5px; }
+.table-insert__dots { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 10px; }
+.table-insert__dot { width: 5px; height: 5px; padding: 0; border: none; border-radius: 50%; background: rgba(0, 0, 0, 0.1); }
+.table-insert__dot[aria-checked="true"] { background: rgba(0, 0, 0, 0.4); }
+@media (prefers-color-scheme: dark) {
+  .table-insert__page { color: rgba(255, 255, 255, 0.6); }
+  .table-insert__dot { background: rgba(255, 255, 255, 0.15); }
+  .table-insert__dot[aria-checked="true"] { background: rgba(255, 255, 255, 0.5); }
+}
+
+/* ---------- Ошибка */
+.error { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 12px; background: #fde8e8; color: #8a1c1c; border-bottom: 1px solid #f5c2c2; }
+.error__close { border: none; background: transparent; color: inherit; padding: 2px 6px; }
+@media (prefers-color-scheme: dark) {
+  .error { background: #4a1f22; color: #ffd6d6; border-color: #6b2a2f; }
+}
+
+/* ---------- Лента слайдов: на всю высоту окна, полупрозрачная */
+.workspace { flex: 1; display: flex; min-height: 0; }
+.navigator {
+  position: absolute; left: 0; top: var(--nav-top); bottom: 0; width: var(--nav-w, 140px); z-index: 1;
+  overflow-y: auto; padding: 0 10px 24px 9px; outline: none;
+  /* Строки вплотную, как у Keynote: шаг миниатюр 61 pt (замер z42). */
+  display: flex; flex-direction: column;
+}
+.navigator::after { content: ""; position: fixed; left: calc(var(--nav-w, 140px) - 1px); top: 0; bottom: 0; width: 1px; background: linear-gradient(90deg, var(--nav-line-1) 50%, var(--nav-line-2) 50%); }
+/* Верх ленты над миниатюрами — строка заголовка окна (28), как у Keynote 14.5: за него окно тянется.
+   Миниатюры начинаются сразу под кнопками окна, рядом с шапкой, а не под ней (замер Keynote 14.5:
+   плашка первой миниатюры и первая строка «Структуры» — 28 точек от верха окна, как и ряд кнопок шапки).
+   При прокрутке миниатюры обрезаются по этой строке, кнопки окна над чистым фоном. */
+.navigator__titlebar { position: fixed; left: 0; top: 0; width: calc(var(--nav-w, 140px) - 1px); height: var(--nav-top); z-index: 2; }
+/* Вложенный слайд, как в Keynote 14.5: на каждый уровень номер, стрелка и миниатюра сдвигаются на 12 pt вправо,
+   миниатюра на столько же сужается — правый край на месте; высота по пропорции слайда, строка ниже на столько же.
+   Плашка выделения остаётся во всю ширину ленты. */
+.navigator { --indent: 0; }
+.navigator__row { display: flex; flex-direction: column; }
+.navigator__row, .navigator__slot {
+  --row-thumb-w: calc(var(--nav-thumb-w, 90px) - var(--indent) * 12px);
+  --row-thumb-h: calc(var(--nav-thumb-h, 51px) - var(--indent) * 12px / var(--nav-aspect, 1.7778));
+}
+.navigator__item { position: relative; display: flex; align-items: flex-end; height: calc(var(--row-thumb-h, var(--nav-thumb-h, 51px)) + 10px); padding: 5px 5px 5px 0; border-radius: 6px; }
+.navigator__item--selected { background: var(--nav-selected); }
+/* Список слайдов в фокусе — выбранный слайд на синей плашке, как в Keynote. */
+.navigator--focused .navigator__item--selected { background: var(--accent); }
+.navigator--focused .navigator__item--selected .navigator__number,
+.navigator--focused .navigator__item--selected .navigator__fold { color: #fff; }
+.navigator__number { width: 21px; flex: none; margin-left: calc(var(--indent) * 12px); margin-right: 5px; text-align: right; color: var(--nav-number); font-size: 11px; line-height: 11px; font-variant-numeric: tabular-nums; }
+.navigator__thumb { width: var(--row-thumb-w, var(--nav-thumb-w, 90px)); height: var(--row-thumb-h, var(--nav-thumb-h, 51px)); flex: none; border-radius: 4px; overflow: hidden; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28), 0 0 0 0.5px rgba(0, 0, 0, 0.08); }
+.navigator__item--skipped { height: 22px; }
+/* Уголок перехода, как у Keynote (K90): голубой треугольник 12,5 pt в правом нижнем углу миниатюры, светлее у среза. */
+.navigator__transition-badge { position: relative; flex: none; width: 12.5px; height: 12.5px; margin-left: -12.5px; border-bottom-right-radius: 4px; background: linear-gradient(to bottom right, #7db2fa 50%, #5a98f5); clip-path: polygon(100% 0, 100% 100%, 0 100%); pointer-events: none; }
+.navigator__skipped-bar { width: var(--row-thumb-w, var(--nav-thumb-w, 90px)); height: 12px; border-radius: 3px; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28); }
+.navigator__item--dragging { opacity: 0.4; }
+/* Группа слайдов: тонкий шеврон «›»/«⌄» слева по центру миниатюры, как в Keynote (замер 5×8 пт, штрих 1,5 пт). */
+.navigator__fold { position: absolute; left: calc(3px + var(--indent) * 12px); top: 50%; transform: translateY(-50%); width: 12px; height: 12px; padding: 0; border: none; background: none; color: var(--nav-number); display: flex; align-items: center; justify-content: center; cursor: default; }
+.navigator__fold svg { display: block; transform: rotate(90deg); }
+.navigator__fold--collapsed svg { transform: none; }
+/* Правый край ленты тянется мышью, как в Keynote. */
+.navigator__resize { position: absolute; left: calc(var(--nav-w, 140px) - 4px); top: var(--nav-top); bottom: 0; width: 7px; z-index: 3; cursor: col-resize; }
+.navigator__drop { height: 3px; margin: 0 0 0 26px; border-radius: 2px; background: var(--accent); }
+
+/* ---------- Холст */
+.canvas { flex: 1; position: relative; overflow: auto; display: flex; padding: 0; background: var(--canvas-bg); min-width: 0; outline: none; }
+.canvas__empty { margin: auto; color: var(--muted); }
+/* Тень слайда на холсте, как у Keynote (подобрано по замеру Keynote на Retina, расхождение ~1 уровень яркости). */
+/* Без подложки: под слайдом ничего светлого, край не просвечивает. */
+.stage { position: relative; flex: none; margin: auto; box-shadow: 0 1px 9px rgba(0, 0, 0, 0.29); }
+.stage__slide { position: absolute; inset: 0; width: 100% !important; box-shadow: none; }
+.stage__slide svg { width: 100%; height: 100%; }
+/* Объекты выше редактируемого (SlideCanvas): щелчки проходят к полю ввода и холсту. */
+.stage__above-edit { pointer-events: none; }
+/* Поле ввода объекта (SlideCanvas: EditingLayer); пока нет слоёв холста без его текста — прозрачно. */
+.edit-field { position: absolute; inset: 0; pointer-events: none; }
+.edit-field--waiting { opacity: 0; }
+.stage__overlay { position: absolute; inset: 0; overflow: visible; touch-action: none; }
+/* Выделение как в Keynote: тонкий синий контур рамки (у картинки его нет), маленькие белые
+   квадратные ручки с чёрной каймой в один пиксель экрана и едва заметной тенью (замер Q40). Поворот — ⌘ + тянуть ручку. */
+/* Рамка выделения у Keynote — линия в одну точку слайда, чёткая (замер). Чёткость даёт привязка к пикселям
+   экрана в коде, а не crispEdges: с ним окно приложения (WebKit) рисует линию и кайму ручек на пиксель толще. */
+.selection { fill: none; stroke: color(display-p3 0.624 0.718 0.984); stroke-width: 1px; pointer-events: none; }
+.selection--line { stroke: none; }
+.handle { fill: #fff; stroke: #000; stroke-width: var(--hairline); pointer-events: none; filter: url(#handle-shadow); }
+.canvas__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* Значок «текст не влез» под рамкой: белый квадрат с чёрной каймой и плюсом (замер Q40). */
+.overflow-mark { pointer-events: none; }
+.overflow-mark__box { fill: #fff; stroke: #000; stroke-width: 1px; }
+.overflow-mark__plus { stroke: #000; stroke-width: 1px; }
+/* Цвета сняты с экрана Keynote (пространство дисплея). */
+.shape-control { fill: color(display-p3 0.608 0.851 0.392); stroke: color(display-p3 0.427 0.576 0.29); stroke-width: var(--hairline); pointer-events: none; }
+.shape-control__hit { fill: transparent; stroke: none; cursor: pointer; pointer-events: auto; }
+/* Линия рамки и ручек — один пиксель экрана, как в Keynote. */
+@media (min-resolution: 2dppx) { :root { --hairline: 0.5px; } }
+.placeholder-outline { fill: none; stroke: var(--placeholder-outline); stroke-width: 1; pointer-events: none; }
+.stage__outlines { position: absolute; inset: 0; pointer-events: none; }
+.stage__outline { position: absolute; box-sizing: border-box; border: 1px solid var(--placeholder-outline); }
+.handle-hit { fill: transparent; stroke: none; }
+.handle--end { cursor: crosshair; pointer-events: auto; }
+.guide { stroke: var(--guide); stroke-width: 1; pointer-events: none; }
+/* Свои направляющие слайда (k99): тем же цветом, в одну точку; хватают за полосу пошире, курсор — как у разделителя. */
+.own-guide { stroke: var(--guide); stroke-width: 1px; pointer-events: none; }
+/* Направляющие макета (k109): по умолчанию тот же жёлтый, свой цвет — «Настройки › Линейки › Направляющие на макете слайда». */
+.layout-guide { stroke: var(--layout-guide); stroke-width: 1px; pointer-events: none; }
+.own-guide__hit { stroke: transparent; pointer-events: stroke; }
+.own-guide__hit--horizontal { cursor: row-resize; }
+.own-guide__hit--vertical { cursor: col-resize; }
+/* Стрелка равного промежутка — того же жёлтого, что и линии выравнивания. */
+.spacing-arrow { fill: none; stroke: var(--guide); stroke-width: 1; pointer-events: none; }
+/* Выбранные ячейки таблицы: синий контур в 2 точки экрана, у нескольких — бледная заливка. */
+/* Выбор ячеек как в Keynote: контур 1 пт без заливки, кружки по углам, мигающий курсор пустой ячейки. */
+.cell-selection-group { pointer-events: none; }
+.cell-selection { fill: none; stroke: var(--accent); stroke-width: 1; }
+.cell-selection__knob { fill: #fff; stroke: var(--accent); stroke-width: 1; }
+/* Автозаполнение: жёлтая точка появляется при наведении на середину нижней или правой кромки. */
+.cell-autofill { pointer-events: all; cursor: crosshair; }
+.cell-autofill__hit { fill: transparent; }
+.cell-autofill__dot { fill: #fc0; stroke: #fff; stroke-width: 1; opacity: 0; }
+.cell-autofill:hover .cell-autofill__dot, .cell-autofill--active .cell-autofill__dot { opacity: 1; }
+.cell-autofill-target { fill: none; stroke: #fc0; stroke-width: 2; }
+.cell-caret { stroke: var(--accent); stroke-width: 2; animation: cell-caret-blink 1s steps(1) infinite; }
+@keyframes cell-caret-blink { 50% { opacity: 0; } }
+/* Кружок переноса выбранной таблицы, как в Keynote. */
+.table-grip__mark { fill: #fff; stroke: rgba(0, 0, 0, 0.55); stroke-width: 1; pointer-events: none; }
+.table-grip__hit { fill: transparent; stroke: none; cursor: move; pointer-events: auto; }
+/* Линейки выбранной таблицы (замер Keynote): полосы с буквами столбцов и номерами строк. */
+.table-ruler { pointer-events: none; }
+/* Полосы Keynote: белые, скруглённые, кайма и разделители в один пиксель экрана. */
+.table-ruler__bar { fill: #fff; stroke: none; }
+.table-ruler__outline { fill: none; stroke: #ccc; stroke-width: 0.5px; }
+.table-ruler__sep { stroke: #d6d6d6; stroke-width: 0.5px; shape-rendering: crispEdges; }
+.table-ruler__cell rect { fill: none; stroke: none; pointer-events: all; cursor: default; }
+.table-ruler__cell--on rect { fill: #d0e3fc; }
+.table-ruler__cell--whole rect { fill: #0a7aff; }
+.table-ruler__cell.table-ruler__cell--whole text { fill: #fff; }
+.table-ruler__cell.table-ruler__cell--whole .table-ruler__arrow path { stroke: #fff; }
+/* Линия вставки при протяжке строк и столбцов (замер Keynote: ~4,5 точки, синий выбора). */
+.table-ruler__move-line { fill: #0079ff; pointer-events: none; }
+/* Призрак строк (столбцов) в протяжке: полупрозрачная копия с синим ярлычком линейки. */
+.table-move-ghost { position: absolute; inset: 0; pointer-events: none; }
+.table-move-ghost__piece { position: absolute; inset: 0; opacity: 0.75; }
+.table-move-ghost__tab { fill: #0079ff; pointer-events: none; }
+/* На время протяжки у Keynote у номеров нет стрелки меню. */
+.table-ruler--lifting .table-ruler__arrow { display: none; }
+.table-ruler__cell text { fill: #636368; font: 10px -apple-system, system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.table-ruler__corner { fill: #fff; stroke: #c2c2c2; stroke-width: var(--hairline); }
+/* Стрелка меню столбца или строки: проявляется при наведении на букву или номер. */
+.table-ruler__cell .table-ruler__arrow rect { fill: transparent; pointer-events: all; cursor: default; }
+.table-ruler__arrow path { fill: none; stroke: #636368; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.table-ruler__arrow { opacity: 0; pointer-events: auto; }
+.table-ruler__cell:hover .table-ruler__arrow { opacity: 1; }
+.table-ruler__cell .table-ruler__arrow:hover rect { fill: rgba(0, 0, 0, 0.08); }
+.table-ruler__divider { fill: transparent; stroke: none; pointer-events: auto; }
+.table-grip__mark--ruler { fill: #fff; stroke: #3478f6; stroke-width: 1; }
+.marquee { fill: rgba(0, 0, 0, 0.08); stroke: rgba(0, 0, 0, 0.45); stroke-width: 0.5; pointer-events: none; }
+/* Как у Keynote 14.5 (кадр 05.12): мягкая голубая рамка по краю образца фото, пока над ним файл. */
+.drop-placeholder { position: fixed; pointer-events: none; z-index: 50; box-sizing: border-box; box-shadow: 0 0 0 1.5px rgb(184 206 236), inset 0 0 0 1.5px rgb(184 206 236); }
+
+/* ---------- Ввод текста */
+.text-editor-frame { position: absolute; transform-origin: center; pointer-events: none; }
+.text-editor-box { position: absolute; display: flex; flex-direction: column; pointer-events: auto; outline: 1px solid var(--placeholder-outline); outline-offset: 0; }
+/* Текст в фигуре — без рамки поля, как в Keynote. */
+.text-editor-frame--bare .text-editor-box { outline: none; }
+/* Выделение поля рисует SelectionHighlight под текстом, своё выделение браузера прозрачное. */
+.text-editor { position: relative; }
+/* Буквы ядра (контуры SVG) стоят на дробных долях точки экрана, а WebKit окна приложения ставит
+   строку букв поля на ближайшую целую точку экрана — до полуточки от ядра. Масштаб, сдвиг или
+   свой слой у поля этого не отменяют, а округляют хуже: масштаб по высоте 1,0002 ставил поле на
+   целый пиксель страницы — текст при вводе уходил вниз до двух точек экрана (замер в WKWebView,
+   сборка после c7853fd8). Поэтому у поля нет ни масштаба, ни сдвига-преобразования. */
+.text-editor::selection, .text-editor *::selection { background: transparent; }
+.selection-highlight { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.selection-highlight__pilcrow { position: absolute; line-height: 1; white-space: pre; }
+/* -webkit-nbsp-mode: в редактируемом поле WebKit по умолчанию переносит и по неразрывному пробелу,
+   ядро и Keynote — нет («на розыгрыш» на слайде 26 тестовой презентации). */
+.text-editor { outline: none; white-space: pre-wrap; overflow-wrap: break-word; -webkit-nbsp-mode: normal; cursor: text; caret-color: var(--accent); counter-reset: para; }
+/* Слово с ошибкой — красный пунктир под словом, как в Keynote (WebKit рисует иначе). */
+.text-editor ::spelling-error, .text-editor::spelling-error { text-decoration: underline dotted #ff3b30; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+/* Отступы, высоту строк и маркеры абзацев ставит logic/paragraphLayout.ts — как mk-render. */
+.text-editor > div { margin-top: 0; margin-bottom: 0; }
+/* Абзац наверху колонки при интервале меньше одинарного — первая строка по ядру (fieldColumns: keepColumnTops). */
+.text-editor > div::first-line { line-height: var(--first-line-height); }
+/* Кусок со своей строкой ядра (logic/fieldLines): рамка поднята vertical-align, буквы — обратно на базу. */
+.text-editor > div [data-line] { position: relative !important; top: calc(var(--top0, 0px) + var(--line-raise, 0px)) !important; }
+.text-editor > div[data-marker]::before {
+  content: attr(data-marker);
+  /* Текст первой строки — на max(отступ, ширина маркера), как у Keynote;
+     следующие строки — на отступе. */
+  display: inline-block;
+  width: var(--marker-w);
+  /* С начала строки: у абзаца справа налево — справа (paragraphLayout: direction). */
+  margin-inline-start: calc(-1 * var(--marker-back));
+  white-space: pre;
+  text-indent: 0;
+  font-family: var(--marker-font);
+  font-size: var(--marker-size);
+  /* Крупный маркер не раздвигает строку, как в mk-render и Keynote. */
+  line-height: 0;
+  position: relative;
+  top: calc(-1 * var(--marker-shift, 0px));
+  font-weight: var(--marker-weight);
+  font-style: var(--marker-style);
+  color: var(--marker-color);
+  text-decoration: none;
+}
+/* «Пункты‑картинки»: квадрат картинки слева в ширине маркера; строку не раздвигает
+   (отрицательный верхний отступ), середина — на середине шрифта, как в mk-render. */
+.text-editor > div[data-marker-picture]::before {
+  height: var(--marker-box);
+  margin-top: calc(-1 * var(--marker-box));
+  vertical-align: baseline;
+  background: var(--marker-picture) var(--marker-side, left) center / var(--marker-box) var(--marker-box) no-repeat;
+}
+
+/* ---------- Инспектор: копия инспектора Keynote. Ширина 270 + линия слева,
+   поля 16 точек по бокам, разделы с линией снизу. */
+:root {
+  --insp-bg: #f2f1f1;
+  --insp-edge: rgba(0, 0, 0, 0.136);
+  --insp-line: #dad9d9;
+  --insp-text: #262626;
+  --insp-muted: #7a7979;
+  --insp-disclosure: rgba(0, 0, 0, 0.3);
+  --insp-faint: rgba(0, 0, 0, 0.25);
+  --insp-control: #ffffff;
+  --insp-control-off: rgba(255, 255, 255, 0.5);
+  /* Значки недоступных «Зеркально» у Keynote заметнее прочего серого и на белой плитке (замер k75: самый тёмный пиксель 180). */
+  --insp-flip-off: rgba(0, 0, 0, 0.37);
+  --insp-control-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 0.5px 1.5px rgba(0, 0, 0, 0.18);
+  --insp-field: #ffffff;
+  --insp-num-field: #ffffff;
+  --insp-num-field-off: rgba(255, 255, 255, 0.55);
+  --insp-num-field-off-shadow: inset 0 0.5px 0 rgba(0, 0, 0, 0.03), 0 0.5px 0 rgba(0, 0, 0, 0.1), 0 1px 0 rgba(0, 0, 0, 0.04);
+  --insp-field-text-off: rgba(0, 0, 0, 0.5);
+  --insp-stepper-off: rgba(255, 255, 255, 0.55);
+  --insp-field-text: #262626;
+  --insp-textarea-bg: #ffffff;
+  --insp-field-shadow: inset 0 0.5px 0 rgba(0, 0, 0, 0.25), 0 0 0 0.5px rgba(0, 0, 0, 0.14);
+  --insp-divider: #e2e2e2;
+  /* Системный синий macOS, снят со снимка Keynote в цветах экрана (Display P3) */
+  --insp-blue: var(--system-accent);
+  --insp-blue-gradient: linear-gradient(color-mix(in srgb, var(--system-accent), white 7%), color-mix(in srgb, var(--system-accent), black 10%));
+  --insp-control-off-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --insp-card: #ffffff;
+  --insp-card-edge: rgba(0, 0, 0, 0.06);
+  --insp-button-text: #262626;
+  --insp-wheel-bg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --insp-bg: #353332;
+    --insp-edge: rgba(255, 255, 255, 0.02);
+    --insp-line: #494746;
+    --insp-text: #d3d3d3;
+    --insp-muted: #9e9d9c;
+    --insp-disclosure: rgba(255, 255, 255, 0.3);
+    --insp-faint: rgba(255, 255, 255, 0.25);
+    --insp-control: #686665;
+    --insp-control-off: rgba(255, 255, 255, 0.06);
+    --insp-flip-off: rgba(255, 255, 255, 0.3);
+    --insp-control-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.3), 0 0.5px 1px rgba(0, 0, 0, 0.3);
+    --insp-field: #474544;
+    --insp-num-field: #3d3c3b;
+    --insp-num-field-off: rgba(255, 255, 255, 0.025);
+    --insp-num-field-off-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.05), 0 1px 0 rgba(255, 255, 255, 0.08);
+    --insp-field-text-off: rgba(255, 255, 255, 0.5);
+    --insp-stepper-off: rgba(255, 255, 255, 0.13);
+    --insp-field-text: #ffffff;
+    --insp-textarea-bg: #1e1e1e;
+    --insp-field-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+    --insp-divider: rgba(255, 255, 255, 0.12);
+    --insp-card: #282625;
+    --insp-card-edge: rgba(255, 255, 255, 0.04);
+    --insp-button-text: #e8e8e8;
+    --insp-wheel-bg: #676665;
+  }
+}
+.inspector { width: 271px; flex: none; display: flex; flex-direction: column; min-height: 0; background: var(--insp-bg); border-left: 1px solid var(--insp-edge); color: var(--insp-text); font-size: 12px; }
+.insp-header { flex: none; height: 27px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--insp-line); }
+.insp-header__title { margin: 0; font-size: 13px; font-weight: 400; color: var(--insp-muted); }
+.insp-header--tabs { justify-content: stretch; padding: 0 2px; height: 28px; }
+.insp-header--tabs .insp-tab { height: 27px; }
+.insp-tab { position: relative; flex: 1; height: 26px; padding: 0 2px; border: none; border-radius: 0; background: transparent; display: flex; align-items: center; }
+.insp-tab__pill { flex: 1; height: 20px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--insp-muted); white-space: nowrap; }
+.insp-tab--on .insp-tab__pill { background: var(--insp-blue); color: #fff; }
+/* Вкладки по тексту, как у Keynote на картинке: поля капсулы 9 pt, первая — в 4 pt от края. */
+.insp-header--fit { justify-content: flex-start; }
+.insp-header--fit .insp-tab { flex: none; padding: 0 1.5px; }
+.insp-header--fit .insp-tab__pill { padding: 0 9px; }
+.insp-tab--divided::before { content: ""; position: absolute; left: 0; top: 7px; height: 14px; width: 1px; background: var(--insp-line); }
+.inspector__body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; }
+.inspector__content { flex: 1 0 auto; padding: 0 16px 24px; }
+.inspector__footer { margin: 0 16px; padding: 12px 0 14px; border-top: 1px solid var(--insp-line); text-align: center; }
+.push-btn--footer { width: 180px; height: 22px; }
+
+.insp-section { padding: 14px 0 15px; border-bottom: 1px solid var(--insp-line); }
+.insp-section__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 20px; margin-bottom: 9px; }
+.insp-section__head:last-child { margin-bottom: 0; }
+.insp-section__title { margin: 0; font-size: 12px; font-weight: 600; color: var(--insp-text); white-space: nowrap; }
+/* Ритм разделов вкладки «Текст» — по замеру Keynote. */
+.insp-section--font { padding-bottom: 12px; }
+/* Подписи и шапки инспектора не выделяются, как у Keynote; поля ввода — выделяются. */
+.inspector { user-select: none; -webkit-user-select: none; }
+.inspector input, .inspector textarea { user-select: text; -webkit-user-select: text; }
+/* Инспектор «Заметки докладчика»: линия под карточкой, «Шрифт» мелкой подписью, отступы по замеру Keynote. */
+.notes-insp .para-card-anchor + .insp-section { margin-top: 12px; border-top: 1px solid var(--insp-line); }
+.notes-insp .insp-section--font { padding: 19.5px 0 23.5px; }
+.notes-insp .insp-section--font .insp-section__title { font-size: 12px; font-weight: 600; }
+.notes-insp .insp-section--font .insp-section__head + .insp-line { margin-top: 9px; }
+.notes-insp .insp-section--color { padding: 20.5px 0 22px; }
+.notes-insp .insp-section--align { padding-top: 24.5px; }
+.notes-insp .para-card__name { font-size: 13.5px; background: none; color: var(--insp-text); }
+.insp-section--font .insp-line + .insp-line, .insp-section--font .insp-line + .insp-row, .insp-section--font .insp-row + .insp-line, .insp-section--font .insp-row + .insp-row { margin-top: 10px; }
+.insp-section--color { padding: 11.5px 0 13.5px; }
+.insp-section--align { padding: 13.5px 0 22.5px; }
+.insp-section--spacing { padding: 13.5px 0 12px; }
+.insp-line { display: flex; align-items: flex-start; }
+.insp-line + .insp-line, .insp-line + .insp-row, .insp-row + .insp-line { margin-top: 9px; }
+.insp-line--spread { justify-content: space-between; gap: 8px; }
+.insp-line--ends { justify-content: space-between; align-items: center; }
+.insp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 22px; }
+.insp-row + .insp-row, .insp-row + .checkbox { margin-top: 9px; }
+.insp-row__label { font-size: 12px; color: var(--insp-text); flex: none; }
+.insp-row__control { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.insp-nothing { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 28px 60px; text-align: center; color: var(--insp-muted); font-size: 13px; line-height: 17px; }
+.insp-nothing p { margin: 0; }
+/* Пара s31: крупная кисть над жирным «Ничего не выбрано.», ниже серая подсказка. */
+.insp-nothing__icon { align-self: center; margin-bottom: 12px; color: color-mix(in srgb, var(--insp-text) 38%, transparent); }
+.insp-nothing__title { font-weight: 700; color: var(--insp-text); }
+.insp-empty { color: var(--insp-muted); font-size: 12px; padding: 14px 0; margin: 0; line-height: 1.4; text-align: center; }
+.insp-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
+.insp-buttons--second { margin-top: 13px; grid-template-columns: auto 1fr; }
+.insp-buttons--second .push-btn { padding: 0 8px; font-size: 12px; }
+
+/* Сетка «Размер / Ширина / Высота» */
+.insp-grid { display: grid; grid-template-columns: 61px 79.5px 79.5px; column-gap: 9px; align-items: start; }
+.insp-grid__title { font-size: 12px; font-weight: 600; line-height: 22px; }
+.insp-grid--rotate { grid-template-columns: 69.5px 79.5px; }
+.insp-grid--rotate > :first-child { grid-column: 2; }
+.insp-grid--two { grid-template-columns: 1fr 1fr; column-gap: 14px; }
+.captioned { display: flex; flex-direction: column; align-items: center; gap: 1.5px; }
+.captioned > :first-child { align-self: stretch; }
+.captioned__caption { font-size: 11px; line-height: 13px; color: var(--insp-text); padding-right: 17px; }
+.insp-grid--two .captioned__caption { padding-right: 0; }
+
+/* Поле числа: белый прямоугольник, значение с единицей справа, стрелки рядом */
+.num-field { display: inline-flex; align-items: center; gap: 3px; width: 79.5px; flex: none; }
+.num-field input { flex: 1; min-width: 0; height: 19px; border: none; border-radius: 0; background: var(--insp-num-field); box-shadow: var(--insp-field-shadow); color: var(--insp-field-text); font: inherit; font-size: 12px; text-align: right; padding: 0 4px; outline: none; font-variant-numeric: tabular-nums; }
+.num-field input:focus { box-shadow: 0 0 0 3px rgba(52, 120, 246, 0.45); }
+/* Выключенное поле Keynote: почти без рамки, чуть светлее фона, текст наполовину прозрачный. */
+.num-field input:disabled { color: var(--insp-field-text-off); background: var(--insp-num-field-off); box-shadow: var(--insp-num-field-off-shadow); }
+.num-field:has(input:disabled) .stepper { background: var(--insp-stepper-off); }
+.stepper { flex: none; width: 13px; height: 21px; display: flex; flex-direction: column; border-radius: 4px; background: var(--insp-control); box-shadow: var(--insp-control-shadow); overflow: hidden; }
+.stepper button { flex: 1; padding: 0; border: none; border-radius: 0; background: transparent; color: var(--insp-text); display: flex; align-items: center; justify-content: center; }
+.stepper button:active:not(:disabled) { background: rgba(0, 0, 0, 0.1); }
+.stepper button:disabled { color: var(--insp-faint); }
+.num-field--bare { gap: 0; }
+
+/* Всплывающий список: белая плашка, синий квадрат со стрелками справа; текст с 8 от края, как у Keynote */
+.popup { position: relative; display: inline-flex; flex: none; width: 160px; height: 20px; border-radius: 5px; background: var(--insp-control); box-shadow: var(--insp-control-shadow); color: var(--insp-text); }
+.popup select { appearance: none; -webkit-appearance: none; width: 100%; height: 100%; border: none; background: transparent; color: inherit; font: inherit; font-size: 12px; padding: 0 24px 0 8px; outline: none; text-overflow: ellipsis; }
+.popup__arrows { position: absolute; right: 2px; top: 2px; width: 16px; height: 16px; border-radius: 4px; background: var(--insp-blue-gradient); color: #fff; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.popup--plain .popup__arrows, .popup--off .popup__arrows { background: none; color: var(--insp-text); }
+.popup--off, .popup--off:disabled { opacity: 1; background: var(--insp-control-off); box-shadow: var(--insp-control-off-shadow); color: var(--insp-faint); }
+.popup--off .popup__arrows { color: var(--insp-faint); }
+.popup--face select { color: transparent; }
+.popup--face option { color: initial; }
+/* Список со стрелками направлений: системное меню берёт размер шрифта у select, 14 даёт шаг строк ≈30 и крупные стрелки, как у Keynote (пара j-k14c-zoom-popup). Лицо кнопки рисует .popup__face. */
+.popup--icons select { font-size: 14px; }
+.popup__icon { display: inline-block; min-width: 1.4em; margin-right: 0.35em; text-align: center; }
+.popup__face { position: absolute; left: 8px; right: 22px; top: 0; bottom: 0; display: flex; align-items: center; font-size: 12px; pointer-events: none; }
+.popup--plain.popup--off { background: var(--insp-control-off); }
+/* Поле со списком «Тип пункта»: белое поле и синяя кнопка со стрелкой справа, как у Keynote. */
+.combo-field { position: relative; display: inline-flex; flex: none; width: 78px; height: 20px; border-radius: 5px; background: var(--insp-num-field); box-shadow: var(--insp-field-shadow); }
+.combo-field input { flex: 1; min-width: 0; height: 100%; border: none; background: transparent; color: var(--insp-field-text); font: inherit; font-size: 12px; padding: 0 22px 0 9.5px; outline: none; }
+.combo-field:focus-within { box-shadow: 0 0 0 3px rgba(52, 120, 246, 0.45); }
+.combo-field__button { position: absolute; right: 2px; top: 2px; width: 16px; height: 16px; border-radius: 4px; background: var(--insp-blue-gradient); color: #fff; }
+.combo-field__button select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: default; }
+.combo-field__arrow { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+/* Кнопка-меню («Выровнять»): вид списка с одной стрелкой */
+.push-menu { width: auto; padding: 0 19px 0 10.5px; border: none; font: inherit; font-size: 12px; text-align: left; align-items: center; }
+.push-menu__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Подпись-меню «Цвет текста ⌃⌄» */
+.menu-label { position: relative; display: inline-flex; align-items: center; gap: 3px; font-size: 12px; color: var(--insp-text); }
+.menu-label__arrows { flex: none; margin-top: 1px; }
+.menu-label select { position: absolute; inset: 0; opacity: 0; width: 100%; font: inherit; }
+/* Образец справа от заголовка раздела: 64,5 × 21 пт, белая плашка */
+.preview-well { flex: none; width: 64.5px; height: 21px; border-radius: 5px; background: #fff; box-shadow: var(--insp-control-shadow); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.preview-well--none { background: linear-gradient(to bottom right, transparent calc(50% - 0.75px), #f0463c calc(50% - 0.75px), #f0463c calc(50% + 0.75px), transparent calc(50% + 0.75px)), #fff; }
+.preview-well__dots { width: 4.5px; height: 4.5px; border-radius: 50%; background: #b5b5b5; box-shadow: -9px 0 0 #b5b5b5, 9px 0 0 #b5b5b5; }
+.preview-well__line { width: 44px; height: 0; border-top: 2px solid #000; }
+/* Образец тени как у Keynote (замер s53): голубой брусок в правой верхней части окошка, под ним тень выбранного вида. */
+.preview-well:has(.preview-well__shadow) { justify-content: flex-start; align-items: flex-start; }
+.preview-well__shadow { flex: none; margin: 3px 0 0 13px; width: 60px; height: 8px; border-radius: 2px 0 0 0; background: #8cc7e8; box-shadow: 0 2px 2px rgba(0, 0, 0, 0.35); }
+.preview-well__shadow--contact { box-shadow: 0 1px 0 rgba(0, 0, 0, 0.55), -5px 3px 4px -2px rgba(0, 0, 0, 0.3); }
+.preview-well__shadow--curved { box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45), -3px 4px 4px -2px rgba(0, 0, 0, 0.45); }
+/* «Тень» как у Keynote: подпись над рядом «бегунок + поле», внизу «Угол:» с ручкой и цвет. */
+.shadow-row__caption, .shadow-row__ends { font-size: 12px; color: var(--insp-text); margin: 6px 0 1px; }
+.shadow-row__ends { display: flex; justify-content: space-between; }
+.shadow-row .insp-line--spread { gap: 20px; }
+.shadow-row__bottom { margin-top: 6px; }
+.shadow-row__angle { display: flex; align-items: center; gap: 8px; }
+/* Треугольник сворачивания раздела */
+.insp-disclosure { flex: none; width: 16px; height: 16px; margin: 0 -4px 0 -4px; padding: 0; border: none; background: transparent; color: var(--insp-disclosure); display: flex; align-items: center; justify-content: center; }
+.insp-section--collapsed .insp-disclosure svg { transform: rotate(-90deg); }
+.insp-section--collapsible .insp-section__title { flex: 1; cursor: default; }
+.insp-section--collapsed .insp-section__head { margin-bottom: 0; }
+.insp-section__head .popup { width: 110px; }
+
+/* Цвет: образец и цветовой круг */
+.color-well { position: relative; display: inline-flex; flex: none; width: 65px; height: 20px; border-radius: 5px; overflow: hidden; background: var(--insp-wheel-bg); box-shadow: var(--insp-control-shadow); }
+.color-well button { padding: 0; margin: 0; border: none; border-radius: 0; background: transparent; }
+.color-well__swatch { width: 44px; height: 100%; box-shadow: 0.5px 0 0 rgba(0, 0, 0, 0.12); }
+.color-well__swatch > span { display: block; width: 100%; height: 100%; }
+.color-well__wheel { flex: 1; display: flex; align-items: center; justify-content: center; }
+/* Пока панель «Цвета» открыта для этого колодца, место кружка синее, как у Keynote. */
+.color-well__wheel[aria-pressed="true"] { background: var(--accent); }
+.color-well__wheel::after { content: ""; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #fff 0 15%, transparent 65%), conic-gradient(#f33, #fd3, #3d3, #3df, #36f, #d3f, #f33); }
+/* Табличка цветов под образцом — замер Keynote: 249 × 126, поля 11, ячейка 37 × 20, промежуток 1,
+   рамка ячейки — её цвет на 15 % темнее; текущий цвет — в белой рамке. */
+.popover.color-palette { position: fixed; transform: none; width: 249px; height: 126px; padding: 11px; box-sizing: border-box; }
+.popover.color-palette::before { left: var(--arrow-x); }
+.color-palette__grid { position: relative; display: grid; grid-template-columns: repeat(6, 37px); grid-template-rows: repeat(5, 20px); gap: 1px; }
+.color-palette__cell { padding: 0; border: none; border-radius: 0; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); }
+.color-palette__cell[aria-selected="true"] { box-shadow: inset 0 0 0 1px #b3b3b3, 0 0 0 2px #fff, 0 0 0 2.5px rgba(0, 0, 0, 0.25); z-index: 1; }
+.color-well--mixed .color-well__swatch { opacity: 0.5; }
+
+/* Сегменты: белая полоса, выбранный — синий */
+.segmented { display: inline-flex; height: 20px; border-radius: 5px; background: var(--insp-control); box-shadow: var(--insp-control-shadow); overflow: hidden; flex: none; }
+.segmented--wide { display: flex; flex: 1; }
+.segmented__item { position: relative; flex: 1; min-width: 40px; height: 20px; padding: 0 10px; border: none; border-radius: 0; background: transparent; color: var(--insp-text); display: flex; align-items: center; justify-content: center; font-size: 13px; }
+.segmented__item + .segmented__item::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px; background: var(--insp-divider); }
+.segmented__item--on { background: var(--insp-blue); color: #fff; }
+.segmented__item--on::before, .segmented__item--on + .segmented__item::before { display: none; }
+.segmented__item:disabled { color: var(--insp-faint); opacity: 1; }
+.glyph { font-size: 15px; line-height: 1; }
+
+/* Кнопки */
+.push-btn { height: 20px; padding: 0 4px; overflow: hidden; text-overflow: ellipsis; border: none; border-radius: 5px; background: var(--insp-control); box-shadow: var(--insp-control-shadow); color: var(--insp-button-text); font-size: 12px; white-space: nowrap; }
+.push-btn:active:not(:disabled) { filter: brightness(0.92); }
+.push-btn:disabled { opacity: 1; color: var(--insp-faint); background: var(--insp-control-off); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06); }
+.primary-btn { width: calc(100% + 4px); margin: 0 -2px; height: 30px; border: none; border-radius: 6px; background: linear-gradient(#4b8ff8, #2e72ef); box-shadow: 0 0.5px 1.5px rgba(0, 0, 0, 0.3); color: #fff; font-size: 13px; font-weight: 500; }
+.primary-btn:active { filter: brightness(0.9); }
+.text-input { width: 100%; height: 22px; font: inherit; font-size: 12px; color: var(--insp-text); background: var(--insp-field); border: none; border-radius: 0; box-shadow: var(--insp-field-shadow); padding: 0 6px; outline: none; }
+.text-input:focus { box-shadow: 0 0 0 3px rgba(52, 120, 246, 0.45); }
+
+/* Флажок macOS */
+.checkbox { display: flex; align-items: center; gap: 5.5px; font-size: 12px; color: var(--insp-text); padding-left: 0.5px; }
+.checkbox input { appearance: none; -webkit-appearance: none; flex: none; width: 14px; height: 14px; margin: 0; border-radius: 3.5px; background: var(--insp-control); box-shadow: var(--insp-control-shadow); display: grid; place-items: center; }
+.checkbox input:checked, .checkbox input[type="checkbox"]:indeterminate { background: var(--insp-blue); box-shadow: none; }
+.checkbox input[type="checkbox"]:indeterminate::after { content: ""; width: 8px; height: 2px; border-radius: 1px; background: #fff; }
+.checkbox--off { color: var(--insp-faint); }
+.checkbox--off input { opacity: 0.45; }
+.checkbox input:checked::after { content: ""; width: 4px; height: 8px; margin-top: -2px; border: solid #fff; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); }
+.radio input { border-radius: 50%; }
+.radio input:checked::after { width: 5px; height: 5px; margin: 0; border: none; border-radius: 50%; background: #fff; transform: none; }
+.radio-line { display: flex; align-items: center; gap: 8px; min-height: 22px; }
+.radio-line + .radio-line, .checkbox + .radio-line { margin-top: 6px; }
+
+/* Ползунок как в Keynote: дорожка 4 pt, слева от ручки синяя; ручка — круг 16 pt
+   (в светлой теме белый с тенью, в тёмной серый). */
+:root { --insp-slider-track: rgba(0, 0, 0, 0.1); --insp-slider-knob: #fff; --insp-slider-knob-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 0.5px 2px rgba(0, 0, 0, 0.25); }
+@media (prefers-color-scheme: dark) { :root { --insp-slider-track: rgba(255, 255, 255, 0.12); --insp-slider-knob: #a3a3a7; --insp-slider-knob-shadow: 0 0.5px 1.5px rgba(0, 0, 0, 0.4); } }
+.slider { flex: 1; min-width: 0; height: 16px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; }
+.slider::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--insp-blue) var(--fill, 0%), var(--insp-slider-track) var(--fill, 0%)); }
+.slider::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--insp-slider-knob); box-shadow: var(--insp-slider-knob-shadow); }
+.slider:disabled::-webkit-slider-runnable-track { background: var(--insp-slider-track); }
+
+/* Макет слайда: белая карточка с миниатюрой */
+.layout-card { display: flex; align-items: center; width: calc(100% + 10px); height: 73px; margin: 12px -5px 0; padding: 0 12px 0 7px; border: none; border-radius: 8px; background: var(--insp-card); box-shadow: 0 0 0 1px var(--insp-card-edge); text-align: left; color: var(--insp-text); }
+/* Окно «Выбор макета» под карточкой: по кадру Keynote 14.5 стрелка у середины карточки, тело на 14 пт ниже неё. */
+.layout-card__anchor { position: relative; }
+.layout-picker.layout-picker--card { top: calc(100% + 14px); }
+.layout-card__anchor + .insp-section { margin-top: 10px; border-top: 1px solid var(--insp-line); }
+.layout-card__thumb { width: 77px; height: 44px; flex: none; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+.layout-card__text { flex: 1; display: flex; flex-direction: column; gap: 2px; margin-left: 6px; min-width: 0; }
+.layout-card__caption { font-size: 12px; color: var(--insp-muted); }
+/* Длинное имя макета, как у Keynote, переносится на вторую строку («Заголовок и фото / (вариант)»). */
+.layout-card__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 12px; line-height: 15px; font-weight: 700; overflow: hidden; }
+.layout-card__chevron { color: var(--insp-muted); display: flex; }
+
+/* Эффект: «Нет эффекта перехода» и синяя кнопка */
+.effect-block { display: flex; flex-direction: column; align-items: center; padding: 14px 0 20px; border-bottom: 1px solid var(--insp-line); }
+.effect-block__none { font-size: 17px; line-height: 20px; color: var(--insp-faint); margin-bottom: 9px; }
+.effect-block--set { flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px; padding: 14px 0 15px; }
+.effect-block__icon { flex: none; width: 40px; height: 36px; border-radius: 3px; background: linear-gradient(#6fb6ff, #2f7fd6); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.3); }
+.effect-block__column { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.effect-block__name { font-size: 17px; line-height: 20px; font-weight: 700; }
+
+/* Слои: две пары кнопок с подписями */
+.layer-pairs { display: grid; grid-template-columns: 111px 111px; column-gap: 15px; }
+.layer-pair__buttons { display: flex; height: 20px; border-radius: 5px; background: var(--insp-control); box-shadow: var(--insp-control-shadow); overflow: hidden; }
+.layer-pair__btn { position: relative; flex: 1; padding: 0; border: none; border-radius: 0; background: transparent; color: var(--insp-text); display: flex; align-items: center; justify-content: center; }
+.layer-pair__btn + .layer-pair__btn::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px; background: var(--insp-divider); }
+.layer-pair__btn:active:not(:disabled) { background: rgba(0, 0, 0, 0.1); }
+/* Как в Keynote: недоступный порядок слоёв — бледный значок, подпись остаётся чёрной. */
+.layer-pair__btn:disabled { color: var(--insp-faint); }
+.layer-pair__captions { display: flex; margin-top: 1px; }
+.layer-pair__captions span { flex: 1; font-size: 11px; line-height: 14px; text-align: center; white-space: nowrap; }
+
+/* Тема документа */
+.theme-block { display: flex; gap: 16px; padding: 19.5px 0 20px; border-bottom: 1px solid var(--insp-line); }
+.theme-block__thumb { width: 90px; height: 51px; flex: none; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+/* Имя темы в две строки («Пользовательская тема») почти не растит блок, как у Keynote 14 (замер: черта ниже на 0,5 пт):
+   кнопка целиком уходит в нижний отступ, не сжимаясь. */
+.theme-block__text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding-top: 0; max-height: 50.5px; }
+.theme-block__text > * { flex-shrink: 0; }
+.theme-block__caption { font-size: 13px; color: var(--insp-muted); line-height: 16px; margin-top: -9px; }
+.theme-block__name { font-size: 13px; font-weight: 700; line-height: 16px; margin-bottom: 6px; }
+.push-btn--wide { width: 120px; }
+
+/* Блоки флажков и поля под ними (панели «Слайд» и «Документ») */
+.insp-checks { display: flex; flex-direction: column; gap: 9px; }
+.insp-checks .insp-line { padding-left: 22.5px; }
+
+/* ---------- Плавающее окно «Порядок сборки» */
+.build-order { position: fixed; z-index: 60; width: 280px; background: var(--insp-bg); color: var(--insp-text); font-size: 13px; border-radius: 10px; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.3); overflow: hidden; }
+/* Фокус окна нужен для Delete по строке; рамки фокуса у окна Keynote нет. */
+.build-order:focus { outline: none; }
+.build-order__head { position: relative; height: 28px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--insp-line); cursor: default; user-select: none; }
+.build-order__title { color: var(--insp-muted); }
+.build-order__close { position: absolute; left: 8px; top: 7px; width: 14px; height: 14px; padding: 0; border: none; border-radius: 50%; background: #ff5f57; color: transparent; font-size: 11px; line-height: 14px; }
+.build-order__close:hover { color: rgba(0, 0, 0, 0.6); }
+.build-order__empty { margin: 0; padding: 22px 16px; text-align: center; color: var(--insp-faint); font-size: 15px; }
+.build-order__list { list-style: none; margin: 0; padding: 8px 12px 6px 14px; height: 276px; overflow-y: auto; }
+.build-order__row { display: flex; align-items: center; gap: 10px; height: 31px; margin-bottom: 9px; border-top: 2px solid transparent; }
+.build-order__row--has-next { margin-bottom: 0; }
+.build-order__row--chained { border-top: none; }
+.build-order__item { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; height: 31px; padding: 0 9px; border-radius: 8px; background: var(--insp-control, #fff); box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.06), 0 0 0 0.5px rgba(0, 0, 0, 0.08); }
+.build-order__row--has-next .build-order__item { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.build-order__row--chained .build-order__item { border-top-left-radius: 0; border-top-right-radius: 0; box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.06), 0 0 0 0.5px rgba(0, 0, 0, 0.08), inset 0 0.5px 0 var(--insp-line); }
+.build-order__icon { flex: none; width: 18px; height: 12px; border: 1px dashed currentColor; border-radius: 2px; font-size: 8px; line-height: 10px; text-align: center; opacity: 0.8; }
+.build-order__icon--media { border: none; display: inline-flex; align-items: center; justify-content: center; opacity: 0.7; }
+.build-order__icon--thumb { width: 21px; height: 12px; border: none; border-radius: 1.5px; overflow: hidden; opacity: 1; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.14); }
+.build-order__icon--text, .build-order__icon--shape { width: 20px; height: 20px; border: none; display: inline-flex; align-items: center; justify-content: center; opacity: 1; }
+.build-order__icon--text { opacity: 0.8; }
+.build-order__icon--thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.build-order__row--on .build-order__item { background: var(--insp-blue); color: #fff; box-shadow: none; }
+.build-order__row--on.build-order__row--chained .build-order__item { box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.28); }
+.build-order__row--on .build-order__icon--media { opacity: 0.95; }
+.build-order__row--on .build-order__effect { color: rgba(255, 255, 255, 0.95); }
+.build-order__row--drop { border-top-color: var(--insp-blue); }
+.build-order__num { width: 22px; text-align: center; font-weight: 600; font-size: 12px; }
+.build-order__row--chained .build-order__num { color: var(--insp-muted); font-weight: 500; }
+.build-order__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.build-order__row--on .build-order__name { font-weight: 600; }
+.build-order__effect { flex: none; font-size: 13px; color: var(--insp-muted); }
+.build-order__details { display: flex; justify-content: space-between; align-items: flex-end; padding: 10px 14px 12px; border-top: 1px solid var(--insp-line); }
+.build-order__field { display: flex; flex-direction: column; gap: 6px; }
+.build-order__label { font-weight: 600; }
+.build-order__preview { margin: 0 14px; padding: 10px 0 12px; border-top: 1px solid var(--insp-line); display: flex; justify-content: center; }
+.build-order__preview-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 12px; height: 22px; }
+
+/* ---------- Вкладка «Текст»: карточка стиля, шестерёнка, раздел «Макет» */
+/* Замер Keynote: карточка стиля и «Стиль/Макет» не прокручиваются, остальное уходит под них. */
+/* Как у Keynote: под последним разделом вкладки «Текст» запаса нет, черта у самого низа окна. */
+.inspector__content:has(> .text-tab-head) { padding-bottom: 1px; }
+.text-tab-head { position: sticky; top: 0; z-index: 3; display: flow-root; margin: 0 -16px; padding: 0 16px; background: var(--insp-bg); }
+.text-pane-switch { padding: 16.5px 10px 15.5px; border-bottom: 1px solid var(--insp-line); margin-top: 10px; border-top: 1px solid var(--insp-line); }
+.text-pane-switch .segmented { height: 22px; padding: 0; background: var(--insp-track); box-shadow: none; border-radius: 6px; overflow: visible; }
+.text-pane-switch .segmented__item { height: 22px; border-radius: 6px; }
+.text-pane-switch .segmented__item::before { display: none; }
+.text-pane-switch .segmented__item--on { background: var(--insp-control); color: var(--insp-text); box-shadow: var(--insp-control-shadow); }
+:root { --insp-track: rgba(0, 0, 0, 0.07); }
+@media (prefers-color-scheme: dark) { :root { --insp-track: rgba(255, 255, 255, 0.08); } }
+.insp-line--spread > .popup { flex: 1 1 0; min-width: 0; width: auto !important; }
+.insp-line--spread > .gear-anchor { width: 60px; }
+.insp-line--spread > .gear-anchor .gear-button { width: 100%; gap: 3px; }
+.para-card-anchor { position: relative; }
+.para-card { display: flex; align-items: center; gap: 8px; width: calc(100% + 12px); min-height: 46px; margin: 11px -6px 0; padding: 0 5px 0 5px; border: none; border-radius: 8px; background: var(--insp-card); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06); text-align: left; color: var(--insp-text); }
+/* Место под имя — от края карточки почти до шеврона, как у Keynote. */
+/* Замер Keynote на 90 пт: имя с 6 пт от края карточки, до «⌄» не ближе 8 пт — иначе сокращается раньше Keynote. */
+.para-card__name-box { flex: 1 1 0; min-width: 0; margin: 0 -3px 0 -3px; overflow: hidden; display: flex; }
+.para-card__name.para-card__name--colored { background: none; }
+.para-card__name { flex: none; padding: 0 3px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--para-sample-bg); color: var(--para-sample-text); }
+:root { --para-sample-bg: transparent; --para-sample-text: #000; }
+@media (prefers-color-scheme: dark) { :root { --para-sample-bg: #bfbfbf; --para-sample-text: #000; } }
+.para-card__pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; align-self: stretch; padding: 0; border: none; background: transparent; color: inherit; text-align: left; }
+.para-card__pick:last-child { padding-right: 8px; }
+.para-card__update { flex: none; width: 67px; margin-left: 5.5px; padding: 0; background: var(--insp-blue); box-shadow: none; color: #fff; font-weight: 600; }
+.para-card__placeholder { font-size: 13px; color: var(--insp-faint); background: none; padding: 0; }
+.para-card--off .layout-card__chevron { color: var(--insp-faint); }
+/* «Стили списков» Keynote (замер): окно 246 по центру под кнопкой, шапка 28, ряд 23 с линией между рядами,
+   галочка в 14,5 от края, образец маркера с 31, имя с 45, «Обновить» 67×16 в 25 от правого края, «>» в 9. */
+.list-style-anchor { position: relative; display: inline-flex; }
+.list-style-face { display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; width: 110px; padding: 0 6px 0 8px; border: none; text-align: left; }
+.list-style-face__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list-styles { width: 246px; top: 33px; padding: 0 0 2px; }
+/* Фон окна у Keynote плотнее и темнее обычного всплывающего (замер #E2E2E2 поверх белого). */
+@media (prefers-color-scheme: light) { .list-styles { --popover-bg: rgba(226, 226, 226, 0.97); } }
+.list-styles::before { left: var(--arrow-x, 50%); }
+.list-styles__head { position: relative; height: 28px; display: flex; align-items: center; justify-content: center; border-bottom: 0.5px solid rgba(127, 127, 127, 0.3); }
+.list-styles__head .popover__title { padding: 0; font-weight: 600; }
+.list-styles__marker img { width: 12px; height: 12px; vertical-align: -1px; }
+.list-styles__add { position: absolute; right: 6px; top: 4px; width: 20px; height: 20px; padding: 0; border: none; background: transparent; color: var(--popover-muted); font-size: 18px; line-height: 18px; }
+.list-styles__row { position: relative; display: flex; align-items: center; height: 23px; border-bottom: 0.5px solid rgba(127, 127, 127, 0.3); }
+.list-styles__row:last-child { border-bottom: none; }
+.list-styles__check { position: absolute; left: 8px; width: 13px; text-align: center; font-size: 13px; }
+.list-styles__check--dim { color: var(--popover-muted); }
+.list-styles__marker { position: absolute; left: 31px; width: 14px; font-size: 12px; color: var(--popover-muted); white-space: nowrap; }
+.list-styles__name { flex: 1; height: 100%; margin-left: 45px; padding: 0; border: none; background: transparent; color: var(--popover-text); font: inherit; font-size: 13px; text-align: left; }
+.list-styles__rename { flex: 1; margin-left: 45px; margin-right: 26px; height: 18px; font: inherit; font-size: 13px; }
+.list-styles__update { position: absolute; right: 25px; width: 67px; height: 16px; padding: 0; border: none; border-radius: 4px; background: var(--insp-blue); color: #fff; font: inherit; font-size: 12px; font-weight: 500; }
+.list-styles__more { position: absolute; right: 4px; width: 14px; height: 18px; padding: 0; border: none; background: transparent; color: var(--popover-text); display: inline-flex; align-items: center; justify-content: center; }
+/* «Стили абзацев» и «Стили символов» Keynote (замер): окно 248 под карточкой / 198 под кнопкой, шапка 28 с «+»,
+   строки своей высоты по кеглю стиля с линией между ними, галочка в 8 от края, имя с 26, «>» в 4 от правого края. */
+.named-styles { padding: 0 0 2px; }
+@media (prefers-color-scheme: light) { .named-styles { --popover-bg: rgba(226, 226, 226, 0.97); } }
+.named-styles::before { left: var(--arrow-x, 50%); }
+.para-styles { width: 248px; top: 52px; }
+.char-styles { width: 245px; top: 26px; }
+/* Замер Keynote: в окне «Стили символов» строки 26 пт, имена крупнее строк меню. */
+.char-styles .named-styles__row { min-height: 26px; }
+.char-styles .named-styles__name { font-size: 15px; }
+.named-styles__head { position: relative; height: 28px; display: flex; align-items: center; justify-content: center; border-bottom: 0.5px solid rgba(127, 127, 127, 0.3); }
+.named-styles__head .popover__title { padding: 0; font-weight: 600; }
+.named-styles__add { position: absolute; right: 6px; top: 4px; width: 20px; height: 20px; padding: 0; border: none; background: transparent; color: var(--popover-muted); font-size: 18px; line-height: 18px; }
+.named-styles__add:disabled { opacity: 0.45; }
+.named-styles__rows { max-height: calc(var(--page-vh, 100vh) - 180px); overflow-y: auto; }
+.named-styles__row { position: relative; display: flex; align-items: center; min-height: 22px; border-bottom: 0.5px solid rgba(127, 127, 127, 0.3); }
+.named-styles__row:last-child { border-bottom: none; }
+.named-styles__check { position: absolute; left: 8px; width: 13px; text-align: center; font-size: 13px; }
+.named-styles__check--dim { color: var(--popover-muted); }
+.named-styles__name { flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; margin: 0 22px 0 26px; padding: 2px 0; border: none; background: transparent; color: var(--popover-text); font: inherit; font-size: 13px; text-align: left; }
+.named-styles__label { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; line-height: 1.12; }
+/* Замер Keynote (kn90-plus): белое поле 18 в высоту посередине строки, рамка фокуса 3,5 снаружи — всего 24,5; высота строки не меняется; имя шрифтом самого стиля; до стрелки 28. */
+.named-styles__rename { flex: 1; min-width: 0; align-self: center; box-sizing: border-box; height: 18px; margin: 0 28px 0 20px; padding: 0 3px; font: inherit; font-size: 13px; line-height: 1.12; }
+.named-styles__rename:focus { outline: 3.5px solid rgba(52, 120, 246, 0.55); outline-offset: 0; }
+.named-styles__more { position: absolute; right: 4px; width: 14px; height: 18px; padding: 0; border: none; background: transparent; color: var(--popover-text); display: inline-flex; align-items: center; justify-content: center; }
+/* Лист «Удалить стиль…» (замер Keynote): 344 × 143, поля 19, список замены 306 × 22, кнопки «Отменить» и «OK». */
+/* Лист «Удалить стиль…» по замеру Keynote: 344 точки, список 306×22 с синей капсулой ⌃⌄, серая «OK» — белая кнопка с серым текстом.
+   Двойной класс: password.css грузится позже и иначе перебивает ширину и поля. */
+/* Замер Keynote: окно под листом темнеет на 20 %, угол листа тянется на ~17 пт. */
+/* Положение по замеру Keynote (kn85): лист посередине окна, всё окно с панелью под ним темнеет. */
+.pw-overlay.list-style-delete-overlay { background: rgba(0, 0, 0, 0.2); }
+.pw-sheet.list-style-delete { width: 344px; padding: 21px 19px 19px; outline: none; border-radius: 18px; }
+.pw-sheet .list-style-delete__title { margin: 0; }
+.list-style-delete__choice {
+  display: block; width: 306px; height: 22px; margin-top: 15px; padding: 0 24px 0 7px;
+  font: inherit; font-size: 13px; color: var(--pw-text);
+  appearance: none; -webkit-appearance: none; border: none; border-radius: 6px; outline: none;
+  background: var(--pw-btn-bg) no-repeat right 3px center / 16px 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23307cf6'/%3E%3Cpath d='M5 6.3 8 3.6l3 2.7M5 9.7l3 2.7 3-2.7' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  box-shadow: 0 0 0 0.5px var(--pw-btn-edge), 0 0.5px 1.5px rgba(0, 0, 0, 0.12);
+}
+.list-style-delete__choice:focus-visible { box-shadow: 0 0 0 3.5px var(--pw-ring); }
+.pw-sheet .list-style-delete__buttons { margin-top: 15px; }
+.list-style-delete .pw-btn--default:disabled { opacity: 1; color: rgba(0, 0, 0, 0.25); background: var(--pw-btn-bg); box-shadow: 0 0 0 0.5px var(--pw-btn-edge), 0 0.5px 1.5px rgba(0, 0, 0, 0.12); }
+@media (prefers-color-scheme: dark) {
+  .list-style-delete .pw-btn--default:disabled { color: rgba(255, 255, 255, 0.25); }
+}
+.gear-anchor { position: relative; flex: none; display: inline-flex; }
+.gear-button { width: 62px; height: 22px; gap: 2px; border: none; border-radius: 5px; padding: 0; background: var(--insp-control); box-shadow: var(--insp-control-shadow); color: var(--insp-text); display: inline-flex; align-items: center; justify-content: center; }
+/* Стрелка у шестерёнки мельче общей, как у Keynote: 8 на 5 точек. */
+.gear-button svg + svg { width: 8px; height: 5px; }
+/* «Дополнительные параметры текста»: 329 точек в ширину, как окно Keynote. */
+.text-options { width: 329px; box-sizing: border-box; padding: 8px 9px 14px; display: flex; flex-direction: column; gap: 9px; top: 34px; }
+/* Шаг строк как у Keynote: поле 22 пт и 9 пт между строками. */
+.text-options > .insp-row, .text-options > .insp-line, .text-options > .checkbox { margin-top: 0; }
+.text-options__title { font-weight: 600; font-size: 13px; text-align: center; margin-bottom: 4px; }
+.text-options__gap { height: 1px; }
+.text-options .insp-row__label { white-space: nowrap; }
+.text-options .num-field input:not(:disabled) { background: var(--popover-field); box-shadow: none; }
+.text-options .stepper { background: var(--popover-stepper); box-shadow: none; }
+.text-options .popup:not(.popup--off) { background: var(--popover-popup); box-shadow: none; }
+.text-options .popup:not(.popup--plain):not(.popup--off) .popup__arrows { background: var(--popover-arrows); }
+.text-options .checkbox input:not(:checked):not([type="checkbox"]:indeterminate) { background: var(--popover-check); box-shadow: none; }
+/* «Базовая линия», «Прописные», «Лигатуры»: списки в одну колонку, 217 пт от 94 пт. */
+.text-options__pick { display: grid; grid-template-columns: 94px 217px; align-items: center; min-height: 22px; }
+.text-options > .checkbox { margin-top: 9px; }
+/* «С тенью» у Keynote на 24 пт ниже «Контурного», без лишнего отступа. */
+.text-options > .checkbox ~ .checkbox { margin-top: 0; }
+.text-options > .checkbox + .insp-line, .text-options > .checkbox + .insp-grid { margin-top: 6px; }
+.text-options__outline > .popup { flex: none; width: 68px !important; }
+.text-options > .text-options__highlight { margin-top: 25px; }
+.text-options__outline, .text-options__angle { padding-left: 4px; }
+.text-options__angle .shadow-row__angle { display: inline-flex; align-items: center; gap: 8px; padding-left: 52px; }
+.insp-grid--three { grid-template-columns: repeat(3, 1fr); column-gap: 8px; }
+.insp-grid--three .captioned__caption { padding-right: 0; }
+
+/* «Пункты и списки»: «Отступ:» и два поля с подписями, как в Keynote */
+.insp-line--indent { display: flex; align-items: flex-start; justify-content: flex-end; gap: 8px; }
+.insp-line--indent > .insp-row__label { flex: none; margin: 0 auto 0 27.5px; align-self: flex-start; padding-top: 4px; }
+/* «Пункты и списки» по замеру Keynote 14.5 (l1-dot): поля отступа и размера 62 pt + стрелки, «Выровнять» 52 pt;
+   символ пункта начинается под первым полем; ряды «Вид пунктов» и «Размер» ниже, чем общий шаг панели. */
+.insp-section--list > .insp-section__head { margin-bottom: 11px; }
+.insp-section--list .insp-line--bullet-char { margin-top: 7px; }
+.insp-section--list .insp-line--bullet-char .combo-field { margin-right: 11px; }
+/* Символ пункта в поле — крупнее текста полей, как у Keynote (точка 6×7 px против 5×5 при 12 px). */
+.insp-section--list .insp-line--bullet-char .combo-field input { font-size: 15px; }
+.insp-section--list .insp-line--bullet-size { margin-top: 16.5px; }
+.insp-section--list .insp-line--bullet-size > :first-child { margin-right: -5px; }
+.list-style-face__chevron { display: flex; color: var(--insp-text); }
+.insp-bullet-shift { display: inline-flex; align-items: center; gap: 4px; color: var(--insp-faint); }
+
+/* Расстановка: пропорции, ручка поворота, «Зеркально» */
+.insp-lock-aspect { margin: 9px 0 -6px 70px; }
+/* «Исходный размер» у картинки: во всю ширину колонки полей, на 10 ниже флажка и на 16 выше черты блока, как в Keynote (замер k74). */
+.insp-original-size { margin: 15px 0 2px 70px; }
+.insp-original-size > .push-btn { width: 100%; }
+/* «Перенос текста в ячейке» под вертикальным выравниванием, как в Keynote. */
+.insp-cell-wrap { margin-top: 20px; }
+/* «Расстановка» по замерам Keynote: слои и выравнивание в одном разделе, позиция ближе к размеру. */
+.insp-buttons--align { margin-top: 17px; }
+/* Ритм раздела «Макет» вкладки «Текст» — по замеру Keynote. */
+.insp-section--columns { padding-top: 13px; }
+.insp-section--inset { padding: 12px 0 12px; }
+.insp-section--autofit { padding: 17px 0 17px; }
+.insp-section--indents { padding-top: 13px; }
+/* Ритм вкладки «Стиль» — по замеру Keynote. */
+.insp-section--styles { padding-bottom: 7.5px; }
+.insp-section--look { padding: 14.5px 0 17px; }
+.insp-section--look > .insp-section__head { margin-bottom: 9.5px; }
+.insp-section--look > .insp-section__head > .insp-section__title,
+.insp-section--look > .insp-section__head > .insp-disclosure { transform: translateY(-1.5px); }
+.insp-section--fill { padding-bottom: 11.5px; }
+.insp-section--fill .insp-line + .insp-line { margin-top: 10.5px; }
+.insp-section--reflection { padding: 17px 0 16px; }
+.insp-section--opacity { padding: 13.5px 0 22px; }
+.insp-section--opacity .insp-section__head { margin-bottom: 0.5px; }
+.insp-section--opacity .insp-line { align-items: center; }
+.insp-section--opacity .slider, .insp-section--reflection .slider { margin-right: 8px; }
+.insp-section--labels { padding: 17.5px 0 19.5px; }
+.insp-section--labels .insp-line + .checkbox { margin-top: 10px; }
+/* Ритм вкладки «Расстановка» — по замеру Keynote. */
+.insp-section--layers { padding: 15px 0 18px; }
+.insp-section--size { padding: 14.5px 0 13.5px; }
+.insp-section--position { padding-bottom: 13px; }
+.insp-section--rotate { padding-bottom: 14px; }
+.insp-section--rotate .insp-rotate { margin-top: 12.5px; }
+.insp-section--locks { padding-bottom: 17px; }
+.insp-section--locks .insp-buttons--second { margin-top: 15.5px; }
+.insp-section:has(> .insp-lock-aspect) + .insp-section > .insp-grid { margin-top: -3px; }
+.insp-buttons--locks { margin-top: 1.5px; }
+.insp-rotate { display: grid; grid-template-columns: 61px 79.5px 79.5px; column-gap: 9px; align-items: start; margin: 5.5px 0 -2px; }
+.insp-rotate > :first-child { justify-self: end; margin: 0.5px 2px 0 0; }
+.insp-rotate > :last-child { justify-self: end; }
+.insp-rotate > :nth-child(2) { justify-self: end; }
+.insp-rotate > :last-child .captioned__caption { padding-right: 0; }
+/* По снимку Keynote: 20 пт, без серого обвода, мягкая тень снизу; точка 6 пт у самого края. */
+.rotation-knob { width: 20px; height: 20px; border-radius: 50%; background: var(--insp-field); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 0.5px 1.5px rgba(0, 0, 0, 0.28); touch-action: none; cursor: grab; flex: none; }
+/* Недоступная ручка у Keynote: круг сероватый, точка чёрная (замер k75, таблица). */
+.rotation-knob--off { pointer-events: none; cursor: default; background: var(--insp-control-off); }
+.rotation-knob__dial { display: block; width: 100%; height: 100%; position: relative; }
+.rotation-knob__dot { position: absolute; top: 50%; right: 0.5px; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--insp-text); }
+.insp-flip { display: flex; gap: 7px; }
+.flip-btn { display: inline-flex; align-items: center; justify-content: center; width: 36.5px; height: 22px; border: none; border-radius: 5px; background: var(--insp-control); box-shadow: var(--insp-control-shadow); color: var(--insp-text); }
+.flip-btn:active:not(:disabled) { filter: brightness(0.92); }
+.flip-btn--on { background: var(--insp-blue); color: #fff; }
+.flip-btn:disabled { color: var(--insp-flip-off); }
+
+/* Сетка стилей темы (вкладка «Стиль») */
+/* Сетка стилей по замерам Keynote: плитки 60×48 в три столбца, стрелки страниц по краям панели, точки под подписью. */
+.style-grid-block { position: relative; display: flex; flex-direction: column; align-items: center; margin-top: 4px; }
+.style-grid { display: grid; grid-template-columns: repeat(3, 60px); gap: 20px 13px; }
+.style-grid__cell { display: flex; align-items: center; justify-content: center; width: 60px; height: 48px; padding: 0; border: none; border-radius: 5px; background: transparent; overflow: visible; }
+.style-grid__cell:active { filter: brightness(0.92); }
+.style-grid__page { position: absolute; top: 52px; width: 14px; height: 14px; padding: 0; border: none; background: transparent; color: var(--insp-muted); display: flex; align-items: center; justify-content: center; }
+.style-grid__page--back { left: -12.5px; }
+.style-grid__page--next { right: -12px; }
+.style-grid__dots { display: flex; gap: 8px; height: 5px; margin-top: 4.5px; }
+.style-grid__dot { width: 5px; height: 5px; border-radius: 50%; background: var(--insp-faint); }
+.style-grid__dot--on { background: var(--insp-muted); }
+.style-grid__thumb { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; box-sizing: border-box; border-radius: 5px; font-size: 14px; font-weight: 700; }
+/* Отражение в плитке фигуры. */
+.style-grid__thumb--reflected { height: 76%; margin-bottom: 8px; -webkit-box-reflect: below 0 linear-gradient(transparent 55%, rgba(0, 0, 0, 0.35)); }
+/* Отражение плитки картинки/фильма вплотную к нижнему краю (замер Keynote 14: зазор 0, плавное затухание ~10 пт). */
+.style-grid__reflect-clip { position: absolute; left: 0; right: 0; height: 10px; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.62) 22%, rgba(0, 0, 0, 0.22) 45%, rgba(0, 0, 0, 0.06) 68%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.62) 22%, rgba(0, 0, 0, 0.22) 45%, rgba(0, 0, 0, 0.06) 68%, rgba(0, 0, 0, 0) 100%); }
+.style-grid__reflect-img { display: block; width: 100%; transform: scaleY(-1); }
+/* Выгнутая тень под белой рамкой «Современной рамки» (замер Keynote 14: у углов ~3 пт, посередине ~1,5 пт). */
+.style-grid__curved-shadow { position: absolute; height: 6px; padding: 0 3px; box-sizing: border-box; overflow: hidden; pointer-events: none; }
+.style-grid__curved-shadow svg { display: block; width: 100%; height: 100%; overflow: visible; filter: blur(0.7px); }
+/* Слой картинки внутри рамки плитки: осветляется отдельно от обводки. */
+.style-grid__picture { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.style-grid__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* «Стили изображений»: в миниатюре — условная картинка (небо и холм), стиль даёт рамку, тень, отражение. */
+.style-grid__thumb--image { background: linear-gradient(160deg, transparent 58%, #6f9a5a 59%) , linear-gradient(#9cc3e6, #d7e6f2) !important; }
+/* Вторая страница «Стилей изображений», замер Keynote: серые плитки 58×50 с тем же шагом, что у стилей; в первой — «+». */
+.style-grid__blank { flex: none; width: 58px; height: 50px; border-radius: 6px; background: rgba(0, 0, 0, 0.1); }
+.style-grid__thumb--new { display: flex; align-items: center; justify-content: center; color: rgba(0, 0, 0, 0.55); }
+@media (prefers-color-scheme: dark) { .style-grid__blank { background: rgba(255, 255, 255, 0.1); } .style-grid__thumb--new { color: rgba(255, 255, 255, 0.6); } }
+.style-grid__caption { margin-top: 15px; text-align: center; font-size: 12px; font-weight: 600; line-height: 14px; color: var(--insp-text, inherit); }
+.style-grid__text { line-height: 1; }
+/* Список с картинками («Концы», вид обводки): рисунок в кнопке и в пунктах, как у Keynote. */
+.picture-select { align-items: center; padding: 0 22px 0 6px; border: none; font: inherit; font-size: 12px; cursor: default; }
+.picture-select__value { display: flex; align-items: center; justify-content: center; flex: 1; min-width: 0; color: var(--insp-text); }
+.picture-select__text { font-size: 12px; }
+/* Пункты-слова (направления «Со свистом»): значок и слово от левого края, как в меню Keynote. */
+.picture-select:has(.picture-select__text) .picture-select__value { justify-content: flex-start; }
+.picture-menu__item:has(.picture-select__text) { justify-content: flex-start; }
+.picture-menu__item .picture-select__text { font-size: 13px; }
+/* Фон списка у Keynote почти белый: замер кадра — 250–253 по каналам. */
+.picture-menu { position: fixed; z-index: 1000; padding: 5px 0; border-radius: 10px; outline: none; background: var(--picker-bg, #fafafa); color: var(--insp-text); font-size: 13px;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.14), 0 8px 24px rgba(0, 0, 0, 0.18); }
+@media (prefers-color-scheme: dark) { .picture-menu { --picker-bg: #2f2d2c; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.16) inset, 0 8px 24px rgba(0, 0, 0, 0.4); } }
+.picture-menu__item { position: relative; display: flex; align-items: center; justify-content: center; height: 24px; margin: 0 5px; padding: 0 10px 0 22px; border-radius: 5px; cursor: default; }
+/* Подсветка пункта у меню Keynote мягче акцента: замер кадра s66 — #638ef8. */
+.picture-menu__item--hot { background: var(--picker-hot, #638ef8); color: #fff; }
+@media (prefers-color-scheme: dark) { .picture-menu { --picker-hot: var(--insp-blue); } }
+/* Образец вида линии в кнопке — уменьшенный рисунок из списка. */
+.picture-select__value .line-picture--dash { width: 40px; height: 7.3px; }
+.picture-menu__check { position: absolute; left: 7px; top: 6.5px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.line-picture { display: block; flex: none; }
+/* «Стили линии»: отрезок поперёк плитки, как у Keynote. */
+/* Линия плитки — 85 % ширины, как у Keynote (замер k28: 49,5 пт при плитке 58 пт). */
+.style-grid__line { position: relative; width: 85%; border-top-style: solid; }
+/* Кисти и круглые точки в плитке: своим рисунком по оси линии. */
+.style-grid__brush { position: absolute; left: 0; top: 0; display: block; transform: translateY(-50%); }
+.style-grid__brush--dots { left: 50%; transform: translate(-50%, -50%); }
+/* Наконечники своего стиля линии: по краям линии, правый — зеркально. */
+.style-grid__head { position: absolute; top: -4.35px; }
+.style-grid__head--start { left: -2.7px; }
+.style-grid__head--end { right: -2.7px; transform: scaleX(-1); }
+
+/* Фон слайда как в Keynote: «Текущая заливка», градиент с ручкой угла */
+.segmented--wide + .insp-row, .segmented--wide + .insp-line { margin-top: 14px; }
+.fill-current { min-height: 28px; }
+.fill-preview { width: 66px; height: 24px; flex: none; border-radius: 5px; background: #fff; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.2); }
+.fill-preview--none { background: linear-gradient(to top right, transparent calc(50% - 0.75px), #f0463c calc(50% - 0.75px), #f0463c calc(50% + 0.75px), transparent calc(50% + 0.75px)), #fff; }
+.fill-current + .insp-line { margin-top: 10px; }
+.gradient-line { display: flex; align-items: center; gap: 4px; width: 100%; }
+.gradient-line__colors { display: flex; flex-direction: column; gap: 7px; }
+.gradient-line__swap { display: flex; align-items: center; justify-content: center; width: 16px; height: 48px; margin-left: 3.5px; padding: 0; border: none; background: transparent; color: var(--insp-muted); }
+.gradient-line__angle { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.gradient-line__direction { display: flex; flex-direction: column; gap: 9px; width: 50px; margin-left: 13.5px; flex: none; }
+.gradient-line__presets { display: flex; height: 20px; border-radius: 5px; background: var(--insp-control); box-shadow: var(--insp-control-shadow); overflow: hidden; }
+.gradient-line__presets button { flex: 1; display: flex; align-items: center; justify-content: center; border: none; border-radius: 0; background: transparent; color: var(--insp-text); padding: 0; }
+.gradient-line__presets button:active { background: rgba(0, 0, 0, 0.1); }
+.gradient-line__presets button + button { border-left: 1px solid var(--insp-divider); }
+.angle-knob { position: relative; width: 20px; height: 20px; flex: none; border-radius: 50%; background: var(--insp-control); box-shadow: var(--insp-control-shadow); touch-action: none; }
+.angle-knob__dot { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--insp-text); }
+.push-btn--fill { width: 100%; }
+
+.insp-line--center { align-items: center; gap: 10px; }
+.insp-hint { margin: 2px 0 0 26px; font-size: 12px; white-space: nowrap; color: var(--insp-muted); }
+.presentation-delays { margin-top: 12px; align-items: flex-start; }
+.presentation-delays .insp-row__label { padding-top: 3px; }
+.segmented--plain { height: 22px; background: color-mix(in srgb, var(--insp-text) 7%, transparent); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08); }
+.segmented--plain .segmented__item { height: 22px; font-size: 14px; }
+.segmented--plain .segmented__item--on { background: var(--insp-control); color: var(--insp-text); border-radius: 5px; box-shadow: var(--insp-control-shadow); }
+.segmented--plain .segmented__item::before { display: none; }
+.fill-preview { height: 22px; }
+
+/* Переходы: «Начать переход» и «Задержка» в одну строку */
+.trans-start { display: flex; gap: 14px; align-items: flex-end; }
+.trans-start__col { display: flex; flex-direction: column; gap: 7px; }
+.trans-start__col--grow { flex: 1; min-width: 0; }
+.trans-start__label { font-weight: 600; font-size: 12px; }
+/* «Начать переход» — по замеру Keynote: раздел выше и ниже просторнее обычного. */
+.insp-section.trans-start-section { padding: 16.5px 0 21.5px; }
+/* Кнопки с выпадающим меню («Выровнять», «Распределить») — со стрелкой справа, как в Keynote. */
+.push-btn--menu { display: flex; align-items: center; justify-content: space-between; padding: 0 6px 0 8px; gap: 4px; }
+.push-btn--menu::after { content: ""; width: 5px; height: 5px; margin-top: -3px; border-right: 1.3px solid currentColor; border-bottom: 1.3px solid currentColor; transform: rotate(45deg); flex: none; }
+
+/* ---------- Режим «Редактировать макеты слайдов» (как в Keynote) */
+.workspace__canvas { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.workspace__canvas > .canvas, .canvas-frame > .canvas { min-height: 0; }
+/* «Показать линейки»: линейки сверху и слева лежат поверх холста, холст прокручивается под ними (как в Keynote).
+   Поля холста под линейками: без прокрутки слайд начинается у их края, «По размеру окна» — по месту без линеек. */
+.canvas-frame { flex: 1; min-height: 0; min-width: 0; display: flex; }
+.canvas-frame--rulers { display: grid; grid-template-columns: 16px minmax(0, 1fr); grid-template-rows: 16px minmax(0, 1fr); }
+.canvas-frame--rulers > .canvas { grid-area: 1 / 1 / 3 / 3; min-height: 0; padding: 16px 0 0 16px; }
+.ruler, .ruler-ink { display: block; width: 100%; height: 100%; z-index: 1; }
+/* Под линейкой холст размыт, как у материала macOS: тень у края слайда при «По размеру окна» ложится ровной полосой (k96, k97). */
+.ruler, .ruler-corner { -webkit-backdrop-filter: blur(var(--ruler-blur)); backdrop-filter: blur(var(--ruler-blur)); }
+.ruler-ink { pointer-events: none; mix-blend-mode: var(--ruler-ink-blend); }
+.ruler--top, .ruler-ink--top { grid-area: 1 / 2; }
+.ruler--left, .ruler-ink--left { grid-area: 2 / 1; }
+.ruler-corner { grid-area: 1 / 1; z-index: 1; background: var(--ruler-top-bg); box-shadow: inset -1px -1px 0 var(--ruler-top-border); }
+.layout-bar { flex: none; height: 34px; display: flex; align-items: center; justify-content: center; position: relative; background: #2f6fdb; color: #fff; font-size: 13px; }
+.layout-bar__text b { font-weight: 700; }
+.layout-bar__done { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); height: 22px; padding: 0 14px; border: none; border-radius: 5px; background: rgba(255, 255, 255, 0.22); color: #fff; font-size: 13px; font-weight: 600; }
+.layout-bar__done:hover { background: rgba(255, 255, 255, 0.3); }
+.navigator--layouts .navigator__item { flex-direction: column; align-items: center; height: auto; padding: 6px 4px 4px; gap: 4px; }
+.navigator--layouts .navigator__thumb { width: calc(var(--nav-w, 140px) - 36px); height: calc((var(--nav-w, 140px) - 36px) / var(--nav-aspect, 1.7778)); }
+.navigator__name { max-width: calc(var(--nav-w, 140px) - 24px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; line-height: 13px; color: var(--nav-number); }
+.navigator--layouts .navigator__item--selected .navigator__name { color: var(--insp-text, inherit); }
+.layout-edit-button { width: 100%; height: 22px; margin-top: 10px; border: none; border-radius: 5px; background: var(--insp-card); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 0.5px 1px rgba(0, 0, 0, 0.12); color: var(--insp-text); font-size: 13px; }
+.layout-dialog__backdrop { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-start; justify-content: center; padding-top: 90px; background: rgba(0, 0, 0, 0.12); }
+.layout-dialog { width: 340px; padding: 18px 18px 14px; border-radius: 12px; background: var(--insp-bg); color: var(--insp-text); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 0 0 0 0.5px rgba(0, 0, 0, 0.2); font-size: 13px; }
+.layout-dialog__title { margin: 0 0 12px; font-weight: 700; }
+.layout-dialog__field { display: flex; flex-direction: column; gap: 6px; }
+.layout-dialog__field select, .layout-dialog__field input { height: 24px; font-size: 13px; }
+.layout-dialog__buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.layout-dialog__buttons button { min-width: 80px; height: 24px; border: none; border-radius: 5px; background: var(--insp-card); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.15); color: var(--insp-text); font-size: 13px; }
+.layout-dialog__buttons .layout-dialog__primary { background: var(--accent); color: #fff; }
+/* «Заменить шрифты…»: таблица «Шрифт → Заменить на», как в Keynote. */
+.layout-dialog.replace-fonts { width: 560px; }
+.replace-fonts__table { max-height: 320px; overflow: auto; border-radius: 6px; background: var(--insp-card); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.15); }
+.replace-fonts__head, .replace-fonts__row { display: grid; grid-template-columns: 1fr 1.25fr; align-items: center; gap: 10px; padding: 4px 10px; }
+.replace-fonts__head { position: sticky; top: 0; background: var(--insp-card); border-bottom: 0.5px solid rgba(0, 0, 0, 0.12); font-size: 11px; font-weight: 600; opacity: 0.75; }
+.replace-fonts__row:nth-child(odd) { background: rgba(0, 0, 0, 0.03); }
+.replace-fonts__from { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.replace-fonts__missing { color: #e0a100; }
+.replace-fonts__to { display: grid; grid-template-columns: 1fr 0.8fr; gap: 6px; }
+.replace-fonts__to select { min-width: 0; height: 22px; font-size: 12px; }
+/* «Сочетания клавиш»: поиск и список по меню, сочетание — справа. */
+.layout-dialog.shortcuts { width: 460px; }
+.shortcuts__search { width: 100%; height: 24px; margin-bottom: 10px; font-size: 13px; }
+.shortcuts__list { max-height: 420px; overflow: auto; border-radius: 6px; background: var(--insp-card); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.15); }
+.shortcuts__menu { position: sticky; top: 0; margin: 0; padding: 5px 10px; background: var(--insp-card); border-bottom: 0.5px solid rgba(0, 0, 0, 0.12); font-size: 11px; font-weight: 600; opacity: 0.75; }
+.shortcuts__row { display: flex; justify-content: space-between; gap: 12px; padding: 3px 10px; }
+.shortcuts__row:nth-child(even) { background: rgba(0, 0, 0, 0.03); }
+.shortcuts__row kbd { font-family: inherit; opacity: 0.75; white-space: nowrap; }
+.replace-fonts__empty { margin: 0; padding: 12px 10px; opacity: 0.7; }
+/* Удаление макета, как в Keynote: заголовок по центру, ряд миниатюр на тёмной полосе, выбранная — в жёлтой рамке. */
+.layout-dialog--delete { width: 520px; padding: 0; overflow: hidden; }
+.layout-dialog__head { padding: 20px 24px 14px; text-align: center; }
+.layout-dialog--delete .layout-dialog__title { margin: 0 0 6px; font-size: 17px; font-weight: 400; }
+.layout-dialog__subtitle { margin: 0; }
+.layout-dialog__choices { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px 42px; padding: 22px 24px; background: rgba(0, 0, 0, 0.82); }
+.layout-dialog__choice { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 112px; padding: 0; border: none; background: none; color: #fff; font-size: 12px; }
+.layout-dialog__thumb { width: 112px; aspect-ratio: 16 / 9; border: 3px solid transparent; background: #fff; }
+.layout-dialog__choice--selected .layout-dialog__thumb { border-color: #f7d64a; }
+.layout-dialog--delete .layout-dialog__buttons { margin: 0; padding: 14px 18px; }
+/* ---------- Действие: вкладка и путь перемещения на холсте */
+.action-add { width: 100%; }
+.insp-note { margin: 6px 0 0; color: var(--insp-text-secondary, rgba(0, 0, 0, 0.5)); font-size: 11px; }
+.action-path__ghost { fill: rgba(128, 128, 128, 0.5); stroke: rgba(0, 0, 0, 0.35); stroke-width: 0.5; cursor: move; pointer-events: auto; }
+.action-path__line { fill: none; stroke: #e0322b; stroke-width: 1.5; pointer-events: none; }
+.action-path__hit { fill: none; stroke: transparent; stroke-width: 10; pointer-events: stroke; cursor: copy; }
+.action-path__point { fill: #fff; stroke: #e0322b; stroke-width: 1; pointer-events: none; }
+.action-path__point--drag { pointer-events: auto; cursor: move; }
+
+/* «Буквица»: флажок и кнопка с образцом справа, как в Keynote */
+.drop-cap { min-height: 31px; }
+.insp-section:has(> .drop-cap) { padding: 9.5px 0 8.5px; }
+.drop-cap__preset { width: 64px; height: 31px; padding: 0 6px 0 8px; border: none; border-radius: 6px; background: var(--insp-control); box-shadow: var(--insp-control-shadow); color: var(--insp-text); display: inline-flex; align-items: center; justify-content: space-between; }
+.drop-cap__menu { width: 150px; padding: 6px; right: 0; top: 38px; display: flex; flex-direction: column; gap: 2px; }
+.drop-cap__choice { display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 8px; border: none; border-radius: 5px; background: transparent; color: var(--popover-text); font-size: 13px; text-align: left; }
+.drop-cap__choice:hover, .drop-cap__choice[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.num-field input.num-field__hint::placeholder { font-style: italic; color: var(--insp-faint); }
+
+/* Кнопка выбора картинки на заполнителе-картинке. */
+.media-button { cursor: pointer; }
+.media-button > circle:first-of-type { fill: rgba(0, 0, 0, 0.55); stroke: rgba(255, 255, 255, 0.85); stroke-width: 1; }
+.media-button:hover > circle:first-of-type { fill: rgba(0, 0, 0, 0.72); }
+.media-button path { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.media-button .media-button__sun { fill: #fff; }
+
+/* «Просмотреть»: слой с анимацией поверх слайда (правила как у слоёв показа). */
+.build-preview { position: absolute; inset: 0; pointer-events: none; overflow: hidden; background: #fff; }
+.build-preview:empty { display: none; }
+.build-preview .show-layer { position: absolute; inset: 0; }
+.build-preview .show-layer > svg { display: block; width: 100%; height: 100%; }
+.build-preview .show-build, .build-preview .show-unit { transform-box: fill-box; transform-origin: center; }
+.build-preview .show-build[data-hidden] { visibility: hidden; }
+/* Пока играет «Просмотреть», рамки и ручки выделения не мешают смотреть. */
+.stage--previewing > :not(.build-preview, .stage__slide) { visibility: hidden; }
+.stage--previewing > .stage__above-edit { visibility: hidden; }
+.stage--previewing .build-preview { z-index: 5; }
+/* «Свой размер слайда»: два поля в ряд, единица справа. */
+.custom-size-dialog { width: 300px; }
+.custom-size-dialog .layout-dialog__title { margin: 0 0 12px; font-size: 13px; font-weight: 600; }
+.custom-size-dialog__fields { display: flex; gap: 12px; }
+.custom-size-dialog__fields .layout-dialog__field { position: relative; flex: 1; }
+.custom-size-dialog__fields input { width: 100%; box-sizing: border-box; padding-right: 26px; }
+.custom-size-dialog__unit { position: absolute; right: 7px; bottom: 5px; color: var(--insp-text-secondary, #888); font-size: 11px; pointer-events: none; }
+/* «Выберите тему»: сетка миниатюр, выбранная — в синей рамке. */
+.theme-chooser { width: 640px; }
+.theme-chooser__title { margin: 0 0 14px; text-align: center; font-size: 13px; font-weight: 600; }
+.theme-chooser__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 14px; max-height: 60vh; overflow: auto; padding: 4px; }
+.theme-chooser__item { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; border: none; background: none; color: var(--insp-text); font-size: 11px; }
+.theme-chooser__thumb { display: block; width: 100%; border-radius: 3px; overflow: hidden; background: var(--insp-card); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.15); }
+.theme-chooser__svg, .theme-chooser__svg svg { display: block; width: 100%; height: 100%; }
+.theme-chooser__item--selected .theme-chooser__thumb { box-shadow: 0 0 0 3px var(--accent); }
+.theme-chooser__item--selected .theme-chooser__name { font-weight: 600; }
+/* Окно «Выбрать тему» новой презентации, как у Keynote: боковая панель под кнопками окна,
+   крупный заголовок и размер слайда сверху, разделы тем, кнопки внизу справа. */
+/* Окно «Выбрать тему»: содержимое белое, под боковой панелью системный материал боковой панели
+   (ставит окно по ширине панели, macOS подкрашивает его обоями) — как у Keynote. */
+:root:has(.new-theme), :root:has(.new-theme) body { background: transparent; }
+.new-theme { --new-theme-bg: #fff; }
+@media (prefers-color-scheme: dark) { .new-theme { --new-theme-bg: #2b2a29; } }
+.new-theme { display: flex; flex-direction: column; height: 100%; color: var(--insp-text); font: 13px -apple-system, BlinkMacSystemFont, sans-serif; }
+.new-theme__body { flex: 1; min-height: 0; display: flex; }
+/* Размеры по замеру Keynote 14.5 (окно 1661 × 1138 pt): панель 220, пункт 34 + 2 (шаг 36), подписи 15, заголовок 34, раздел 17, плитка 254 с шагом 276, подпись плитки 12. */
+.new-theme__sidebar { flex: 0 0 220px; display: flex; flex-direction: column; gap: 2px; min-height: 0; padding: 44px 8px 12px; background: transparent; border-right: 0.5px solid var(--insp-line); }
+/* Справа от панели: содержимое и кнопки на белом. */
+.new-theme__main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--new-theme-bg); }
+.new-theme__nav { display: flex; align-items: center; gap: 8px; height: 34px; font-size: 15px; padding: 0 8px; border: none; border-radius: 6px; background: none; color: var(--insp-text); font: inherit; text-align: left; }
+.new-theme__nav svg { width: 17px; height: 17px; flex: none; fill: none; stroke: var(--accent); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.new-theme__nav--current { background: color-mix(in srgb, var(--insp-text) 10%, transparent); }
+.new-theme__content { flex: 1; min-height: 0; overflow: auto; padding: 0 40px 20px; }
+.new-theme__header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 30px 0 14px; background: var(--new-theme-bg); }
+.new-theme__header h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.01em; }
+/* Размер слайда — синяя подпись со значком «вверх-вниз», как всплывающее меню Keynote. */
+.new-theme__size { position: relative; display: inline-flex; align-items: center; gap: 3px; color: var(--accent); font-size: 13px; padding: 2px 4px; }
+.new-theme__size select { position: absolute; inset: 0; width: 100%; opacity: 0; font: inherit; cursor: default; }
+.new-theme__size::after { content: ""; width: 7px; height: 10px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='10' viewBox='0 0 7 10'%3E%3Cpath d='M1 3.6 3.5 1.2 6 3.6M1 6.4 3.5 8.8 6 6.4' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center; }
+.new-theme__section { padding: 4px 0 18px; border-bottom: 0.5px solid var(--insp-line); margin-bottom: 14px; }
+.new-theme__section:last-of-type { border-bottom: none; }
+.new-theme__section h2 { margin: 0 0 12px; font-size: 17px; font-weight: 700; }
+.new-theme__empty { color: color-mix(in srgb, var(--insp-text) 55%, transparent); }
+/* Плитка 254 пт, шаг 276 (промежуток 22), как у Keynote. */
+.new-theme .theme-chooser__grid { grid-template-columns: repeat(auto-fill, 254px); gap: 18px 22px; max-height: none; overflow: visible; padding: 3px; }
+.new-theme .theme-chooser__item { font-size: 12px; gap: 7px; }
+.new-theme .theme-chooser__thumb { border-radius: 4px; }
+/* Плитки тем неподвижны, как у Keynote: динамический фон стоит на первом кадре. */
+.theme-chooser__thumb .mk-motion { animation-play-state: paused; }
+/* Подпись выбранной темы — синяя плашка, как у Keynote. */
+/* Подпись: строка текста не шире 134 пт, длинная — в две строки (самая длинная строка у Keynote 132 пт). */
+.new-theme .theme-chooser__name { max-width: 146px; padding: 1px 6px; border-radius: 4px; line-height: 15px; text-align: center; }
+.new-theme .theme-chooser__item--selected .theme-chooser__name { background: var(--accent); color: #fff; font-weight: 400; }
+.new-theme__bar { margin: 0; padding: 12px 20px; border-top: 0.5px solid var(--insp-line); }
+.new-theme__nav-list { display: flex; flex-direction: column; gap: 2px; min-height: 0; overflow: auto; }
+/* Язык новой презентации — внизу боковой панели, как у Keynote: подпись и значок вверх-вниз. */
+.new-theme__language { position: relative; margin-top: auto; display: inline-flex; align-items: center; gap: 3px; padding: 6px 8px 0; font-size: 11px; color: color-mix(in srgb, var(--insp-text) 75%, transparent); }
+.new-theme__language select { position: absolute; inset: 0; width: 100%; opacity: 0; font: inherit; cursor: default; }
+.new-theme__language::after { content: ""; flex: none; width: 6px; height: 9px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='10' viewBox='0 0 7 10'%3E%3Cpath d='M1 3.6 3.5 1.2 6 3.6M1 6.4 3.5 8.8 6 6.4' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain; }
+/* Ряд раздела во «Всех темах»: пять плиток в ширину, дальше — прокрутка вбок стрелками у края. */
+.new-theme__row { position: relative; }
+.new-theme__row-scroll { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: 3px; }
+.new-theme__row-scroll::-webkit-scrollbar { display: none; }
+.new-theme .new-theme__row .theme-chooser__grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 254px; }
+.new-theme .new-theme__row .theme-chooser__item { scroll-snap-align: start; }
+.new-theme .new-theme__single .theme-chooser__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+/* Лист «Изменить тему…» как у Keynote 14.5 (замер kth 05.12): 780×588 по центру окна,
+   боковая панель 170, верхняя полоса 39 с серым «Выбрать тему», плитки 163 через 20 с отступом 41,
+   нижняя полоса 47 только под основной частью: флажок слева, кнопки справа. */
+.layout-dialog__backdrop:has(> .theme-sheet) { align-items: center; padding-top: 0; }
+.theme-sheet { width: 780px; height: 588px; max-height: calc(100vh - 24px); border-radius: 12px; overflow: hidden; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 0 0 0 0.5px rgba(0, 0, 0, 0.2); }
+.theme-sheet .new-theme { --new-theme-bg: #fff; height: 100%; background: var(--new-theme-bg); }
+@media (prefers-color-scheme: dark) { .theme-sheet .new-theme { --new-theme-bg: #2b2a29; } }
+/* Замер kth 05.12 (лист 780×588): панель с 43 пт, строки по 36 пт, у текущей — полужирный; «Недавние» в 67 пт под шапкой. */
+.theme-sheet .new-theme__sidebar { flex-basis: 170px; padding: 43px 10px 10px; background: #e4e3e2; border-right: none; }
+@media (prefers-color-scheme: dark) { .theme-sheet .new-theme__sidebar { background: #3a3938; } }
+.theme-sheet .new-theme__nav-list { gap: 0; }
+.theme-sheet .new-theme__nav { height: 36px; flex: none; font-size: 13px; line-height: 16px; padding: 0 6px; color: color-mix(in srgb, var(--insp-text) 82%, transparent); }
+/* Значки листа крупнее, как у K (≈17 пт рисунка против наших 15): центр значка на месте. */
+.theme-sheet .new-theme__nav svg { width: 19.5px; height: 19.5px; margin: 0 -0.25px 0 -1.25px; }
+.theme-sheet .new-theme__nav--current { font-weight: 600; color: var(--insp-text); background: color-mix(in srgb, var(--insp-text) 12.5%, transparent); }
+.new-theme__header--sheet { position: relative; flex: none; height: 39px; padding: 0 19px; justify-content: center; background: #f7f6f6; border-bottom: 1px solid #dedddd; }
+@media (prefers-color-scheme: dark) { .new-theme__header--sheet { background: #323130; border-bottom-color: #464544; } }
+.new-theme__header--sheet h1 { margin: 0; font-size: 12.2px; font-weight: 400; color: color-mix(in srgb, var(--insp-text) 80%, transparent); }
+.new-theme__header--sheet .new-theme__size { position: absolute; right: 22px; top: 9.5px; font-size: 12.2px; color: color-mix(in srgb, var(--insp-text) 82%, transparent); }
+/* Цвета текста шапки — замер kth: заглавие (75,74,74), размер (68,67,67). */
+@media (prefers-color-scheme: light) {
+  .new-theme__header--sheet h1 { color: rgb(75, 74, 74); }
+  .new-theme__header--sheet .new-theme__size { color: rgb(68, 67, 67); }
+}
+.theme-sheet .new-theme__content { padding: 53px 41px 16px; }
+.theme-sheet .new-theme__section { padding-bottom: 28px; margin-bottom: 13px; }
+/* Как у Keynote 14.5 (замер kth): линия (230) — только под «Недавними»; категории идут без неё,
+   на 16,5 пт плотнее, вплотную, и у каждой фон сверху вниз от белого до 245. */
+.theme-sheet .new-theme__section--recent { border-bottom-color: rgb(230, 230, 230); }
+.theme-sheet .new-theme__section:not(.new-theme__section--recent) { border-bottom: none; margin: 0 -41px; padding: 13px 41px 15.5px; background: linear-gradient(var(--new-theme-bg), color-mix(in srgb, var(--new-theme-bg) 96%, #000)); }
+.theme-sheet .new-theme__section--recent + .new-theme__section { margin-top: -9px; }
+@media (prefers-color-scheme: dark) { .theme-sheet .new-theme__section--recent { border-bottom-color: var(--insp-line); } }
+.theme-sheet .new-theme__section h2 { font-size: 18px; margin-bottom: 13px; }
+.theme-sheet .theme-chooser__grid, .theme-sheet .new-theme__row .theme-chooser__grid { grid-auto-columns: 163px; grid-template-columns: repeat(auto-fill, 163px); gap: 14px 20px; margin-left: -3px; }
+.theme-sheet .new-theme__row .theme-chooser__grid { grid-template-columns: none; }
+.theme-sheet .new-theme__row { margin-right: -41px; }
+.theme-sheet .new-theme__single .theme-chooser__grid { grid-template-columns: repeat(3, 163px); }
+/* Плитка — без рамки, с мягкой тенью; выбранная — синее кольцо в 4 пт снаружи. */
+.theme-sheet .theme-chooser__thumb { box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.12); }
+.theme-sheet .theme-chooser__item--selected .theme-chooser__thumb { box-shadow: 0 0 0 1px var(--new-theme-bg), 0 0 0 4px var(--accent); }
+.theme-sheet .theme-chooser__name { padding: 1px 5px; }
+.theme-sheet .new-theme__bar { flex: none; height: 47px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 19px 0 20px; border-top: 1px solid #d9e4e5; }
+.theme-sheet .new-theme__bar button { height: 22px; min-width: 77px; padding: 0 11.5px; }
+.theme-sheet__keep { margin-right: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+
+/* Режимы картинки на холсте: правка маски и Мгновенная альфа, как в Keynote. */
+.image-mode { position: absolute; inset: 0; z-index: 2; }
+.image-mode__svg { position: absolute; inset: 0; overflow: visible; touch-action: none; }
+.image-mode__outside { opacity: 0.45; pointer-events: none; }
+.image-mode__image { fill: transparent; stroke: rgba(0, 0, 0, 0.35); stroke-width: var(--hairline); cursor: move; }
+/* Контур маски — пунктир, как у Keynote. */
+/* Контур маски у Keynote — мелкие серые точки в пиксель экрана, шаг около 4,3 точки (замер k41). */
+.image-mode__mask { fill: none; stroke: rgba(0, 0, 0, 0.45); stroke-width: var(--hairline); stroke-dasharray: 1.5 2.8; pointer-events: none; }
+/* Ручки маски и картинки у Keynote тёмные со светлой каймой (замер k41). */
+.image-mode .handle--image-mode { fill: #262626; stroke: rgba(255, 255, 255, 0.55); filter: none; }
+.image-mode__alpha { fill: transparent; cursor: crosshair; }
+/* Плашка под маской — как у Keynote: тёмная, всегда одинаковая в светлой и тёмной теме. */
+.image-mode__bar {
+  position: absolute; transform: translateX(-50%); display: flex; align-items: center; gap: 10px;
+  padding: 6px 8px; border-radius: 10px; white-space: nowrap; font-size: 13px;
+  background: rgba(30, 30, 30, 0.94); color: #fff; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.5), 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+.image-mode__parts { display: flex; padding: 1px; border-radius: 7px; background: rgba(255, 255, 255, 0.08); }
+.image-mode__part { display: flex; align-items: center; justify-content: center; width: 30px; height: 26px; padding: 0; border: none; border-radius: 6px; background: transparent; color: #fff; }
+.image-mode__part[aria-checked="true"] { background: rgba(255, 255, 255, 0.3); }
+/* Масштаб в маске — как у Keynote: тонкая тёмная дорожка и узкая серая ручка-планка. */
+.image-mode__scale { -webkit-appearance: none; appearance: none; width: 150px; height: 22px; margin: 0; background: transparent; }
+.image-mode__scale::-webkit-slider-runnable-track { height: 3px; border-radius: 1.5px; background: rgba(255, 255, 255, 0.22); }
+.image-mode__scale::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 9px; height: 21px; margin-top: -9px; border-radius: 4px; background: #a9a9a9; }
+.image-mode__scale:focus-visible { outline: none; }
+.image-mode__scale:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--accent); }
+.image-mode__hint { color: #fff; line-height: 15.5px; }
+.image-mode__button { font: inherit; padding: 2px 10px; border-radius: 6px; border: none; background: rgba(255, 255, 255, 0.72); color: #1d1d1f; }
+.image-mode__removed { opacity: 0.25; pointer-events: none; }
+/* Полоса Мгновенной альфы — замер Keynote 14.5 (k57, точки экрана): 556 в ширину, скругление 14, фон #2a2a2a,
+   подсказка белая с переносами Keynote; «Авто» и «Сбросить» тёмно-серые с белым, «Готово» светлая с тёмным, обе по 82. */
+.image-mode__bar--alpha { width: 556px; box-sizing: border-box; gap: 11px; padding: 16px 11px 16px 20px; border-radius: 14px; background: #2a2a2a; }
+.image-mode__hint-line { display: block; }
+.image-mode__bar--alpha .image-mode__hint { flex: 1; }
+.image-mode__bar--alpha .image-mode__button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: 82px; height: 20px; padding: 0; border-radius: 5px; background: #676767; color: #fff; }
+.image-mode__bar--alpha .image-mode__button--done { background: #b6b6b6; color: #1d1d1f; }
+.image-mode__wand { flex: none; }
+
+/* Перо: рисование точками и правка точек фигуры, как в Keynote. */
+.pen { position: absolute; inset: 0; z-index: 2; }
+.pen__svg { position: absolute; inset: 0; overflow: visible; touch-action: none; }
+.pen[data-mode="draw"] .pen__svg { cursor: crosshair; }
+.pen__path { fill: none; stroke: var(--accent); stroke-width: 1; pointer-events: none; }
+.pen__rubber { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 3; pointer-events: none; }
+/* Вершины пера как у Keynote (замер по кадрам, около 7 px с обводкой): пустые с розовой обводкой, выбранная — оранжевая с тёмным кольцом. */
+.pen__node { fill: #fff; stroke: #f39585; stroke-width: 1; pointer-events: none; }
+.pen__node--selected { fill: #f65832; stroke: #9c3c2b; }
+.pen__arm { stroke: var(--accent); stroke-width: 1; pointer-events: none; }
+.pen__handle { fill: #fff; stroke: var(--accent); stroke-width: 1; pointer-events: none; }
+.pen__hit { fill: transparent; cursor: pointer; }
+/* Подсказка пера — тёмная плашка внизу холста, как у Keynote, в обеих темах одинаковая. */
+.pen-hint {
+  position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); z-index: 3;
+  display: flex; align-items: flex-start; gap: 12px; width: 406px; box-sizing: border-box; padding: 14px 18px 14px 14px;
+  border-radius: 10px; background: rgba(30, 30, 30, 0.94); color: #fff; font-size: 13px; line-height: 1.3;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.5), 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+.pen-hint__close { flex: none; display: flex; padding: 0; border: none; background: transparent; color: #1e1e1e; }
+.pen-hint__close circle { fill: #9a9a9a; }
+.pen-hint__close path { stroke: #1e1e1e; stroke-width: 1.6; stroke-linecap: round; }
+.pen-hint__text p { margin: 0; }
+.pen-hint__text p + p { margin-top: 10px; }
+
+/* Ползунок и степпер в выбранной ячейке таблицы, как в Keynote. */
+.cell-controls { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.cell-error-sign { position: absolute; padding: 0; border: 0; background: transparent; pointer-events: auto; cursor: default; }
+/* Подсказка ошибки — как у Keynote: светлая плашка, значок, серый текст в строку, стрелка к ячейке. */
+.cell-error-tip {
+  position: absolute; transform: translateX(-50%); display: flex; align-items: center; gap: 10px;
+  height: 32px; padding: 0 16px 0 12px; border-radius: 10px; white-space: nowrap;
+  background: var(--bg); color: var(--muted); font-size: 13px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.22); pointer-events: none;
+}
+.cell-error-tip::before {
+  content: ""; position: absolute; left: calc(50% + var(--arrow-shift, 0px)); top: -6px; width: 11px; height: 11px;
+  transform: translateX(-50%) rotate(45deg); border-radius: 2px 0 0 0; background: var(--bg);
+  box-shadow: -0.5px -0.5px 0 rgba(0, 0, 0, 0.22);
+}
+.cell-error-tip--up { transform: translate(-50%, -100%); }
+.cell-error-tip--up::before { top: auto; bottom: -6px; border-radius: 0 0 2px 0; box-shadow: 0.5px 0.5px 0 rgba(0, 0, 0, 0.22); }
+.cell-error-tip__icon { flex: none; width: 15px; height: 14px; }
+.cell-stepper {
+  position: absolute; transform: translate(-100%, -50%); display: flex; flex-direction: column;
+  pointer-events: auto; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.3);
+}
+.cell-stepper__button {
+  width: 14px; height: 10px; padding: 0; border: 0; font-size: 6px; line-height: 10px;
+  background: #fff; color: #333;
+}
+.cell-stepper__button:active { background: #ddd; }
+.cell-stepper__button:disabled { color: #bbb; }
+.cell-slider {
+  position: absolute; height: 22px; padding: 0 10px; display: flex; align-items: center; pointer-events: auto;
+  border-radius: 11px; background: var(--panel-raised); box-shadow: var(--shadow);
+}
+.cell-slider__track { position: relative; flex: 1; height: 4px; border-radius: 2px; background: rgba(0, 0, 0, 0.18); touch-action: none; cursor: pointer; }
+.cell-slider__fill { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--accent); pointer-events: none; }
+.cell-slider__knob {
+  position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%);
+  background: #fff; box-shadow: 0 0.5px 2px rgba(0, 0, 0, 0.45); pointer-events: none;
+}
+/* Кружки «‖» и «=» у выбранной таблицы: протяжкой добавляют столбцы и строки (замер Keynote). */
+.table-grow { pointer-events: auto; }
+.table-grow__bar { stroke: #3478f6; stroke-width: 1.25; }
+
+/* ---------- Окно «Диаграмма» на панели инструментов */
+/* Замер Keynote (s20): окно 254×582, верх на 5 пт ниже общего; вкладки 246×20 сверху 15;
+   плитки 82×53 в две колонки (слева 27 и 141), шаг рядов 75 с 60-го пт; точки страниц внизу. */
+.popover.chart-picker { top: 35px; width: 254px; height: 582px; padding: 15px 4px 0; box-sizing: border-box; }
+.chart-picker__tabs { display: flex; height: 20px; border-radius: 6px; background: color-mix(in srgb, var(--popover-text) 7%, transparent); }
+.chart-picker__tab { flex: 78 1 0; border: none; background: transparent; padding: 0 4px; border-radius: 6px; font-size: 13px; color: inherit; white-space: nowrap; overflow: hidden; }
+.chart-picker__tab:nth-child(2) { flex-grow: 76; }
+.chart-picker__tab:nth-child(3) { flex-grow: 97; }
+.chart-picker__tab--on { background: rgba(0, 0, 0, 0.35); color: #fff; }
+.chart-picker__tab:disabled { opacity: 1; }
+.chart-picker__grid { display: grid; grid-template-columns: repeat(2, 82px); grid-auto-rows: 53px; column-gap: 32px; row-gap: 22px; margin: 25px 0 0 23px; }
+.chart-picker__item { width: 82px; height: 53px; border: none; background: transparent; padding: 0; border-radius: 4px; }
+.chart-picker__item:hover:not(:disabled) { background: rgba(0, 0, 0, 0.06); }
+.chart-picker__item[aria-disabled="true"] { cursor: default; }
+/* Стрелки страниц цветов — по замеру Keynote: 8 × 15 пт, в 6,5 пт от края окна, середина на 306,5 пт ниже верха окна. */
+.chart-picker__page { position: absolute; top: 299px; width: 8px; height: 15px; padding: 0; border: none; background: transparent; color: rgba(0, 0, 0, 0.54); display: flex; }
+.chart-picker__page--back { left: 6.5px; }
+.chart-picker__page--next { right: 6.5px; }
+/* Точки страниц — по замеру Keynote: 5 пт с шагом 15, текущая темнее. */
+.chart-picker__dots { position: absolute; left: 0; right: 0; bottom: 8.5px; display: flex; justify-content: center; gap: 10px; }
+.chart-picker__dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(0, 0, 0, 0.1); }
+.chart-picker__dot--on { background: rgba(0, 0, 0, 0.4); }
+@media (prefers-color-scheme: dark) {
+  .chart-picker__item:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); }
+  .chart-picker__tab--on { background: rgba(255, 255, 255, 0.3); }
+  /* Замер Keynote в тёмной теме: стрелки белые, точки 0,27 и текущая 0,7 белого; оси плиток тёмные, сетка радара чуть темнее фона. */
+  .chart-picker__dot { background: rgba(255, 255, 255, 0.27); }
+  .chart-picker__dot--on { background: rgba(255, 255, 255, 0.7); }
+  .chart-picker__page { color: #fff; }
+  .chart-thumb__axis { stroke: rgba(0, 0, 0, 0.31); }
+  .chart-thumb__web { fill: rgba(0, 0, 0, 0.035); }
+}
+
+/* Кольцо фокуса у кнопок, переключателей, списков и флажков инспектора — только с клавиатуры (editor/keyboardFocus.ts). */
+html:not([data-keyboard]) .inspector :is(button, select, [role="radio"], [role="button"], input[type="checkbox"], input[type="radio"]):focus { outline: none; }
+
+/* ---------- Найденное панелью «Найти и заменить»: серые плашки, текущее — жёлтое (как у Keynote).
+   Умножение цвета оставляет буквы слайда видными сквозь плашку. */
+.find-highlights { position: absolute; inset: 0; pointer-events: none; }
+.find-highlights__ghost { visibility: hidden; }
+.find-highlights__frame { position: absolute; transform-origin: center; }
+.find-highlight { position: absolute; background: #e4e4e4; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.2); mix-blend-mode: multiply; }
+.find-highlight--current { background: #fbf3a8; }
+
+/* Заметки докладчика под слайдом («Показать заметки докладчика»). */
+.notes-pane { position: relative; flex: none; display: flex; border-top: 1px solid var(--notes-border); background: var(--notes-bg); color: var(--notes-text); --notes-bg: #fefefe; --notes-border: #d0d0cf; --notes-text: #000; }
+@media (prefers-color-scheme: dark) { .notes-pane { --notes-bg: #121212; --notes-border: #373534; --notes-text: #fff; border-top-width: 2px; } }
+.notes-pane__resize { position: absolute; left: 0; right: 0; top: -4px; height: 8px; cursor: row-resize; z-index: 1; }
+/* Отступы и кегль — по снимку Keynote: Helvetica Neue 22 пт, верх строки букв в 42 пт от края. */
+.notes-pane__text {
+  flex: 1; overflow-y: auto; outline: none; padding: 37px 24px 12px; color: inherit; caret-color: transparent;
+  font: 22px "Helvetica Neue", -apple-system, sans-serif; line-height: normal; white-space: pre-wrap; overflow-wrap: break-word; cursor: text;
+}
+.notes-pane__caret { position: absolute; width: 2px; background: #3478f6; pointer-events: none; animation: notes-caret-blink 1.06s steps(1) 1s infinite; }
+@keyframes notes-caret-blink { 50% { opacity: 0; } }
+.notes-pane__text::highlight(notes-found) { background-color: rgba(255, 214, 0, 0.45); }
+.notes-pane__text::highlight(notes-current) { background-color: rgb(255, 214, 0); }
+
+/* «Список объектов» слева от слайда, размеры по снимку Keynote. */
+.object-list {
+  flex: none; width: 190px; display: flex; flex-direction: column; border-right: 1px solid var(--separator, rgba(0, 0, 0, 0.12));
+  background: var(--object-list-bg, #fff); font-size: 13px; user-select: none; -webkit-user-select: none;
+}
+@media (prefers-color-scheme: dark) { .object-list { --object-list-bg: #1e1e1e; } }
+.object-list__rows { flex: 1; overflow-y: auto; padding: 10px 0; }
+.object-list__row { position: relative; display: flex; align-items: center; height: 34px; margin: 0 6px; padding-right: 12px; border-radius: 5px; cursor: default; color: var(--text, #262626); }
+/* Тонкая линия между строками — от начала имени до правого поля. */
+.object-list__row + .object-list__row::after { content: ""; position: absolute; left: 53px; right: 11px; top: 0; height: 1px; background: var(--separator, rgba(0, 0, 0, 0.1)); }
+.object-list__row--prompt .object-list__name { font-style: italic; color: var(--text-secondary, #8a8a8a); }
+.object-list__row--selected { background: var(--system-accent, #0a63e0); color: #fff; }
+.object-list__row--selected .object-list__name { color: #fff; }
+.object-list__row--selected::after, .object-list__row--selected + .object-list__row::after { display: none; }
+.object-list__row--drop::before, .object-list__drop-end { content: ""; position: absolute; left: 4px; right: 4px; top: -1px; height: 2px; border-radius: 1px; background: var(--system-accent, #0a63e0); z-index: 1; }
+.object-list__drop-end { position: relative; margin: 0 6px; }
+.object-list__disclosure { display: flex; align-items: center; justify-content: center; width: 14px; margin-right: 7px; flex: none; opacity: 0.7; }
+.object-list__disclosure--open svg { transform: rotate(90deg); }
+.object-list__icon { display: flex; flex: none; margin-right: 8px; color: var(--text-secondary, #7a7a7a); }
+.object-list__row--selected .object-list__icon, .object-list__row--selected .object-list__lock { color: #fff; }
+.object-list__name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.object-list__rename { flex: 1; min-width: 0; font: inherit; padding: 0 3px; border: none; outline: 2px solid var(--system-accent, #0a63e0); border-radius: 3px; }
+.object-list__lock { display: flex; flex: none; margin-left: 6px; color: var(--text-secondary, #8a8a8a); }
+.object-list__filter { position: relative; flex: none; display: flex; align-items: center; padding: 6px 8px 7px; border-top: 1px solid var(--separator, rgba(0, 0, 0, 0.1)); }
+.object-list__filter-glass { position: absolute; left: 14px; color: var(--text-secondary, #7a7a7a); pointer-events: none; }
+.object-list__filter input { flex: 1; min-width: 0; box-sizing: border-box; height: 20px; font: inherit; font-size: 12px; padding: 0 6px 0 22px; border-radius: 6px; border: 1px solid var(--separator, rgba(0, 0, 0, 0.12)); background: var(--object-list-field, #fff); color: inherit; outline: none; }
+.object-list__filter input:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--system-accent, #0a63e0) 40%, transparent); }
+@media (prefers-color-scheme: dark) { .object-list__filter input { --object-list-field: #2a2a2a; } }
+
+/* Правка ячейки — синяя рамка, как в Keynote. */
+.cell-edit-frame { position: absolute; box-shadow: 0 0 0 1.5px #3b7be8; pointer-events: none; }
+.cell-edit-frame--formula { display: flex; align-items: center; justify-content: center; }
+.cell-edit-frame--formula::after { content: "..."; color: #1d1d1f; font-weight: 600; line-height: 1; letter-spacing: 0.14em; margin-right: -0.14em; }
+/* Редактор формулы (замер Keynote): плашка на верхнем крае ячейки, ссылки — таблетками. */
+.formula-pick { position: absolute; pointer-events: auto; cursor: cell; }
+/* Ячейки ссылки — её цветом (замер Keynote): заливка ~22 %, у ссылки при курсоре ~40 %. */
+.formula-ref-cells {
+  position: absolute; pointer-events: none;
+  background: color-mix(in srgb, var(--ref, #6a8ee6) 22%, transparent); box-shadow: 0 0 0 1px var(--ref, #6a8ee6);
+}
+.formula-ref-cells--on { background: color-mix(in srgb, var(--ref, #6a8ee6) 40%, transparent); }
+.formula-ref-cells__handle {
+  position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
+  background: color-mix(in srgb, var(--ref, #6a8ee6) 25%, #fff); box-shadow: 0 0 0 1px var(--ref, #6a8ee6);
+}
+.formula-bar {
+  position: absolute; display: flex; height: 24px; border-radius: 6px; overflow: visible; pointer-events: auto;
+  background: #fff; color: #1d1d1f; font-size: 13px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), 0 0 0 0.5px rgba(0, 0, 0, 0.25);
+}
+.formula-bar__zone {
+  flex: none; width: 46px; display: flex; align-items: center; justify-content: center; gap: 3px;
+  border-radius: 6px 0 0 6px; background: rgb(239, 240, 239); color: #8e8e8e; font-size: 11px; user-select: none;
+}
+.formula-bar__zone i { font-family: "Times New Roman", serif; font-size: 15px; }
+/* «x» подстрочный, как в значке Keynote. */
+.formula-bar__zone sub { font-size: 10px; vertical-align: -2px; line-height: 0; }
+/* Поле растёт вправо под формулу, как у Keynote. */
+.formula-bar__field {
+  flex: 1 0 auto; min-width: 0; display: flex; align-items: center; gap: 1px; padding: 0 6px; outline: none;
+  white-space: pre; cursor: text; font-size: 11.5px;
+}
+.formula-pill {
+  display: inline-flex; align-items: center; height: 18px; padding: 0 7px 0 10px; margin: 0 1px; border-radius: 9px;
+  background: var(--ref-light, rgb(207, 219, 243)); color: #1d1d1f; font-weight: 500; user-select: none;
+  /* Тонкая обводка цветом ссылки, как у Keynote (кадр 30.11). */
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ref, #6a8ee6) 55%, transparent);
+}
+/* Треугольник ▾ рисуется рамкой: символ в окне приложения выходит точкой. */
+.formula-pill::after, .formula-fn__name::after {
+  content: ""; width: 0; height: 0; margin-left: 4px;
+  border-left: 3.5px solid transparent; border-right: 3.5px solid transparent; border-top: 5px solid var(--ref, #6a8ee6);
+}
+/* Функция как у Keynote: белая плашка «ИМЯ ▾» в серой обводке, аргументы — в бледных скобках-дугах. */
+.formula-fn { display: inline-flex; align-items: center; margin: 0 1px; }
+.formula-fn__name {
+  position: relative; display: inline-flex; align-items: center; height: 18px; padding: 0 6px 0 7px; margin-right: 4px;
+  border-radius: 9px; background: #fff; color: #1d1d1f; font-weight: 500; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.28); user-select: none;
+}
+.formula-fn__name::after { margin-left: 2px; border-top-color: #1d1d1f; }
+/* «(» — дуга сразу за плашкой имени. */
+.formula-fn__name::before {
+  content: ""; position: absolute; left: calc(100% + 1px); top: 0; width: 4px; height: 18px; box-sizing: border-box;
+  border: 1px solid transparent; border-left-color: rgba(0, 0, 0, 0.2); border-radius: 50%;
+}
+/* «)» — правый край функции. */
+.formula-fn__end {
+  display: inline-block; width: 5px; height: 18px; box-sizing: border-box; user-select: none;
+  border: 1px solid transparent; border-right-color: rgba(0, 0, 0, 0.2); border-radius: 50%;
+}
+/* Таблетка у курсора — сплошная, текст белый, как у Keynote. */
+.formula-pill--on { background: var(--ref, #6a8ee6); color: #fff; }
+/* У сплошной таблетки (у курсора) треугольника нет, как у Keynote (кадр 01.12). */
+.formula-pill--on::after { display: none; }
+/* С открытым меню таблетка сплошная, но с белым ▾, как у Keynote (кадр 01.12). */
+.formula-pill--menu { background: var(--ref, #6a8ee6); color: #fff; }
+.formula-pill--menu::after { display: block; border-top-color: #fff; }
+/* Меню ▾ таблетки, как всплывающее окно Keynote (кадр 01.12): серое, 255×142 со стрелкой вверх, шрифт 12,25 («Сохранить строку» — 0,42 ширины)
+ *  над серединой, флажки через 26 точек, черта и пояснение по центру. */
+.formula-pin-menu {
+  position: absolute; z-index: 3; margin-top: 9px; padding: 15px 18px 16px; box-sizing: border-box;
+  border-radius: 12px; background: rgb(218, 217, 216); color: #2b2b2b; font: 12.25px/15px -apple-system, BlinkMacSystemFont, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), 0 0 0 0.5px rgba(0, 0, 0, 0.15); text-align: left; cursor: default;
+}
+.formula-pin-menu::before {
+  content: ""; position: absolute; left: var(--arrow, 50%); top: -6px; width: 12px; height: 12px; margin-left: -6px;
+  border-radius: 2px; background: rgb(218, 217, 216); transform: rotate(45deg);
+}
+.formula-pin-menu__ends { display: flex; }
+.formula-pin-menu__group { flex: 1; min-width: 0; }
+.formula-pin-menu__group:first-child:not(:only-child) { flex: 0 0 184px; }
+.formula-pin-menu__title { height: 20px; line-height: 20px; margin-bottom: 6px; color: #4a4a4a; }
+.formula-pin-menu label { position: relative; display: flex; align-items: center; gap: 8px; height: 20px; white-space: nowrap; }
+.formula-pin-menu label + label { margin-top: 6px; }
+.formula-pin-menu input {
+  appearance: none; flex: none; width: 14px; height: 14px; margin: 0; border-radius: 3.5px; background: rgb(192, 191, 190);
+}
+.formula-pin-menu input:checked { background: #0a84ff; }
+.formula-pin-menu input:checked::after {
+  content: ""; display: block; width: 4px; height: 8px; margin: 1px 0 0 4.5px;
+  border: solid #fff; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg);
+}
+.formula-pin-menu hr { margin: 15px 0 19px; border: 0; border-top: 1px solid rgb(183, 182, 181); }
+/* Пояснение шире флажков: строка «…строк и столбцов» целиком, как у Keynote. */
+.formula-pin-menu p { max-width: 239px; margin: 0 auto; text-align: center; color: #3c3c3c; }
+.formula-bar__buttons {
+  position: absolute; left: 100%; top: 0; height: 24px; display: flex; align-items: center; gap: 4px; padding: 0 6px;
+  border-radius: 0 6px 6px 0; background: rgb(239, 240, 239); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), 0.5px 0 0 0.5px rgba(0, 0, 0, 0.25);
+}
+.formula-bar__cancel, .formula-bar__accept {
+  width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center;
+}
+.formula-bar__cancel { background: #eb4f3e; }
+.formula-bar__accept { background: #5ac35a; }
+.formula-bar__cancel svg, .formula-bar__accept svg { width: 10px; height: 10px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Тёмная тема: плашка формулы у Keynote остаётся светлой, таблетки — те же цвета. */
+
+/* «Пункты‑картинки», замер Keynote: кнопка 68×32 с картинкой и стрелкой; окно ~200 шириной,
+   сетка в рамке 188 шириной — 4 в ряд, картинки 30×30 с шагом 44; внизу «Пользовательская картинка…»
+   на всю ширину. Выбранная картинка в окне ничем не выделена. */
+.bullet-picture-anchor { position: relative; display: inline-flex; margin-left: auto; }
+.bullet-picture-well { display: flex; align-items: center; justify-content: space-between; width: 68px; height: 32px; padding: 0 6px 0 8px; border: none; border-radius: 5px; background: var(--insp-control); box-shadow: var(--insp-control-shadow); color: var(--insp-text); }
+.bullet-picture-well__image { display: flex; width: 22px; height: 22px; padding: 4px; box-sizing: border-box; }
+.bullet-picture-well__image img { width: 100%; height: 100%; object-fit: contain; }
+.bullet-pictures { width: 200px; padding: 0 6px 8px; box-sizing: border-box; }
+.bullet-pictures .popover__title { display: block; padding: 6px 0 7px; font-size: 13px; color: var(--popover-text); }
+/* Стрелка над кнопкой, когда окно сдвинуто от края окна программы; над кнопкой — стрелка снизу. */
+.bullet-pictures::before { left: var(--arrow-x, 50%); }
+.bullet-pictures--above::before { top: auto; bottom: -7px; clip-path: polygon(100% 0, 100% 100%, 0 100%); box-shadow: 0.5px 0.5px 0 0 rgba(0, 0, 0, 0.12); }
+.bullet-pictures__grid { display: grid; grid-template-columns: repeat(4, 30px); gap: 14px; max-height: 187px; box-sizing: border-box; overflow-y: auto; padding: 9px 12px; border: 1px solid color-mix(in srgb, var(--popover-text) 14%, transparent); background: color-mix(in srgb, var(--popover-text) 5%, transparent); }
+.bullet-pictures__item { width: 30px; height: 30px; padding: 0; border: none; background: transparent; }
+.bullet-pictures__item img { width: 100%; height: 100%; object-fit: contain; }
+.bullet-pictures__custom { display: block; width: 100%; height: 18px; margin-top: 14px; border: none; border-radius: 5px; background: color-mix(in srgb, var(--popover-text) 9%, transparent); color: var(--popover-text); font-size: 13px; line-height: 18px; padding: 0; white-space: nowrap; }
+
+/* Засечка посередине ползунка «Вогнутая — Выпуклая», как у Keynote: ровная тень. */
+.shadow-row__curve .slider { background: linear-gradient(#b4b4b4, #b4b4b4) center / 1px 10px no-repeat; }
+/* Окно версий («Вернуть к версии › Просмотреть все версии…»), как у Keynote: тёмный фон
+   во всё окно, слева нынешний документ, справа выбранная версия со стопкой старших
+   за ней, справа по краю шкала — новые внизу. */
+/* Окно версий на весь экран, как у Keynote: размытые обои, два окна документа
+   рядом по центру (размеры — logic/versionWindows), подписи и кнопки под ними,
+   шкала версий по правому краю экрана. */
+.versions { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #2a2d33; color: #fff; }
+.versions__backdrop { position: absolute; inset: -60px; background: #2a2d33 center / cover no-repeat; filter: blur(36px) saturate(1.15) brightness(0.92); }
+.versions__panes { position: relative; display: flex; gap: var(--versions-gap); }
+.versions__pane { display: flex; flex-direction: column; align-items: stretch; }
+.versions__stack { position: relative; display: flex; }
+.versions__window { position: relative; flex: 1; overflow: hidden; border-radius: 10px; background: #ececec; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.35), 0 16px 40px rgba(0, 0, 0, 0.35); display: flex; }
+.versions__frame { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #ececec; }
+.versions__title { position: absolute; top: 0; left: 0; right: 0; height: calc(30px * var(--window-scale)); display: flex; align-items: center; justify-content: center; font-size: calc(13px * var(--window-scale)); font-weight: 600; color: #3c3c3c; pointer-events: none; }
+.versions__lights { position: absolute; top: calc(9px * var(--window-scale)); left: calc(13px * var(--window-scale)); display: flex; gap: calc(8px * var(--window-scale)); pointer-events: none; }
+.versions__lights i { width: calc(12px * var(--window-scale)); height: calc(12px * var(--window-scale)); border-radius: 50%; background: #ff5f57; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.15); }
+.versions__lights i:nth-child(2) { background: #febc2e; }
+.versions__lights i:nth-child(3) { background: #28c840; }
+.versions__window:not(.versions__window--current) .versions__lights i { background: #d0d0d0; }
+.versions__behind { position: absolute; inset: 0; border-radius: 10px; background: #e6e6e6; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.3); transform: translateY(calc(var(--depth) * -6px)) scale(calc(1 - var(--depth) * 0.02)); transform-origin: 50% 0; opacity: calc(1 - var(--depth) * 0.2); }
+.versions__caption { flex: 1; margin: 0; text-align: center; font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, 0.95); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+.versions__button { flex: none; width: 5.75vw; height: 1.15vw; min-height: 18px; padding: 0 8px; border: none; border-radius: 5px; background: rgba(255, 255, 255, 0.28); color: #fff; font-size: 12px; font-weight: 500; white-space: nowrap; }
+/* Ширины кнопок — по Keynote: 115 и 116 точек при экране 2000. */
+.versions__pane--version .versions__button { width: 5.8vw; }
+.versions__button:active { background: rgba(255, 255, 255, 0.4); }
+.versions__footer { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 16px; }
+.versions__error { flex-basis: 100%; margin: 0; text-align: center; font-size: 12px; color: #ffb4b0; }
+/* Стрелки — по замерам Keynote (экран 1600): кнопки 18, между центрами 42, от окна 16. */
+.versions__arrows { position: absolute; bottom: 0; right: calc(-1vw - 1.125vw); display: flex; flex-direction: column; gap: calc(2.625vw - 1.125vw); }
+.versions__arrow { width: 1.125vw; height: 1.125vw; min-width: 18px; min-height: 18px; padding: 0; border: none; border-radius: 4px; background: rgba(255, 255, 255, 0.3); color: #fff; font-size: 0.85vw; line-height: 1; display: flex; align-items: center; justify-content: center; }
+.versions__arrow:disabled { opacity: 0.4; }
+.versions__arrow--down { transform: rotate(180deg); }
+.versions__empty { margin: auto; max-width: 280px; text-align: center; font-size: 13px; color: rgba(255, 255, 255, 0.85); }
+.versions__window .versions__empty { color: #555; }
+/* Шкала версий, как у Keynote: чёрточки во всю высоту, у версий подписан только день;
+   шкала отступает от края экрана, снизу — поле. */
+.versions__timeline { position: absolute; top: 0; right: 0.9vw; bottom: 6vh; display: flex; flex-direction: column-reverse; overflow: hidden; }
+.versions__ticks-rest { flex: 1; background: repeating-linear-gradient(to top, transparent 0 calc(0.71vw - 1px), rgba(255, 255, 255, 0.3) calc(0.71vw - 1px) 0.71vw) right / 0.75vw 100% no-repeat; }
+.versions__tick { flex: none; display: flex; justify-content: flex-end; align-items: center; gap: 0.5vw; height: 0.71vw; min-height: 11px; padding: 0; border: none; background: none; color: rgba(255, 255, 255, 0.55); font-size: 11px; white-space: nowrap; }
+.versions__tick::after { content: ""; flex: none; width: 0.75vw; height: 1px; background: currentColor; }
+.versions__tick-label { color: rgba(255, 255, 255, 0.6); }
+.versions__tick:has(.versions__tick-label)::after { width: 1.4vw; }
+.versions__tick--picked, .versions__tick:hover { color: #fff; }
+
+.versions__tick--picked::after { height: 2px; }
+/* Окно документа внутри окна версий: под ним нет системного материала окна. */
+.editor--preview { background: #ececec; }
+/* Часть объекта за краем слайда — бледная, как в Keynote (замер k72: 25 % поверх серого холста).
+   Копия слайда без обрезки лежит под обычной; внутри слайда её закрывает непрозрачный фон слайда. */
+.stage__offslide { position: absolute; inset: 0; opacity: 0.25; pointer-events: none; }
+.stage__offslide svg { overflow: visible; }
+.stage__offslide-layer { position: absolute; inset: 0; }
+/* Ярлычок при перетаскивании, как в Keynote (замер k74): 26 точек высотой, чёрная плашка с прозрачностью 13 %,
+   белый текст 12 точек (k75: ширина плашки совпала), поля по 9,5 точки. */
+/* Пунктирная диагональ при изменении размера углом с пропорциями (замер k78): цвет точек на экране 245,194,74. */
+.resize-diagonal { pointer-events: none; }
+.resize-diagonal stop { stop-color: color(display-p3 0.961 0.761 0.29); }
+.move-tip { position: absolute; z-index: 20; height: 26px; padding: 0 9.5px; border-radius: 5px; background: rgba(0, 0, 0, 0.87); color: #fff; font-size: 12px; line-height: 26px; white-space: pre; pointer-events: none; }
+/* Перетаскивание слайдов, как в Keynote 14.5: взятые строки уходят из ленты, на месте броска —
+   пустое место высотой со строку и синяя черта 2 pt у левого края миниатюры на уровне вложения. */
+.navigator__row--lifted { display: none; }
+.navigator__slot { position: relative; flex: none; }
+.navigator__slot-line { position: absolute; top: 5px; width: 2px; height: var(--row-thumb-h, var(--nav-thumb-h, 51px)); border-radius: 1px; background: var(--accent); }
+/* Миниатюра под мышью, как у Keynote 14.5 (замер 05.12): крупнее в 1,07 от своей середины,
+   на 10 pt выше места, за которое взяли, с тенью. */
+.navigator__ghost { position: fixed; z-index: 20; pointer-events: none; padding: 5px 0 0 26px; }
+.navigator__ghost .navigator__thumb { transform: translateY(-10px) scale(1.07); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32), 0 0 0 0.5px rgba(0, 0, 0, 0.08); }
+
+/* Ссылка на объекте, как в Keynote (замер 03.12): синий круг 21 pt с белым ободком в правом нижнем углу, стрелка внутри. */
+.link-badge { cursor: pointer; }
+.link-badge circle { fill: #3478f7; stroke: #fff; stroke-width: 1.5; filter: drop-shadow(0 0.5px 1px rgba(0, 0, 0, 0.25)); }
+.link-badge path { fill: #fff; }
+/* Окно ссылки над значком: тело 376 × 220 pt, стрелка вниз к значку. */
+.link-popover { width: 376px; box-sizing: border-box; padding: 11px 12px 7px; font-size: 13px; }
+.link-popover--above::before { top: auto; bottom: -7px; clip-path: polygon(100% 0, 100% 100%, 0 100%); box-shadow: 0.5px 0.5px 0 0 rgba(0, 0, 0, 0.12); }
+.link-popover__kind { display: grid; grid-template-columns: 79px 1fr; column-gap: 9px; align-items: center; height: 18px; }
+.link-popover__label { text-align: right; font-weight: 600; white-space: nowrap; }
+.link-popover__kind .popup { width: 100%; }
+.link-popover__choices { padding: 11px 0 0 89.5px; }
+.link-popover__choices .radio-line { min-height: 22px; gap: 0; }
+.link-popover__choices .radio-line + .radio-line { margin-top: 0; }
+.link-popover__choices .checkbox { font-size: 13px; color: var(--popover-text); gap: 6.5px; }
+.link-popover__number { margin-left: 25px; }
+.link-popover__number--off { opacity: 0.45; pointer-events: none; }
+.link-popover__buttons { display: grid; grid-template-columns: 1fr 1fr; column-gap: 9px; margin: 10px -12px 0; padding: 10px 12px 0; border-top: 1px solid color-mix(in srgb, var(--popover-text) 12%, transparent); }
+.link-popover__buttons button { height: 20px; border: none; border-radius: 5px; background: color-mix(in srgb, var(--popover-text) 9%, transparent); color: var(--popover-text); font-size: 13px; padding: 0; }
+.link-popover__buttons button:disabled { opacity: 0.45; }
+/* В окне ссылки у Keynote поля без рамки и тени: серая заливка 213 на фоне 239 (≈11 % текста), номер слайда — 3 %. */
+.link-popover .popup { height: 19.5px; background: color-mix(in srgb, var(--popover-text) 11%, transparent); box-shadow: none; color: var(--popover-text); }
+.link-popover .popup select { font-size: 13px; padding-left: 8px; }
+.link-popover .popup__arrows { top: 1.75px; }
+.link-popover .radio input { width: 14.5px; height: 14.5px; background: color-mix(in srgb, var(--popover-text) 11%, transparent); box-shadow: none; }
+.link-popover .radio input:checked { background: var(--insp-blue); }
+.link-popover .combo-field { background: color-mix(in srgb, var(--popover-text) 3%, transparent); box-shadow: none; }
+.link-popover .combo-field input { font-size: 13px; }
+.link-popover__label { color: color-mix(in srgb, var(--popover-text) 74%, transparent); }
+/* Номер слайда недоступен, пока не выбран «Слайд»: у Keynote кнопка списка серая, а не синяя. */
+.link-popover__number--off { opacity: 1; }
+.link-popover__number--off .combo-field input { color: color-mix(in srgb, var(--popover-text) 30%, transparent); }
+.link-popover__number--off .combo-field__button { background: color-mix(in srgb, var(--popover-text) 10%, transparent); color: color-mix(in srgb, var(--popover-text) 45%, transparent); }
+/* Окно ссылки на веб, e‑mail и телефон: 286 точек; поля 17,5 точки с серой заливкой, у поля в фокусе — синяя рамка 3 точки (кадры K links/out2 M-*-pop). */
+.link-popover--narrow { width: 286px; }
+.link-popover__field { display: grid; grid-template-columns: 79px 1fr; column-gap: 9px; align-items: center; margin-top: 12px; }
+.link-popover__field input { width: 100%; min-width: 0; height: 17.5px; box-sizing: border-box; border: none; border-radius: 2px; padding: 0 3px; font: inherit; font-size: 13px; color: var(--popover-text); background: color-mix(in srgb, var(--popover-text) 6%, transparent); outline: none; }
+.link-popover__field input::placeholder { color: color-mix(in srgb, var(--popover-text) 38%, transparent); }
+/* Рамка фокуса поля — бледно‑голубая, как у Keynote (замер 141,170,236 на фоне окна 239). */
+.link-popover__field input:focus { box-shadow: 0 0 0 3px rgb(141, 170, 236); }
+@media (prefers-color-scheme: dark) { .link-popover__field input:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--insp-blue) 55%, transparent); } }
+.link-popover--narrow .link-popover__buttons { margin-top: 11px; }
+.link-popover--narrow { padding-bottom: 10.5px; }
+
+/* «Вид › Световой стол» — замер Keynote 14.5: миниатюра 180 pt × масштаб, поля и промежуток 35,
+   номер по центру под миниатюрой, у текущего — в синей пилюле; внизу полоса 37 pt. */
+.light-table { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #e7e6e6; }
+.light-table__scroll { position: relative; flex: 1; min-height: 0; overflow: auto; }
+.light-table__grid { display: grid; grid-template-columns: repeat(var(--lt-cols, 1), var(--lt-thumb-w)); column-gap: var(--lt-gap, 35px); row-gap: 10.5px; padding: 35px 35px 35px var(--lt-pad-left, 35px); align-items: start; }
+.light-table__item, .light-table__slot { width: var(--lt-thumb-w); height: calc(var(--lt-thumb-h) + 36px); }
+.light-table__item { display: flex; flex-direction: column; align-items: center; }
+.light-table__thumb { width: var(--lt-thumb-w); height: var(--lt-thumb-h); flex: none; border-radius: 4px; overflow: hidden; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22), 0 0 0 0.5px rgba(0, 0, 0, 0.06); }
+/* Рамка выбора — своим слоем: у пропущенного слайда блёклая только миниатюра (замер Keynote: 25 %), рамка яркая. */
+.light-table__item { position: relative; }
+.light-table__item--selected::before { content: ""; position: absolute; left: 0; top: 0; width: var(--lt-thumb-w); height: var(--lt-thumb-h); border-radius: 4px; box-shadow: 0 0 0 2px var(--accent); pointer-events: none; z-index: 1; }
+.light-table__item--skipped .light-table__thumb { opacity: 0.25; }
+.light-table__number { margin-top: 4px; min-width: 36px; height: 20px; padding: 0 8px; box-sizing: border-box; border-radius: 10px; text-align: center; font-size: 15px; line-height: 20px; color: #7a7a7a; font-variant-numeric: tabular-nums; }
+.light-table__item--current .light-table__number { background: var(--accent); color: #fff; }
+/* Взятая миниатюра крупнее в 1,12 раза вокруг точки захвата, как в Keynote. */
+.light-table__ghost { position: fixed; z-index: 20; pointer-events: none; transform: scale(1.12); }
+/* Замер kg: тень у Keynote около 3,5 пт и у края на 13 единиц темнее фона. */
+.light-table__ghost .light-table__thumb { box-shadow: 0 0.5px 3px rgba(0, 0, 0, 0.14); }
+.light-table__bar { flex: none; height: 37px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 0 8px; background: #f3f1f1; border-top: 1px solid #dfdfdf; }
+.light-table__skipped { font-size: 13px; color: #7a7979; }
+.light-table__size { display: flex; align-items: center; gap: 6px; }
+/* Значок — рамка с залитым прямоугольником внутри, серый #7a7979, как в Keynote: 11 × 8,5 и 18 × 14 pt. */
+.light-table__size-icon { box-sizing: border-box; border: 1px solid #7a7979; border-radius: 1.5px; padding: 1.5px; background: content-box #7a7979; }
+.light-table__size-icon--small { width: 11px; height: 8.5px; }
+.light-table__size-icon--large { width: 18px; height: 14px; padding: 2px; }
+.light-table__slider { -webkit-appearance: none; appearance: none; width: 115px; height: 16px; margin: 0; background: transparent; }
+.light-table__slider::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--accent) var(--lt-fill), #d4d3d3 var(--lt-fill)); }
+.light-table__slider::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: #fff; box-shadow: 0 0.5px 2px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(0, 0, 0, 0.12); }
+
+/* ---------- «Вид › Структура», замер Keynote 14.5 (кадры o4z, o6): колонка с 28 pt от верха окна, строки по 26 pt;
+   номер — в белой плашке 23,5 × 18 в 12,5 pt от края, жирный заголовок с 43,5 pt; у пункта точка на 48,5 pt,
+   текст с 57,5 pt, уровень — ещё 12 pt; выбор от 9 до 260,5 pt со скруглением 5. */
+.outline { --nav-top: 28px; padding-bottom: 24px; }
+.outline__slide { border-radius: 5px; }
+.outline__row { position: relative; display: flex; align-items: center; height: 26px; flex: none; border-radius: 5px; }
+.outline__number { flex: none; width: 23.5px; height: 18px; margin: 0 7.5px 0 3.5px; border-radius: 4px; background: #fff; box-shadow: 0 0.5px 1.5px rgba(0, 0, 0, 0.22); color: #000; font-size: 13px; font-weight: 600; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.outline__text { caret-color: var(--accent); min-width: 4px; overflow: hidden; white-space: pre; text-overflow: ellipsis; font-size: 12px; color: #000; outline: none; cursor: text; user-select: text; -webkit-user-select: text; }
+/* Кадр o6 Keynote: 12 pt, заголовок жирный с шагом букв плотнее, пункты на полпункта выше середины строки. */
+.outline__text--title { font-weight: 700; letter-spacing: -0.13px; }
+.outline__row--item .outline__text { position: relative; top: -0.5px; }
+.outline__row--item { padding-left: calc(37px + var(--level, 0) * 12px); }
+.outline__bullet { position: relative; top: -0.5px; flex: none; width: 4px; height: 4px; margin: 0 6px 0 1.5px; border-radius: 50%; background: rgba(0, 0, 0, 0.4); }
+.outline__slide--current { background: var(--nav-selected); }
+.outline__slide--soft { background: var(--outline-soft); }
+.outline__slide--strong .outline__row--title { background: var(--accent); }
+.outline__slide--strong .outline__row--title .outline__text { color: #fff; }
+.outline__slide--strong:has(.outline__row--item) .outline__row--title { border-radius: 5px 5px 0 0; }
+/* Перетаскивание слайда (кадр o7): синяя черта места 2 pt во всю ширину колонки, на границе слайдов. */
+.outline__drop { position: absolute; left: 0; width: calc(var(--nav-w, 271px) - 1px); height: 2px; margin-top: -1px; background: rgb(52, 119, 244); pointer-events: none; z-index: 3; }
+.outline__slide--dragged { background: var(--outline-soft); }
+.outline__slide--dragged > * { visibility: hidden; }
+/* Перетаскивание пункта (кадр K k-6): строки блока остаются на месте бледными (30 %), выбранный пункт — белым текстом без плашки;
+   черта 2 pt начинается за 2 pt до точки уровня, слева — синий треугольник 9 × 3,5 pt остриём вправо. */
+.outline__row--dragged { opacity: 0.3; }
+.outline__row--dragged.outline__row--picked { background: none; }
+.outline__drop--item::before { content: ""; position: absolute; left: 0; top: -3.5px; width: 3.5px; height: 9px; background: rgb(52, 119, 244); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+/* Выбранные пункты (кадр K k-7): синяя плашка от 9 до 260,5 pt, скругление 5 у краёв блока; текст белый, точки белые на 40 %. */
+.outline__row--picked { background: var(--accent); border-radius: 0; }
+.outline__row--picked-first { border-top-left-radius: 5px; border-top-right-radius: 5px; }
+.outline__row--picked-last { border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; }
+.outline__row--picked .outline__text, .outline__row--picked-text .outline__text { color: #fff; }
+.outline__row--picked .outline__bullet, .outline__row--picked-text .outline__bullet { background: rgba(255, 255, 255, 0.4); }
+.outline__ghost { box-sizing: border-box; position: absolute; left: 9px; width: 252px; background: rgba(52, 119, 244, 0.21); pointer-events: none; z-index: 2; }
+.outline__ghost:not(.outline__ghost--items) .outline__text { color: #fff; }
+.outline--dragging .outline__text { cursor: default; }
+.editor { --outline-soft: #c2cee8; }
+@media (prefers-color-scheme: dark) {
+  .editor { --outline-soft: rgba(80, 130, 230, 0.35); }
+  .outline__bullet { background: rgba(255, 255, 255, 0.5); }
+  .outline__text { color: var(--text, #fff); }
+}

@@ -1,0 +1,6 @@
+/* Встроенный Inter — тот же файл, которым ядро рисует текст, когда шрифта нет
+   в системе. Поле ввода берёт его последним в списке шрифтов (paragraphLayout.fontStack). */
+@font-face { font-family: "MyKeynote Inter"; font-weight: 400; font-style: normal; src: url("../../../assets/fonts/Inter/Inter-Regular.ttf") format("truetype"); }
+@font-face { font-family: "MyKeynote Inter"; font-weight: 700; font-style: normal; src: url("../../../assets/fonts/Inter/Inter-Bold.ttf") format("truetype"); }
+@font-face { font-family: "MyKeynote Inter"; font-weight: 400; font-style: italic; src: url("../../../assets/fonts/Inter/Inter-Italic.ttf") format("truetype"); }
+@font-face { font-family: "MyKeynote Inter"; font-weight: 700; font-style: italic; src: url("../../../assets/fonts/Inter/Inter-BoldItalic.ttf") format("truetype"); }

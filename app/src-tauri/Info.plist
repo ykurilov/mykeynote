@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Системные надписи окна (заголовок «— Изменено», панель «Имя / Теги / Где») — по-русски, как у Keynote. -->
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ru</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>ru</string>
+	</array>
+	<!-- Своих переводов в программе нет: системные надписи (поиск в «Справке», «Изменено») — на языке пользователя. -->
+	<key>CFBundleAllowMixedLocalizations</key>
+	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>MyKeynote записывает ваш голос, когда вы выбираете «Записать слайд-шоу».</string>
+	<key>NSCameraUsageDescription</key>
+	<string>MyKeynote показывает видео с камеры в объекте «Видеотрансляция» на слайде.</string>
+</dict>
+</plist>

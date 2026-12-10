@@ -1,0 +1,156 @@
+{
+  "about": "Переключение и миграция автостарта видео/аудио: одни и те же случаи проверяют модель (crates/model/tests/media_objects.rs), миграцию v1 (crates/format/tests/media_objects.rs) и интерфейс (app/src/editor/logic/buildOrder.test.ts).",
+  "cases": [
+    {
+      "name": "пустой список сборок, видео с автостартом → StartMovie «После перехода» в начале",
+      "object": "v1",
+      "isVideo": true,
+      "startOnClick": false,
+      "forMigrate": true,
+      "builds": [],
+      "expectedStartsOnClickBefore": true,
+      "expectedStartsOnClickAfter": false,
+      "expected": [
+        { "object": "v1", "phase": "in", "effect": "startMovie", "trigger": "afterPrevious", "delayMs": 0 }
+      ]
+    },
+    {
+      "name": "пустой список сборок, аудио с автостартом → StartAudio «После перехода» в начале",
+      "object": "a1",
+      "isVideo": false,
+      "startOnClick": false,
+      "forMigrate": true,
+      "builds": [],
+      "expectedStartsOnClickBefore": true,
+      "expectedStartsOnClickAfter": false,
+      "expected": [
+        { "object": "a1", "phase": "in", "effect": "startAudio", "trigger": "afterPrevious", "delayMs": 0 }
+      ]
+    },
+    {
+      "name": "ведущий автостарт аудио + клик-сборка → новый автостарт видео встаёт после ведущего автостарта до клика",
+      "object": "v1",
+      "isVideo": true,
+      "startOnClick": false,
+      "forMigrate": true,
+      "builds": [
+        { "id": "b1", "object": "a1", "phase": "in", "effect": "startAudio", "trigger": "afterPrevious", "delayMs": 0, "durationMs": 0 },
+        { "id": "b2", "object": "sh1", "phase": "in", "effect": "dissolve", "trigger": "onClick", "durationMs": 800 }
+      ],
+      "expectedStartsOnClickBefore": true,
+      "expectedStartsOnClickAfter": false,
+      "expected": [
+        { "object": "a1", "phase": "in", "effect": "startAudio", "trigger": "afterPrevious", "delayMs": 0 },
+        { "object": "v1", "phase": "in", "effect": "startMovie", "trigger": "afterPrevious", "delayMs": 0 },
+        { "object": "sh1", "phase": "in", "effect": "dissolve", "trigger": "onClick" }
+      ]
+    },
+    {
+      "name": "у видео есть визуальное появление → StartMovie встаёт сразу после него",
+      "object": "v1",
+      "isVideo": true,
+      "startOnClick": false,
+      "forMigrate": true,
+      "builds": [
+        { "id": "b1", "object": "v1", "phase": "in", "effect": "dissolve", "trigger": "onClick", "durationMs": 600 }
+      ],
+      "expectedStartsOnClickBefore": true,
+      "expectedStartsOnClickAfter": false,
+      "expected": [
+        { "object": "v1", "phase": "in", "effect": "dissolve", "trigger": "onClick" },
+        { "object": "v1", "phase": "in", "effect": "startMovie", "trigger": "afterPrevious", "delayMs": 0 }
+      ]
+    },
+    {
+      "name": "визуальное появление видео + чужая WithPrevious + чужая AfterPrevious → StartMovie после WithPrevious, чужие не сдвигаются",
+      "object": "v1",
+      "isVideo": true,
+      "startOnClick": false,
+      "forMigrate": true,
+      "builds": [
+        { "id": "b1", "object": "v1", "phase": "in", "effect": "dissolve", "trigger": "onClick", "durationMs": 1000 },
+        { "id": "b2", "object": "sh2", "phase": "in", "effect": "dissolve", "trigger": "withPrevious", "durationMs": 500 },
+        { "id": "b3", "object": "sh3", "phase": "in", "effect": "dissolve", "trigger": "afterPrevious", "delayMs": 0, "durationMs": 400 }
+      ],
+      "expectedStartsOnClickBefore": true,
+      "expectedStartsOnClickAfter": false,
+      "expected": [
+        { "object": "v1", "phase": "in", "effect": "dissolve", "trigger": "onClick" },
+        { "object": "sh2", "phase": "in", "effect": "dissolve", "trigger": "withPrevious" },
+        { "object": "v1", "phase": "in", "effect": "startMovie", "trigger": "afterPrevious", "delayMs": 0 },
+        { "object": "sh3", "phase": "in", "effect": "dissolve", "trigger": "afterPrevious", "delayMs": 0 }
+      ]
+    },
+    {
+      "name": "без визуального появления, но со StopMovie в чужой группе WithPrevious → StartMovie в начало, группа не рвётся",
+      "object": "v1",
+      "isVideo": true,
+      "startOnClick": false,
+      "forMigrate": true,
+      "builds": [
+        { "id": "b1", "object": "sh1", "phase": "in", "effect": "dissolve", "trigger": "onClick", "durationMs": 1000 },
+        { "id": "b2", "object": "v1", "phase": "out", "effect": "stopMovie", "trigger": "withPrevious", "durationMs": 0 },
+        { "id": "b3", "object": "sh2", "phase": "in", "effect": "appear", "trigger": "withPrevious", "durationMs": 0 }
+      ],
+      "expectedStartsOnClickBefore": true,
+      "expectedStartsOnClickAfter": false,
+      "expected": [
+        { "object": "v1", "phase": "in", "effect": "startMovie", "trigger": "afterPrevious", "delayMs": 0 },
+        { "object": "sh1", "phase": "in", "effect": "dissolve", "trigger": "onClick" },
+        { "object": "v1", "phase": "out", "effect": "stopMovie", "trigger": "withPrevious" },
+        { "object": "sh2", "phase": "in", "effect": "appear", "trigger": "withPrevious" }
+      ]
+    },
+    {
+      "name": "уже есть StartMovie AfterPrevious → повторное снятие галки идемпотентно",
+      "object": "v1",
+      "isVideo": true,
+      "startOnClick": false,
+      "forMigrate": true,
+      "builds": [
+        { "id": "b1", "object": "v1", "phase": "in", "effect": "startMovie", "trigger": "afterPrevious", "delayMs": 250, "durationMs": 0 }
+      ],
+      "expectedStartsOnClickBefore": false,
+      "expectedStartsOnClickAfter": false,
+      "expected": [
+        { "object": "v1", "phase": "in", "effect": "startMovie", "trigger": "afterPrevious", "delayMs": 250 }
+      ]
+    },
+    {
+      "name": "StartMovie WithPrevious после клик-сборки → галка снята (Keynote 14.5), установка галки переводит в OnClick",
+      "object": "v1",
+      "isVideo": true,
+      "startOnClick": true,
+      "forMigrate": false,
+      "builds": [
+        { "id": "b1", "object": "sh1", "phase": "in", "effect": "appear", "trigger": "onClick", "durationMs": 0 },
+        { "id": "b2", "object": "v1", "phase": "in", "effect": "startMovie", "trigger": "withPrevious", "durationMs": 0 }
+      ],
+      "expectedStartsOnClickBefore": false,
+      "expectedStartsOnClickAfter": true,
+      "expected": [
+        { "object": "sh1", "phase": "in", "effect": "appear", "trigger": "onClick" },
+        { "object": "v1", "phase": "in", "effect": "startMovie", "trigger": "onClick" }
+      ]
+    },
+    {
+      "name": "существующий StartMovie OnClick со следующей WithPrevious → снятие галки переводит на месте в AfterPrevious (Keynote 14.5)",
+      "object": "v1",
+      "isVideo": true,
+      "startOnClick": false,
+      "forMigrate": false,
+      "builds": [
+        { "id": "b1", "object": "sh1", "phase": "in", "effect": "appear", "trigger": "onClick", "durationMs": 0 },
+        { "id": "b2", "object": "v1", "phase": "in", "effect": "startMovie", "trigger": "onClick", "durationMs": 0 },
+        { "id": "b3", "object": "sh2", "phase": "in", "effect": "appear", "trigger": "withPrevious", "durationMs": 0 }
+      ],
+      "expectedStartsOnClickBefore": true,
+      "expectedStartsOnClickAfter": false,
+      "expected": [
+        { "object": "sh1", "phase": "in", "effect": "appear", "trigger": "onClick" },
+        { "object": "v1", "phase": "in", "effect": "startMovie", "trigger": "afterPrevious", "delayMs": 0 },
+        { "object": "sh2", "phase": "in", "effect": "appear", "trigger": "withPrevious" }
+      ]
+    }
+  ]
+}

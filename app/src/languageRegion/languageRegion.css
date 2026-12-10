@@ -1,0 +1,25 @@
+/* Лист «Язык и регион презентации». Цвета, кнопки и списки — из листов пароля и экспорта
+   (password.css, exportSheet.css). Размеры — по кадру Keynote 14 (ширина 460, поля 20). */
+.lr-sheet {
+  box-sizing: border-box; width: 460px; padding: 18px 0 0;
+  font-size: 13px; color: var(--pw-text); text-align: left;
+  background: var(--pw-sheet-bg); border-radius: 16px;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.18), 0 18px 50px rgba(0, 0, 0, 0.28);
+  user-select: none; -webkit-user-select: none; cursor: default;
+}
+.lr-sheet :focus:not(:focus-visible) { outline: none; }
+.lr-sheet__title { margin: 0; padding-bottom: 14px; font-size: 15px; line-height: 20px; text-align: center; border-bottom: 1px solid var(--ex-line, #e6e6e6); }
+.lr-sheet__fields { display: grid; grid-template-columns: 164px 246px; column-gap: 8px; row-gap: 10px; align-items: center; padding: 20px 20px 0; }
+.lr-sheet__label { text-align: right; }
+.lr-sheet__popup { width: 246px; }
+.lr-sheet__popup--off { opacity: 0.55; }
+.lr-sheet__popup--off .ex-popup__arrows { background: transparent; color: var(--ex-faint, #8c8c8c); }
+.lr-sheet__sample { margin: 30px 20px 0; line-height: 18px; text-align: center; white-space: pre-wrap; }
+.lr-sheet__note { margin: 26px 34px 0; font-size: 11px; line-height: 14px; color: var(--ex-faint, #8c8c8c); text-align: center; }
+.lr-sheet__buttons { display: flex; justify-content: flex-end; gap: 12px; margin-top: 16px; padding: 16px 20px 20px; border-top: 1px solid var(--ex-line, #e6e6e6); }
+.lr-sheet__buttons .pw-btn { min-width: 100px; }
+.lr-sheet__region {
+  width: 100%; height: 100%; padding: 0 24px 0 8.5px; border: none; background: transparent;
+  color: var(--pw-text); font: inherit; font-size: 13px; text-align: left; outline: none;
+}
+.lr-sheet__region:disabled { color: var(--pw-text); }

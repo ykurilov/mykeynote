@@ -1,0 +1,53 @@
+[package]
+name = "mk-interop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Только для тестов: шифрование .key и подменный поиск предмета для «Удалить фон» (ОС без Vision).
+test-support = []
+
+[dependencies]
+mk-model.workspace = true
+mk-themes.workspace = true
+mk-render.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ts-rs.workspace = true
+thiserror.workspace = true
+krilla.workspace = true
+quick-xml.workspace = true
+zip.workspace = true
+image.workspace = true
+svgtypes.workspace = true
+resvg.workspace = true
+lopdf.workspace = true
+getrandom.workspace = true
+aes.workspace = true
+cfb.workspace = true
+sha1.workspace = true
+hmac.workspace = true
+pbkdf2.workspace = true
+sha2.workspace = true
+zeroize.workspace = true
+base64.workspace = true
+snap.workspace = true
+tempfile.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSURL", "NSArray", "NSData", "NSDictionary", "NSError", "NSValue"] }
+objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "CFCGTypes", "CFDictionary", "CFNumber", "CFString"] }
+objc2-core-media = { version = "0.3", default-features = false, features = ["std", "CMTime", "CMTimeRange", "CMBlockBuffer", "CMSampleBuffer", "CMFormatDescription", "objc2-core-audio-types", "objc2-core-video"] }
+objc2-core-video = { version = "0.3", default-features = false, features = ["std", "CVBuffer", "CVImageBuffer", "CVPixelBuffer", "CVPixelBufferPool", "CVReturn", "CVBase"] }
+objc2-core-audio-types = { version = "0.3", default-features = false, features = ["std", "CoreAudioBaseTypes"] }
+objc2-av-foundation = { version = "0.3", default-features = false, features = ["std", "AVAsset", "AVAssetImageGenerator", "AVAssetTrack", "AVAssetReader", "AVAssetReaderOutput", "AVAssetWriter", "AVAssetWriterInput", "AVMediaFormat", "AVVideoSettings", "AVAudioSettings", "objc2-core-foundation", "objc2-core-graphics", "objc2-core-media", "objc2-core-video", "block2"] }
+
+[dev-dependencies]
+mk-interop = { path = ".", features = ["test-support"] }
+tempfile.workspace = true
+mk-format.workspace = true
+mk-core.workspace = true

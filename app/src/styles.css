@@ -1,0 +1,52 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ececec;
+  --panel: #f6f6f6;
+  --border: #d4d4d4;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  /* Акцент системы: присылает окно (core/systemAccent.ts), до того — AccentColor. */
+  --system-accent: var(--system-accent-light, AccentColor);
+  --accent: var(--system-accent);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --system-accent: var(--system-accent-dark, AccentColor);
+    --bg: #1e1e1e;
+    --panel: #2a2a2a;
+    --border: #3a3a3a;
+    --text: #f2f2f2;
+    --muted: #9a9a9f;
+  }
+}
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; overflow: hidden; }
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: default;
+}
+button:disabled { opacity: 0.45; }
+
+/* Стили окна редактора — в editor/editor.css. */
+
+.slide-svg { line-height: 0; }
+/* Картинка на всю коробку (preserveAspectRatio="none" в SlideSvg); у коробки без заданной высоты высота идёт по сторонам слайда. */
+.slide-svg svg { width: 100%; height: 100%; display: block; }
+/* Подсказки пустых заполнителей, как у Keynote, видны только на холсте редактора. */
+.slide-svg:not(.stage__slide) [data-prompt] { display: none; }
+.slide-svg--loading { aspect-ratio: 16 / 9; background: var(--panel); }
+/* Буквы ядра (контуры) — с утолщением сглаживания шрифтов macOS, как у Keynote и у поля ввода:
+   край сдвинут наружу на 0,0121 кегля в точках экрана, но не больше 0,3 точки экрана.
+   Обводка — вдвое шире. --mk-dppu (точек экрана на точку слайда) ставит SlideSvg, --mk-em — ядро. */
+.slide-svg .mk-smooth { stroke-width: min(calc(0.6px / var(--mk-dppu, 1e9)), calc(var(--mk-em) * 0.0242px)); stroke-linejoin: round; }
+
+.show-placeholder { height: 100%; display: flex; align-items: center; justify-content: center; background: #000; color: #fff; }

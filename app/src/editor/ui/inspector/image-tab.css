@@ -1,0 +1,230 @@
+/* Вкладка «Изображение» и окно «Настройки изображения». */
+/* «Свойства файла»: значок и имя файла, под ними «Заменить» по центру, как в Keynote. */
+.image-file { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+/* Вертикальный ритм вкладки — по замеру Keynote 14.5 (k57): разделители на 281, 369 и 541 точках. */
+.insp-section--image-file { padding-bottom: 29px; }
+.insp-section--image-tools { padding: 18px 0 20px; }
+.insp-section--image-adjust { padding: 9.5px 0 29px; }
+.insp-section--image-alt { padding-top: 12.5px; }
+.image-file__name { align-self: stretch; display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--insp-text); }
+.image-file__icon { flex: none; }
+.image-file__replace { flex: none; width: 102px; }
+.image-tools .push-btn[aria-pressed="true"] { background: var(--insp-blue); color: #fff; }
+.image-adjust__label { font-size: 12px; color: var(--insp-text); }
+.image-adjust-line { align-items: center; }
+.image-adjust-line + .image-adjust__label { margin-top: 1px; }
+.image-adjust-line + .image-adjust-line { margin-top: 9px; }
+.insp-buttons--image-adjust { margin-top: 10px; grid-template-columns: 1fr auto 1fr; }
+.image-adjust__open { width: 34px; display: flex; align-items: center; justify-content: center; }
+/* Поле «Описание» — тёмное (в светлой теме белое), высокое, как в Keynote. */
+.image-alt { height: 101px; min-height: 50px; padding: 4px 6px; resize: none; line-height: 1.35; background: var(--insp-textarea-bg, var(--insp-field, #fff)); }
+
+.image-adjust-window { position: fixed; z-index: 60; width: 260px; background: var(--insp-bg); color: var(--insp-text); font-size: 12px; border-radius: 10px; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.3); overflow: hidden; }
+.image-adjust-window__head { position: relative; height: 28px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--insp-line); cursor: default; user-select: none; }
+.image-adjust-window__title { color: var(--insp-muted); font-size: 13px; }
+.image-adjust-window__lights { position: absolute; left: 8px; top: 8px; display: flex; gap: 8px; }
+.image-adjust-window__light { width: 12px; height: 12px; padding: 0; border: none; border-radius: 50%; background: var(--insp-control-off, #dcdcdc); box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.15); }
+.image-adjust-window__light--close { background: #ff5f57; }
+.image-adjust-window__light--zoom { background: #28c840; }
+.image-adjust-window__body { padding: 10px 16px 14px; }
+.image-adjust-window__label { font-size: 12px; color: var(--insp-text); }
+.image-adjust-window__row { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
+.image-adjust-window--off .image-adjust-window__body { opacity: 0.5; pointer-events: none; }
+.image-adjust-window__buttons { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.image-adjust-window__buttons .push-btn { height: 22px; }
+.image-levels { position: relative; margin-top: 4px; padding-bottom: 10px; }
+.image-levels__chart { display: block; color: var(--insp-muted); background: var(--insp-field, #fff); box-shadow: var(--insp-field-shadow); }
+.image-levels__track { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; }
+.image-levels__handle { position: absolute; top: 0; width: 10px; height: 9px; margin-left: -5px; padding: 0; border: none; background: transparent; cursor: ew-resize; }
+/* Обе ручки уровней — одинаковые серые треугольники. */
+.image-levels__handle::before { content: ""; position: absolute; inset: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: var(--insp-muted, #6b6b6b); }
+/* Подписи длинные — каждая кнопка во всю ширину, текст не обрезается. */
+.image-tools { display: flex; flex-direction: column; gap: 9px; }
+.image-tools .push-btn { width: 100%; }
+
+/* Ползунок от середины: серая дорожка без заливки, ручка — вертикальная риска. */
+.slider--centered::-webkit-slider-runnable-track { background: var(--insp-slider-track); }
+.slider--centered::-webkit-slider-thumb { width: 8px; height: 18px; margin-top: -7px; border-radius: 4px; }
+/* Окно «Данные диаграммы» — на основе окна настроек изображения. */
+/* Окно «Данные диаграммы» (замер Keynote s24, сверено в s30): 480×270, колонки 21,5 / 79,5 / 100 пт, заголовок 34,5 пт, полоса над таблицей 24,
+   строки 26, метка серии 22, столбец подписей 78,5, столбцы значений 100; сетка серым до краёв окна. */
+.chart-data { display: flex; flex-direction: column; background: var(--insp-field, #fff); }
+.chart-data__head { flex: none; height: 37.5px; }
+/* Пара s31: заголовок 37,5 pt, кнопки окна по его середине. */
+.chart-data__head .image-adjust-window__lights { top: 12.5px; }
+.chart-data__switch { position: absolute; right: 10px; top: 7.5px; display: flex; height: 22px; border-radius: 6px; background: rgba(0, 0, 0, 0.06); padding: 1px; }
+.chart-data__switch button { width: 28px; height: 20px; border: none; border-radius: 5px; background: transparent; color: var(--insp-text); display: flex; align-items: center; justify-content: center; padding: 0; }
+.chart-data__switch button[aria-pressed="true"] { background: #fff; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.15), 0 1px 1px rgba(0, 0, 0, 0.1); }
+.chart-data__body { flex: 1; overflow: auto; }
+.chart-data__grid { border-collapse: collapse; table-layout: fixed; width: max-content; font-size: 12px; }
+.chart-data__col-mark { width: 22.5px; }
+.chart-data__col-name { width: 79.5px; }
+.chart-data__col-value { width: 100px; }
+.chart-data__grid tr { height: 26px; }
+.chart-data__grid tr.chart-data__strip { height: 24px; }
+.chart-data__grid td { position: relative; border: 1px solid color-mix(in srgb, var(--insp-text, #262626) 11%, var(--insp-field, #fff)); padding: 0; }
+/* Пустая сетка за строкой и столбцом для новых данных — серая, как у Keynote (пара s31). */
+.chart-data__grid td.chart-data__spare { background: color-mix(in srgb, var(--insp-text, #262626) 4%, var(--insp-field, #fff)); }
+.chart-data__grid td.chart-data__edge { border-right-color: #cfcfcf; }
+.chart-data__mark { position: absolute; inset: 0; }
+.chart-data__cell { width: 100%; height: 25px; border: none; padding: 0 6px; background: transparent; color: var(--insp-text); font: inherit; text-align: center; }
+.chart-data__cell--head { font-weight: 400; }
+.chart-data__cell:focus { outline: 1px solid var(--accent, #0a84ff); outline-offset: -1px; }
+.chart-data__del { position: absolute; right: 1px; top: 5px; width: 16px; height: 16px; padding: 0; border: none; border-radius: 50%; background: transparent; color: var(--insp-muted); font-size: 12px; line-height: 16px; opacity: 0; }
+.chart-data__grid td:hover .chart-data__del:not(:disabled) { opacity: 1; }
+.insp-wide-btn { width: 100%; height: 22px; }
+
+/* Вкладка «Диаграмма» (пары s28): образцы 62×52 без подложки, по три в ряд через 11 и 16 pt, стрелки на середине сетки. */
+.style-grid--chart { grid-template-columns: repeat(3, 63px); gap: 16px 10.5px; }
+/* Блок стилей на 2 pt выше общего, как у Keynote (s37). */
+.style-grid-block--chart { margin-top: 2px; }
+.style-grid--chart .style-grid__cell { width: 63px; height: 52px; display: grid; place-items: center; border-radius: 0; background: transparent; }
+.style-grid-block--chart .style-grid__page { top: 57px; }
+.chart-style-thumb { display: block; }
+.tbl-options.chart-options { display: grid; grid-template-columns: 115px 1fr; row-gap: 6px; }
+/* Пара 4 (s45, полосы): у Keynote галочки «Параметров» на 3,5 пт выше, «Шрифт диаграммы» на месте. */
+.tbl-options.chart-options { margin: -3.5px 0 3.5px; }
+.chart-colors__button { width: 66px; height: 28px; padding: 0 4px; display: grid; place-items: center; }
+.chart-colors__grid { display: grid; grid-template-columns: repeat(3, 1fr); width: 58px; height: 20px; }
+.chart-colors__strip { display: flex; width: 100%; height: 14px; border-radius: 2px; overflow: hidden; }
+.chart-colors__strip > span { flex: 1; }
+.chart-colors { margin-top: 8px; }
+
+/* «Редактировать» под диаграммой на холсте, как у Keynote: синяя кнопка 129×25, углы 5 (замер s47). */
+.chart-edit-pill {
+  position: absolute;
+  transform: translateX(-50%);
+  height: 25px;
+  min-width: 129px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--accent, #0a84ff);
+  color: #fff;
+  font: 500 13px/25px -apple-system, BlinkMacSystemFont, sans-serif;
+  cursor: default;
+  z-index: 3;
+}
+.chart-colors { display: grid; gap: 4px; }
+.chart-colors__set { display: block; width: 100%; padding: 3px; border: 1px solid transparent; border-radius: 4px; background: none; }
+.chart-colors__set[aria-pressed="true"] { border-color: var(--insp-blue); }
+.chart-axis__text { width: 100%; box-sizing: border-box; }
+.insp-row .chart-axis__text { width: 120px; }
+/* Вкладка «Оси» по замеру Keynote (s22): две колонки флажков и «Масштаб | Деления». */
+.chart-axis__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.chart-axis__scale { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 8px; align-items: center; }
+/* Пары s40: у Keynote шкала свободнее — заголовок раздела ниже на 3 pt, строки «Макс.»/«Мин.» реже. */
+.insp-section.chart-axis__scale-section { padding-top: 17px; }
+.chart-axis__scale-section .insp-section__head { margin-bottom: 12px; }
+.chart-axis__scale .chart-axis__head { margin-bottom: -3px; }
+.chart-axis__labels .insp-section__head { margin-bottom: 6px; }
+.chart-axis__head { font-weight: 600; }
+.chart-axis__cell { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+/* Пары s28: «Десятичные знаки:» одной строкой (подпись в две строки справа, «Авто», «-100»); «Разделитель тысяч» под полем. */
+.chart-axis__decimals { display: grid; grid-template-columns: 1fr 64px 60px; align-items: center; gap: 6px; margin-top: 5px; }
+.chart-axis__decimals-label { text-align: right; line-height: 15px; padding-left: 28px; }
+.chart-axis__thousands { display: flex; padding-left: 96px; margin-top: 6px; }
+/* Пары s40: переключатель осей у Keynote выше на 4,5 pt и ближе к «Параметрам оси». */
+.insp-section.chart-axes__switch { display: flex; justify-content: center; padding: 10px 0 11px; }
+/* Пары s31: обе подписи в одну строку, кнопки целиком; ширина — по подписям, как у Keynote. */
+.chart-axes__switch .segmented { min-width: 174px; }
+.chart-axes__switch .segmented__item { padding: 0 6px; font-size: 13px; white-space: nowrap; flex: 1 0 auto; }
+/* Префикс и суффикс — свой раздел, поля по 102 pt с зазором, как у Keynote. */
+.chart-axis__affix { display: grid; grid-template-columns: 102px 102px; justify-content: space-between; gap: 8px; }
+.chart-axis__affix .chart-axis__cell { flex-direction: column; align-items: stretch; }
+.chart-axis__grid { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chart-axis__grid .num-field { margin-left: auto; }
+/* «Тень» сетки — строкой под чертой на всю ширину раздела. */
+.chart-axis__shadow { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--insp-line); }
+
+/* «Базовые линии» (замер s28): название вида жирным, справа от флажков — поле шириной 88 pt. */
+.chart-ref { margin-top: 10px; }
+.chart-ref__title { font-weight: 600; margin-bottom: 8px; }
+.chart-ref__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+.chart-ref__row .chart-axis__text, .chart-ref__row .num-field { width: 88px; flex: none; }
+.chart-ref__row .chart-axis__text:disabled { color: var(--insp-muted); }
+
+/* Вкладка «Базовая линия» по замеру Keynote 14.5: «Обводка» (тип, цвет, толщина) и «Тень». */
+.insp-section.chart-ref-tab__head { padding: 14px 0 13px; }
+.insp-section.chart-ref-tab__head .insp-section__head { margin-bottom: 10px; }
+.insp-section.chart-ref-tab__head .chart-ref__row + .chart-ref__row { margin-top: 8px; }
+.chart-ref-tab__head .insp-section__title,
+.chart-ref-tab__stroke .insp-section__title,
+.chart-ref-tab__shadow .checkbox { font-weight: 600; }
+.insp-section.chart-ref-tab__stroke { padding: 14px 0 14px; }
+.insp-section.chart-ref-tab__stroke .insp-section__head { margin-bottom: 8px; }
+.chart-ref-tab__stroke-row { justify-content: space-between; margin-top: 0; }
+.insp-section.chart-ref-tab__shadow { padding: 18px 0 18px; }
+
+/* Базовая линия на холсте: прозрачная полоса для щелчка; выделенная — полые круглые маркеры на концах, как у Keynote 14.5 (сама линия остаётся видна). */
+.chart-ref-hit { position: absolute; z-index: 3; cursor: default; }
+.chart-ref-hit__handle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid #1d1d1f;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.chart-ref-hit:not(.chart-ref-hit--vertical) .chart-ref-hit__handle { top: 50%; margin-top: -3.5px; }
+.chart-ref-hit:not(.chart-ref-hit--vertical) .chart-ref-hit__handle--start { left: -3.5px; }
+.chart-ref-hit:not(.chart-ref-hit--vertical) .chart-ref-hit__handle--end { right: -3.5px; }
+.chart-ref-hit--vertical .chart-ref-hit__handle { left: 50%; margin-left: -3.5px; }
+.chart-ref-hit--vertical .chart-ref-hit__handle--start { top: -3.5px; }
+.chart-ref-hit--vertical .chart-ref-hit__handle--end { bottom: -3.5px; }
+/* «Линии тренда» под типом, как у Keynote (замер s29): «Название» с полем до правого края, «Порядок»/«Период» узким полем, галочки строками по 30 пт. */
+.chart-trend { display: flex; flex-direction: column; margin-top: 10px; }
+.chart-trend > * { margin: 0; }
+/* Ряд «Название:»: флажок от 3 пт, поле 170 пт до края (замер s30). */
+.chart-trend__name { display: grid; grid-template-columns: 63px 1fr; align-items: center; gap: 2px; padding-left: 3px; }
+.chart-trend__name .checkbox { white-space: nowrap; overflow: hidden; }
+.chart-trend.chart-trend > .insp-row { justify-content: flex-start; margin-top: 8.5px; }
+.chart-trend .insp-row__label { padding-left: 24px; box-sizing: border-box; }
+.chart-trend .insp-row:has(input[aria-label="Порядок"]) .insp-row__label { width: 78px; }
+.chart-trend .insp-row:has(input[aria-label="Период"]) .insp-row__label { width: 69px; }
+/* Между рядами флажков по Keynote: центры через 32 и 29 пт, под последним ещё 6 пт. */
+.chart-trend.chart-trend > .checkbox { margin-top: 13.5px; }
+.chart-trend.chart-trend > .checkbox + .checkbox { margin-top: 14px; }
+.chart-trend.chart-trend > .checkbox:last-child { margin-bottom: 3px; } /* пара s31: от R² до черты 54 pt, как у Keynote */
+/* «Погрешности» под видом (замер s29–s30): «Использовать:» с 1508, «Диапазон:» с 1511 (поле 52 пт без стрелок), «Автоподбор» под ними. */
+.chart-errors { display: flex; flex-direction: column; margin-top: 11.5px; }
+.chart-errors > * { margin: 0; }
+.chart-errors.chart-errors > .insp-row { justify-content: flex-start; }
+.chart-errors.chart-errors > .insp-row + .insp-row { margin-top: 8.5px; }
+.chart-errors .insp-row__label { width: 74px; text-align: right; }
+.chart-errors .insp-row + .insp-row .insp-row__label { width: 77px; }
+.chart-errors.chart-errors > .checkbox { margin-top: 16.5px; margin-bottom: 12px; } /* пара s31: от «Автоподбора» до черты 58 pt, как у Keynote */
+/* Маркеры выбранной серии диаграммы, как у Keynote: белые квадратики с синей каймой на столбцах и точках. */
+.chart-series-marks { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.chart-series-mark { position: absolute; width: 6px; height: 6px; margin: -4px 0 0 -4px; background: #fff; border: 1px solid #0a84ff; }
+
+/* «Данные пузырька»: подпись над списком, как у Keynote. */
+.chart-series__caption { margin: 0 0 6px; font-size: 12px; color: var(--insp-text, #262626); }
+/* Пары s40: у Keynote в «Сериях» список сразу под заголовком раздела, разделы на 3 pt ниже. */
+.insp-section.chart-series__section { padding-top: 15px; }
+.chart-series__section .insp-section__head { margin-bottom: 5.5px; }
+.insp-section--collapsed.chart-series__section .insp-section__head { margin-bottom: 0; }
+
+/* «Закругленные углы» по снимку Keynote s42: ползунок не доходит до поля на 16 пт, поле 65 пт и на 1 пт ниже,
+   «Только внешние углы» на 15 пт ниже ползунка, снизу у раздела запас на 3,5 пт больше. */
+.chart-section--corners .slider { margin-right: 16px; }
+.chart-section--corners .insp-line--ends .num-field { position: relative; top: 1px; }
+.chart-section--corners .checkbox { margin-top: 15px; }
+/* Пара 4 (s45): ползунок на 2 пт ниже, от «Только внешних углов» до черты на 2,5 пт больше; свёрнутые разделы ниже на 1 пт выше. */
+.chart-section--corners .insp-line--ends { margin-top: 2px; }
+.insp-section.chart-section--corners:not(.insp-section--collapsed) { padding-bottom: 21px; }
+.insp-section--collapsed.chart-section--fold { padding-bottom: 16px; }
+
+/* «Символы данных» и «Соединит. линии» линейной и площадной (снимок s42): заголовок без треугольника,
+   «Размер:» с полем прижаты вправо; «Соединит. линии» — подпись слева и список справа в одну строку. */
+.chart-series__size { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+.chart-series__connect-label { font-size: 12px; font-weight: 500; color: var(--insp-text); }
+.insp-section.chart-series__connect { padding: 17px 0 16px; }
+
+/* «Сегменты» круговой по замеру Keynote (KC48): поля 52 + стрелки 15, отступы рядов по замеру (обычные 9 px заменяются). */
+.chart-segments__labels .chart-series__caption { margin-bottom: 2px; }
+.insp-line.chart-segments__leader { justify-content: space-between; margin-top: 25px; }
+.insp-line.chart-segments__stroke { justify-content: space-between; margin-top: 15px; }
+.chart-segments__position .insp-row { margin-top: 35px; }

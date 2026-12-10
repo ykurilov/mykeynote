@@ -1,0 +1,32 @@
+[package]
+name = "mk-agent"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Экспорт PDF/PPTX кодом этапа B (mk-interop).
+default = ["export"]
+export = []
+
+[dependencies]
+mk-model.workspace = true
+mk-themes.workspace = true
+mk-core.workspace = true
+mk-format.workspace = true
+mk-render.workspace = true
+mk-interop.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+image.workspace = true
+libc = "0.2"
+regex = "1"
+
+[dev-dependencies]
+# Только для тестов: шифрование .key и подменный поиск предмета для «Удалить фон» на ОС без Vision.
+mk-interop = { workspace = true, features = ["test-support"] }
+tempfile.workspace = true
+zip.workspace = true
+ts-rs.workspace = true

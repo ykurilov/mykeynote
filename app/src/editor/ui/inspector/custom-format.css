@@ -1,0 +1,36 @@
+/* Окно «Пользовательский формат»: размеры — по замеру листа Keynote 02.12 (≈486 × 344 точки). */
+.pw-sheet.custom-format { width: 486px; padding: 18px 20px 17px; }
+.custom-format__head { display: grid; gap: 9px; }
+.custom-format__label { display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 8px; font-weight: 600; }
+.custom-format__label > span { text-align: right; }
+.custom-format__name { height: 22px; padding: 0 5px; font: inherit; font-weight: 400; color: var(--pw-text); background: var(--pw-field-bg); border: none; box-shadow: inset 0 0 0 0.5px var(--pw-field-edge); outline: none; }
+.custom-format__name:focus { box-shadow: 0 0 0 3.5px var(--pw-ring); }
+.custom-format__kind { justify-self: start; width: 151px; height: 22px; font: inherit; font-weight: 400; }
+.custom-format__body { margin: 12px -20px 0; padding: 12px 20px 14px; border-top: 1px solid var(--pw-line); border-bottom: 1px solid var(--pw-line); }
+.custom-format__caption { display: flex; justify-content: space-between; color: color-mix(in srgb, var(--pw-text), transparent 30%); }
+.custom-format__preview { color: var(--pw-text); }
+.custom-format__field {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 3px; min-height: 22px; margin-top: 8px; padding: 2px 6px;
+  background: var(--pw-field-bg); box-shadow: inset 0 0 0 0.5px var(--pw-field-edge);
+}
+.custom-format__typed { flex: 1; min-width: 40px; height: 18px; padding: 0; font: inherit; color: var(--pw-text); background: none; border: none; outline: none; }
+.custom-format__chip {
+  height: 16px; padding: 0 7px; font: inherit; font-size: 12px; font-weight: 600; line-height: 16px; color: var(--pw-text);
+  background: color-mix(in srgb, var(--pw-blue), transparent 72%); border: none; border-radius: 3px;
+}
+.custom-format__chip--text { font-weight: 400; background: none; padding: 0 1px; }
+.custom-format__chip--on { background: var(--pw-blue); color: #fff; }
+.custom-format__chip:focus-visible { outline: 2px solid var(--pw-ring); }
+.custom-format__options { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 9px; }
+.custom-format__options label { display: inline-flex; align-items: center; gap: 5px; }
+.custom-format__options input[type="number"] { width: 44px; }
+.custom-format__short { width: 50px; }
+.custom-format__remove { min-width: 0; margin-left: auto; }
+.custom-format__hint { margin: 12px 0 10px; color: color-mix(in srgb, var(--pw-text), transparent 30%); }
+.custom-format__palette { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 6px 20px; }
+.custom-format__pal-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px; text-align: right; }
+.custom-format__pal-row .custom-format__chip { justify-self: start; min-width: 34px; cursor: grab; }
+/* Правая колонка Keynote («Валюта», «Пробел»): подпись и плашка прижаты к правому краю. */
+.custom-format__pal-row--right { grid-template-columns: auto auto; justify-content: end; }
+.custom-format__chip-arrow { display: inline-block; width: 0; height: 0; margin-left: 4px; vertical-align: 2px; border: 3px solid transparent; border-top: 4px solid currentColor; border-bottom: 0; opacity: 0.7; }
+.custom-format .pw-sheet__buttons--plain { margin-top: 22px; }

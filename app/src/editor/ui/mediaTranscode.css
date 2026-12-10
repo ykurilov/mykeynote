@@ -1,0 +1,93 @@
+/* Лист прогресса перекодирования медиафайлов (вставка и «Оптимизировать для iPhone и iPad»).
+   Размеры и отступы сняты с Keynote 14.5: лист 325 × 138 pt, полоса 285 × 6 pt на y=66, кнопка «Отменить» 85 × 22 pt справа внизу. */
+.mt-overlay {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.mt-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 325px;
+  min-height: 138px;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-size: 13px;
+  color: var(--pw-text);
+  background: var(--pw-sheet-bg);
+  border-radius: 18px;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.18), 0 18px 50px rgba(0, 0, 0, 0.28);
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+.mt-sheet :focus:not(:focus-visible) {
+  outline: none;
+}
+
+.mt-sheet__title {
+  margin: 0;
+  min-height: 32px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 16px;
+  color: var(--pw-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.mt-sheet__track {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  margin-top: 14px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  .mt-sheet__track {
+    background: rgba(255, 255, 255, 0.14);
+  }
+}
+
+.mt-sheet__fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #2f69f6;
+  transition: width 0.1s linear;
+}
+
+.mt-sheet__fill--indeterminate {
+  width: 34%;
+  animation: mt-indeterminate 1.2s ease-in-out infinite;
+}
+
+@keyframes mt-indeterminate {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(310%); }
+}
+
+.mt-sheet__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.mt-sheet__cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  min-width: 85px;
+  line-height: 1;
+  border-radius: 6px;
+}

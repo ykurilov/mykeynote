@@ -1,0 +1,15 @@
+target/
+node_modules/
+dist/
+.DS_Store
+.scratch/
+app/src-tauri/binaries/
+
+# Кэш Python
+__pycache__/
+
+# Сборки
+*.app
+*.dmg
+.env
+.env.*
