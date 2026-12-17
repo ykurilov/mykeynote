@@ -3,11 +3,13 @@
 import { createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { invoke } from "@tauri-apps/api/core";
+import { message } from "@tauri-apps/plugin-dialog";
 import { create } from "zustand";
 
+import { errorMessage } from "../../core/errors";
 import { useDocument } from "../../core/store";
 import { ExportSheet } from "./ExportSheet";
-import { exportExtension, exportFileName, initialExport, type ExportContext, type ExportState, type ExportTab } from "./logic";
+import { exportDirectory, exportExtension, exportFileName, initialExport, type ExportContext, type ExportState, type ExportTab } from "./logic";
 
 import "../../password/password.css";
 import "./exportSheet.css";
@@ -77,7 +79,7 @@ function SheetHost() {
         return;
       }
       close();
-      void saveAs(s);
+      if (writer) void saveExportAs(s, writer);
     },
     onShare: async (s: ExportState, button: DOMRect) => {
       if (await shareCopy(s, button)) close();
@@ -119,20 +121,40 @@ function copyName(s: ExportState): string | null {
   return exportFileName({ path: summary?.path, title: summary?.title }, extension);
 }
 
-async function saveAs(s: ExportState): Promise<void> {
+/** «Сохранить…»: окно «Экспортировать» в папке презентации, затем запись файла.
+ *  Сбой самого окна не теряется молча — человек видит сообщение. */
+export async function saveExportAs(s: ExportState, write: ExportWriter): Promise<void> {
+  try {
+    const path = await chooseExportPath(s);
+    if (path) await write(s, path);
+  } catch (e) {
+    await reportExportFailure(e);
+  }
+}
+
+/** Путь из окна «Экспортировать» или `null`, если нажали «Отменить». Пустое расширение — папка картинок. */
+async function chooseExportPath(s: ExportState): Promise<string | null> {
   const extension = exportExtension(s);
   const name = copyName(s);
-  // Пустое расширение — папка картинок («Изображения»).
-  if (extension === null || !name || !writer) return;
-  const path = await invoke<string | null>("window_choose_save_path", { name, extension, prompt: "Экспортировать" });
-  if (path) await writer(s, path);
+  if (extension === null || !name) return null;
+  const { summary } = useDocument.getState();
+  const directory = exportDirectory({ path: summary?.path, draft: summary?.draft });
+  return invoke<string | null>("window_choose_save_path", { name, extension, prompt: "Экспортировать", directory });
+}
+
+async function reportExportFailure(e: unknown): Promise<void> {
+  await message(`Не удалось экспортировать: ${errorMessage(e)}`, { title: "MyKeynote", kind: "error" });
 }
 
 async function saveMovieWithProgress(s: ExportState): Promise<void> {
-  const extension = exportExtension(s);
-  const name = copyName(s);
-  if (!extension || !name || !writer) return;
-  const path = await invoke<string | null>("window_choose_save_path", { name, extension, prompt: "Экспортировать" });
+  if (!writer) return;
+  let path: string | null;
+  try {
+    path = await chooseExportPath(s);
+  } catch (e) {
+    await reportExportFailure(e);
+    return;
+  }
   if (!path) return;
   const jobId = `movie-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
   useExportSheet.getState().setExporting(jobId, 0);

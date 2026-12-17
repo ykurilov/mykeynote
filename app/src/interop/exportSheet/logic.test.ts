@@ -6,6 +6,7 @@ import {
   MOVIE_COLOR_SPACE_OPTIONS,
   canSave,
   canTrySave,
+  exportDirectory,
   exportExtension,
   exportFileName,
   formatMovieDelay,
@@ -194,5 +195,16 @@ describe("вкладка «Изображения», как у Keynote", () => {
     expect(staged.format).toBe("png");
     expect(staged.eachBuildStage).toBe(true);
     expect(Object.keys(staged.buildStages)).toEqual(["s"]);
+  });
+});
+
+describe("окно «Экспортировать» открывается в папке презентации, как у Keynote", () => {
+  it("сохранённая презентация — её папка (кириллица и пробелы как есть)", () => {
+    expect(exportDirectory({ path: "/Users/me/Мои проекты/Эфир/Презентация.mykey", draft: false })).toBe("/Users/me/Мои проекты/Эфир");
+  });
+
+  it("черновик «Без названия N» и документ без файла — папку не навязываем", () => {
+    expect(exportDirectory({ path: "/Users/u/Library/Application Support/MyKeynote/Без названия 3.mykey", draft: true })).toBeUndefined();
+    expect(exportDirectory({ path: undefined, draft: false })).toBeUndefined();
   });
 });

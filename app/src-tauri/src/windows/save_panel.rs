@@ -6,8 +6,11 @@
 use tauri::{Runtime, WebviewWindow};
 
 /// Спросить, куда сохранить: путь или `None`, если человек нажал «Отменить».
+/// `directory` — папка, в которой открыть окно (экспорт — папка презентации, как у Keynote);
+/// без неё окно открывается там, куда сохраняли в прошлый раз.
 #[tauri::command]
-pub async fn window_choose_save_path<R: Runtime>(window: WebviewWindow<R>, name: String, extension: String, prompt: Option<String>) -> Result<Option<String>, String> {
+pub async fn window_choose_save_path<R: Runtime>(window: WebviewWindow<R>, name: String, extension: String, prompt: Option<String>, directory: Option<String>) -> Result<Option<String>, String> {
+    let directory = directory.filter(|d| std::path::Path::new(d).is_dir());
     let (tx, rx) = std::sync::mpsc::channel::<Option<String>>();
     #[cfg(target_os = "macos")]
     {
@@ -19,7 +22,7 @@ pub async fn window_choose_save_path<R: Runtime>(window: WebviewWindow<R>, name:
                     return;
                 };
                 // SAFETY: главный поток, окно живо; панель держит лист до ответа.
-                unsafe { macos::present(ptr.cast(), &name, &extension, prompt.as_deref(), tx) }
+                unsafe { macos::present(ptr.cast(), &name, &extension, prompt.as_deref(), directory.as_deref(), tx) }
             }))
             .map_err(|e| e.to_string())?;
     }
@@ -28,6 +31,9 @@ pub async fn window_choose_save_path<R: Runtime>(window: WebviewWindow<R>, name:
         use tauri_plugin_dialog::DialogExt;
         let _ = &prompt;
         let mut dialog = window.dialog().file().set_file_name(&name).set_parent(&window);
+        if let Some(directory) = &directory {
+            dialog = dialog.set_directory(directory);
+        }
         if !extension.is_empty() {
             dialog = dialog.add_filter(&extension, &[extension.as_str()]);
         }
@@ -51,7 +57,7 @@ mod macos {
     /// NSModalResponseOK.
     const OK: isize = 1;
 
-    pub unsafe fn present(window: *mut AnyObject, name: &str, extension: &str, prompt: Option<&str>, tx: Sender<Option<String>>) {
+    pub unsafe fn present(window: *mut AnyObject, name: &str, extension: &str, prompt: Option<&str>, directory: Option<&str>, tx: Sender<Option<String>>) {
         let panel: *mut AnyObject = msg_send![class!(NSSavePanel), savePanel];
         let Some(panel) = panel.as_ref() else {
             let _ = tx.send(None);
@@ -62,6 +68,12 @@ mod macos {
             let ext = NSString::from_str(extension);
             let types: *mut AnyObject = msg_send![class!(NSArray), arrayWithObject: &*ext];
             let _: () = msg_send![panel, setAllowedFileTypes: types];
+        }
+        if let Some(directory) = directory {
+            let url: *mut AnyObject = msg_send![class!(NSURL), fileURLWithPath: &*NSString::from_str(directory), isDirectory: Bool::YES];
+            if !url.is_null() {
+                let _: () = msg_send![panel, setDirectoryURL: url];
+            }
         }
         let _: () = msg_send![panel, setNameFieldStringValue: &*NSString::from_str(name)];
         let _: () = msg_send![panel, setExtensionHidden: Bool::NO];

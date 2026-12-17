@@ -234,6 +234,15 @@ export function exportFileName(doc: { path: string | null | undefined; title: st
   return extension ? `${name}.${extension}` : name;
 }
 
+/** Папка, в которой открывается окно «Экспортировать»: папка презентации, как у Keynote.
+ *  Без неё панель открывалась там, куда сохраняли в прошлый раз, и файл уезжал туда. */
+export function exportDirectory(doc: { path: string | null | undefined; draft: boolean | undefined }): string | undefined {
+  // Черновик «Без названия N» лежит в служебной папке приложения — её не предлагаем.
+  if (doc.draft || !doc.path) return undefined;
+  const slash = doc.path.lastIndexOf("/");
+  return slash > 0 ? doc.path.slice(0, slash) : undefined;
+}
+
 /** Кнопки «Сохранить…» и «Отправить копию» активны и при пустом пароле, как у Keynote. */
 export function canTrySave(s: ExportState): boolean {
   return READY.has(s.tab);
