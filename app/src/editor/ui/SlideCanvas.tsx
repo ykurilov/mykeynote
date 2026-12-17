@@ -64,6 +64,7 @@ import { useDevicePixelRatio } from "../devicePixelRatio";
 import { zoomToRect } from "../logic/viewMenu";
 import { setZoom, useZoom } from "../zoom";
 import { canvasViewport, useZoomKeepsCentre } from "./useZoomKeepsCentre";
+import { usePinchZoom } from "./usePinchZoom";
 import { allObjects, canGroup, canTurn, canUngroup, displayFrame, enteredGroups, findObject, pointInGroupSpace, transformedParent } from "../logic/arrange";
 import { latestOnly } from "../logic/latestOnly";
 import { loadLineBoxes } from "../logic/lineBoxes";
@@ -240,6 +241,8 @@ export function SlideCanvas() {
   // «Изменить масштаб до выбранного / под размер содержимого» — середина этой части посреди окна.
   const centreOn = useRef<Rect | null>(null);
   const onCanvasScroll = useZoomKeepsCentre(hostRef, scale, size, centreOn, zoomNonce);
+  // Щипок на трекпаде — тот же масштаб, плавно (замер Keynote 14.5). Холст пересоздаётся, когда появляется документ или слайд.
+  usePinchZoom(hostRef, scale, !presentation ? 0 : !slide ? 1 : 2);
   useEffect(() => {
     const el = hostRef.current;
     const target = useEditor.getState().zoomTarget;
